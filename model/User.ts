@@ -1,0 +1,134 @@
+import mongoose, { Schema, Document } from "mongoose";
+
+interface IUserComment {
+    courseId: string;
+    courseTitle: string;
+    textMessages: Array<{
+        message: string;
+        createdAt: Date;
+    }>;
+}
+
+interface IUser extends Document {
+    name: string,
+    userName: string;
+    password: string;
+    email: string;
+    profileImage?: string;
+    walletAmount: number;
+    courses: {
+        courseId: string;
+        title: string;
+        price: number;
+        purchaseDate: Date;
+    }[];
+    userAccess: "guest" | "user" | "admin" | "instructor";
+    createdAt: Date;
+    comments: IUserComment[];
+}
+
+const UserSchema: Schema<IUser> = new Schema({
+    name: {
+        type: String,
+        required: true,
+        trim: true,
+    },
+    userName: {
+        type: String,
+        required: [true, "userName is required"],
+        trim: true
+    },
+    password: {
+        type: String,
+        required: [true, "password is required"],
+        minlength: [6, "password must be at least 6 characters"]
+    },
+    email: {
+        type: String,
+        required: [true, "email is required"],
+        unique: true,
+        lowercase: true,
+        match: [/^\S+@\S+\.\S+$/, "email is invalid"]
+    },
+    profileImage: {
+        type: String,
+        default: ""
+    },
+    walletAmount: {
+        type: Number,
+        default: 50,
+        min: 0
+    },
+    courses: {
+        type: [
+            {
+                courseId: {
+                    type: String,
+                    required: true
+                },
+                title: {
+                    type: String,
+                    required: true
+                },
+                price: {
+                    type: Number,
+                    required: true,
+                    min: 0
+                },
+                purchaseDate: {
+                    type: Date,
+                    default: Date.now
+                },
+            }
+        ],
+        default: [],
+    },
+    userAccess: {
+        type: String,
+        enum: {
+            values: ["guest", "user", "admin", "instructor"],
+            message: "{VALUE} is not a valid access level"
+        },
+        default: "guest",
+        required: true
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+        immutable: true
+    },
+    comments: {
+        type: [
+            {
+                courseId: {
+                    type: String,
+                    required: true
+                },
+                courseTitle: {
+                    type: String,
+                    required: true
+                },
+                textMessages: {
+                    type: [
+                        {
+                            message: {
+                                type: String,
+                                required: true
+                            },
+                            createdAt: {
+                                type: Date,
+                                default: Date.now
+                            }
+                        }
+                    ],
+                    default: []
+                }
+            }
+        ],
+        default: [],
+    },
+}, {
+    timestamps: true
+});
+
+export default mongoose.models.User || mongoose.model<IUser>("User", UserSchema);
