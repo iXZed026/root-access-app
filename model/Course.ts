@@ -6,6 +6,7 @@ interface ICourse extends Document {
     price: number;
     off: number;
     description: string;
+    category: string,
     scores: number;
     instructor: number;
     videos: Array<{
@@ -29,6 +30,7 @@ const CourseSchema: Schema = new Schema({
     price: { type: Number, default: 20 },
     off: { type: Number, default: 0 },
     description: { type: String, required: true },
+    category: { type: String, required: true },
     scores: { type: Number, default: 5 },
     instructor: { type: String, required: true },
     videos: {
