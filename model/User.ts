@@ -92,11 +92,6 @@ const UserSchema: Schema<IUser> = new Schema({
         default: "guest",
         required: true
     },
-    createdAt: {
-        type: Date,
-        default: Date.now,
-        immutable: true
-    },
     comments: {
         type: [
             {

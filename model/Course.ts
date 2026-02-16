@@ -63,5 +63,4 @@ const CourseSchema: Schema = new Schema({
     }
 })
 
-// اصلاح نام مدل
 export default mongoose.models.Course || mongoose.model<ICourse>("Course", CourseSchema);
