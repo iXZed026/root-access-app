@@ -1,6 +1,5 @@
 "use client"
-import { IOnClickButton } from '@/types/Events';
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react';
 import { MdOutlineDarkMode } from "react-icons/md";
 import { MdOutlineLightMode } from "react-icons/md";
 
@@ -8,19 +7,37 @@ function ChangeTheme() {
 
     const [isDark, setIsDark] = useState<boolean>(false);
 
-    const changeThemeHandler = (e: IOnClickButton) => {
+    function changeThemeHandler() {
+        setIsDark(prev => {
+            const next = !prev;
 
-        const html = document.documentElement;
+            checkIsDark(next)
 
-        if (isDark) {
-            html.className = "dark"
-        } else {
-            html.className = ""
+            localStorage.setItem("darkTheme", JSON.stringify(next));
+
+            return next;
+        });
+    }
+
+
+
+
+    useEffect(() => {
+        const getIsDarkLS = JSON.parse(localStorage.getItem("darkTheme") as string)
+
+        if (getIsDarkLS != "null") {
+            setIsDark(getIsDarkLS)
+            checkIsDark(getIsDarkLS)
         }
 
-        setIsDark((prev => !prev))
+    }, [])
 
+    function checkIsDark(getIsDarkLS: boolean) {
+        const html = document.documentElement;
+        html.className = getIsDarkLS ? "dark" : ""
     }
+
+
 
 
     return (
@@ -28,7 +45,7 @@ function ChangeTheme() {
             className='navbar-icon cursor-pointer'
             onClick={changeThemeHandler}
         >
-            {isDark ? <MdOutlineDarkMode /> : <MdOutlineLightMode />}
+            {isDark ? <MdOutlineLightMode /> : <MdOutlineDarkMode />}
         </button>
     )
 }

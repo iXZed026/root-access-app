@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Layout from "@/components/Layout/Layout";
+import { Manrope } from "next/font/google";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+
 
 
 export const metadata: Metadata = {
@@ -14,9 +23,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="">
       <body
-        className="bg-[var(--light-bg)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]"
+        className={`${manrope.className} bg-[var(--light-bg)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]`}
       >
         <Layout>
           {children}

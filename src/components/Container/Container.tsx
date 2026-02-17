@@ -1,5 +1,4 @@
 import { IChildren } from '@/types/Chilren'
-import React from 'react'
 
 function Container({ children }: IChildren) {
     return (

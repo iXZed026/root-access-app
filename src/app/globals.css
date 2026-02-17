@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 :root {
     /* Global */
-    --green-color: #009C4B;
+    --green-color: #00c35e;
+    --red-color: #EA2231;
     /* Dark */
     --white-color: #ffff;
     --lightWhite-color: #d1d5dc;
@@ -29,10 +29,11 @@ body {
 
 .button {
     cursor: pointer;
-    border-radius: 7px;
+    border-radius: 10px;
+    font-size: small;
 }
 
-.button:hover {
+.opacity:hover {
     opacity: 0.65;
     transition: all .35s ease;
     font-weight: bold;
@@ -46,12 +47,11 @@ body {
 }
 
 
-/*        NAV BAR        */
+/*        NAVBAR        */
 
 .navbar-icon {
     font-size: 25px;
 }
-
 
 
 /*        UTILITES        */
@@ -62,10 +62,21 @@ body {
     }
 
     .fsc {
-        @apply flex justify-start items-center
+        @apply flex justify-between items-center
     }
 
     .fec {
         @apply flex justify-end items-center
     }
+
+
+    /* BUTTON */
+    .button-green-border {
+        @apply border-2 border-[var(--green-color)] p-2.5 text-[var(--green-color)] font-semibold hover:bg-green-200/5 transition-all
+    }
+
+    .header-utilites {
+        @apply bg-[var(--white-bg)] dark:bg-[var(--dark-bg2)] h-20 md:h-22 border-1 border-gray-800/20 dark:border-white/20
+    }
+
 }
