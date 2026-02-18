@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="">
       <body
-        className={`${manrope.className} bg-[var(--light-bg)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]`}
+        className={`${manrope.className} bg-[var(--light-bg2)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]`}
       >
         <Layout>
           {children}
