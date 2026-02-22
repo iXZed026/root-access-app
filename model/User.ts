@@ -36,12 +36,14 @@ const UserSchema: Schema<IUser> = new Schema({
     userName: {
         type: String,
         required: [true, "userName is required"],
+        unique: true,
         trim: true
     },
     password: {
         type: String,
         required: [true, "password is required"],
-        minlength: [6, "password must be at least 6 characters"]
+        minlength: [6, "password must be at least 6 characters"],
+        match: [/[A-Z]/, "password must contain at least one uppercase letter"]
     },
     email: {
         type: String,

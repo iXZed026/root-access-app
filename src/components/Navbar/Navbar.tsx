@@ -1,33 +1,54 @@
+"use client"
 import NavLinks from './NavLinks'
 import Link from 'next/link'
 import Container from '../Container/Container'
 import Logo from '../Logo/Logo'
 import ChangeTheme from '../ChangeTheme/ChangeTheme'
+import { usePathname } from 'next/navigation'
+import { useMyProfileContext } from '@/context/MyProfileProvider'
+import { FaRegUser } from "react-icons/fa";
+import { BsCart3 } from "react-icons/bs";
 
 
 function Navbar() {
 
+    const path = usePathname();
+
+    const myProfile = useMyProfileContext();
+
+
     return (
         <header
-            className='header-utilites fcc'>
+            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc overflow-hidden"}`}>
             <Container>
                 <div className='fsc'>
                     <div className='fsc gap-11'>
                         <Logo />
                         <NavLinks />
                     </div>
-                    <div className='fcc gap-4'>
+                    <div className='fcc gap-6'>
                         <ChangeTheme />
-                        <Link
-                            href="/login"
-                            className='button button-green-border'
-                        >
-                            Login | Signup
-                        </Link>
+                        {Object.keys(myProfile as any).length !== 0 ? (
+                            <>
+                                <BsCart3
+                                    className='navbar-icon'
+                                />
+                                <FaRegUser
+                                    className='navbar-icon'
+                                />
+                            </>
+                        ) : (
+                            <Link
+                                href="/login"
+                                className='button button-green-border'
+                            >
+                                Login | Signup
+                            </Link>
+                        )}
                     </div>
                 </div>
             </Container>
-        </header>
+        </header >
     )
 }
 

@@ -1,9 +1,12 @@
-import React from 'react'
+import FormWrapper from '@/components/FormWrapper/FormWrapper'
+import RegisterForm from '@/components/FormWrapper/RegisterForm'
 
-function page() {
+function Register() {
     return (
-        <div>page</div>
+        <FormWrapper>
+            <RegisterForm />
+        </FormWrapper>
     )
 }
 
-export default page
+export default Register
