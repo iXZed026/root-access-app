@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation'
 import { useMyProfileContext } from '@/context/MyProfileProvider'
 import { FaRegUser } from "react-icons/fa";
 import { BsCart3 } from "react-icons/bs";
+import ProfileSummery from './ProfileSummery'
 
 
 function Navbar() {
@@ -19,7 +20,7 @@ function Navbar() {
 
     return (
         <header
-            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc overflow-hidden"}`}>
+            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc"}`}>
             <Container>
                 <div className='fsc'>
                     <div className='fsc gap-11'>
@@ -30,12 +31,16 @@ function Navbar() {
                         <ChangeTheme />
                         {Object.keys(myProfile as any).length !== 0 ? (
                             <>
-                                <BsCart3
-                                    className='navbar-icon'
-                                />
-                                <FaRegUser
-                                    className='navbar-icon'
-                                />
+                                <div>
+                                    <BsCart3
+                                        className='navbar-icon'
+                                    />
+                                </div>
+                                <div className='relative profile'>
+                                    <Link href="/profile">
+                                        <FaRegUser className='navbar-icon ' /></Link>
+                                    <ProfileSummery />
+                                </div>
                             </>
                         ) : (
                             <Link
