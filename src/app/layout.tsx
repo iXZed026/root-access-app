@@ -24,6 +24,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          (function () {
+            const isDark = localStorage.getItem("darkTheme");
+            if (isDark === "true") {
+              document.documentElement.classList.add("dark");
+            }
+          })();
+        `,
+          }}
+        />
+      </head>
       <body
         className={`${manrope.className} bg-[var(--light-bg2)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]`}
       >
