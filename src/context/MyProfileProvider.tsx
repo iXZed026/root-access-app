@@ -20,7 +20,7 @@ function MyProfileProvider({ children }: IChildren) {
                 })
 
                 const userProfileData = await response.json();
-                setMyProfile(userProfileData)
+                setMyProfile(userProfileData.data)
 
             }
         }
@@ -28,7 +28,6 @@ function MyProfileProvider({ children }: IChildren) {
 
     }, [])
 
-    console.log(myProfile)
 
     return (
         <MyProfileContext.Provider value={myProfile}>
