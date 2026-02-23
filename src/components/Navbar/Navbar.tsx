@@ -20,7 +20,7 @@ function Navbar() {
 
     return (
         <header
-            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc"}`}>
+            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc mb-6"}`}>
             <Container>
                 <div className='fsc'>
                     <div className='fsc gap-11'>
@@ -38,7 +38,8 @@ function Navbar() {
                                 </div>
                                 <div className='relative profile'>
                                     <Link href="/profile">
-                                        <FaRegUser className='navbar-icon ' /></Link>
+                                        <FaRegUser className='navbar-icon ' />
+                                    </Link>
                                     <ProfileSummery />
                                 </div>
                             </>
