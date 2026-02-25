@@ -3,8 +3,8 @@ import Link from 'next/link'
 import React from 'react'
 import { CiFolderOn } from "react-icons/ci";
 import { GrTransaction } from "react-icons/gr";
-import { IoLogOutOutline } from "react-icons/io5";
 import ProfileImage from '../ProfileImage/ProfileImage';
+import LogoutBtn from '../Buttons/LogoutBtn';
 
 function ProfileSummery() {
 
@@ -31,7 +31,9 @@ function ProfileSummery() {
 
     return (
         <div className='profile-popup py-6.5'>
-            <div className=" bg-[var(--ligt-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25">
+            <div
+                className=" bg-[var(--ligt-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25"
+            >
                 <div
                     className='flex items-start gap-4  mb-4'>
                     <ProfileImage
@@ -63,12 +65,9 @@ function ProfileSummery() {
                     </li>
                 </ul>
                 <div className='text-xs font-extrabold '>
-                    <button
-                        className='w-full py-2 text-red-500 cursor-pointer hover:text-red-400 transition-all flex items-center gap-1'
-                    >
-                        <IoLogOutOutline className='text-2xl' />
-                        Log Out
-                    </button>
+                    <LogoutBtn
+                        className='w-full py-2 '
+                    />
                 </div>
             </div>
         </div>
