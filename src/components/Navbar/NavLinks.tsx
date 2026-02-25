@@ -13,7 +13,7 @@ function NavLinks() {
     ]
 
     return (
-        <nav className='text-sm'>
+        <nav className='text-sm md:block hidden'>
             <ul className='fcc gap-6'>
                 {pages.map(page => (
                     <li key={page.id}>
