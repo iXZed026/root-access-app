@@ -1,22 +1,29 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import User from "../../../../model/User";
+import { cookies } from "next/headers";
 
-
-export async function POST(req: NextRequest) {
+export async function GET() {
     try {
-        const myId = await req.json();
+        const cookieStore = cookies();
+
+        const userId = (await cookieStore).get("userId")?.value;
+
+        if (!userId) {
+            return Response.json({ message: "Not logged in" }, { status: 401 });
+        }
 
         await connectToDatabase();
-        const user = await User.findById(myId);
+        const user = await User.findById(userId);
 
-        return NextResponse.json({ data: user }, { status: 200 });
+        return NextResponse.json({ data: user, message: "Successfuly loged in" });
+
     }
     catch (err) {
-        return NextResponse.json({ message: "Failed to fetch profile" }, { status: 500 });
+        return Response.json({ message: "Server Error" }, { status: 500 });
     }
-
 }
+
 
 export async function PUT(req: NextRequest) {
     try {

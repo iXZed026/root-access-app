@@ -28,17 +28,11 @@ function MyProfileProvider({ children }: IChildren) {
 
     useEffect(() => {
         async function getUserProfile() {
-            const getIdLs = JSON.parse(localStorage.getItem("userId") as string)
 
-            if (getIdLs) {
-                const response = await fetch(`http://localhost:3000/api/profile`, {
-                    method: "POST",
-                    body: JSON.stringify(getIdLs)
-                })
+            const response = await fetch(`http://localhost:3000/api/profile`)
 
-                const userProfileData = await response.json()
-                setMyProfile(userProfileData.data)
-            }
+            const userProfileData = await response.json()
+            setMyProfile(userProfileData.data)
         }
 
         getUserProfile()
