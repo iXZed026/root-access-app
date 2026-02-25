@@ -90,7 +90,7 @@ body {
 }
 
 .profile-link-animation {
-    animation: profileLinkAni .4s ease-in 1;
+    animation: profileLinkAni .35s ease-in 1;
 }
 
 @keyframes profileLinkAni {
@@ -101,7 +101,7 @@ body {
 }
 
 .profile-page-animation {
-    animation: profilePageAni .4s ease-in-out 1;
+    animation: profilePageAni .35s ease-in-out 1;
 }
 
 @keyframes profilePageAni {
