@@ -28,11 +28,19 @@ function MyProfileProvider({ children }: IChildren) {
 
     useEffect(() => {
         async function getUserProfile() {
+            try {
+                const response = await fetch(`http://localhost:3000/api/profile`)
+                const userProfileData = await response.json()
 
-            const response = await fetch(`http://localhost:3000/api/profile`)
+                if (response.status === 200) {
+                    setMyProfile(userProfileData.data)
+                }
 
-            const userProfileData = await response.json()
-            setMyProfile(userProfileData.data)
+            }
+            catch (err) {
+                new Error("Cant fetch profile data");
+            }
+
         }
 
         getUserProfile()

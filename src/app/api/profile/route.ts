@@ -4,24 +4,19 @@ import User from "../../../../model/User";
 import { cookies } from "next/headers";
 
 export async function GET() {
-    try {
-        const cookieStore = cookies();
+    const cookieStore = cookies();
 
-        const userId = (await cookieStore).get("userId")?.value;
+    const userId = (await cookieStore).get("userId")?.value;
 
-        if (!userId) {
-            return Response.json({ message: "Not logged in" }, { status: 401 });
-        }
-
-        await connectToDatabase();
-        const user = await User.findById(userId);
-
-        return NextResponse.json({ data: user, message: "Successfuly loged in" });
-
+    if (!userId) {
+        return NextResponse.json({ message: "" }, { status: 201 });
     }
-    catch (err) {
-        return Response.json({ message: "Server Error" }, { status: 500 });
-    }
+
+    await connectToDatabase();
+    const user = await User.findById(userId);
+
+    return NextResponse.json({ data: user, message: "Successfuly loged in" }, { status: 200 });
+
 }
 
 
