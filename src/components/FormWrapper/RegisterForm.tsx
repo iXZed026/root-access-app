@@ -56,7 +56,7 @@ function RegisterForm() {
                 clearEmail();
                 clearUsername();
                 clearPassword();
-                setModal((prev: any) => {
+                setModal((prev) => {
                     return { ...prev, isShow: true, message: data.message, isSuccess: true, }
                 });
 
@@ -70,7 +70,7 @@ function RegisterForm() {
                 if (!data.message.includes("MongoServerSelectionError")) {
                     checkInputsError(data.message)
                 } else {
-                    setModal((prev: any) => {
+                    setModal((prev) => {
                         return { ...prev, isShow: true, message: "Database Error,Please check ypur connection", isSuccess: false, }
                     });
                     setTimeout(() => {

@@ -20,7 +20,7 @@ function Navbar() {
 
     return (
         <header
-            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc mb-6"}`}>
+            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc md:mb-6 mb-1"}`}>
             <Container>
                 <div className='fsc'>
                     <div className='fsc gap-11'>
@@ -29,7 +29,7 @@ function Navbar() {
                     </div>
                     <div className='fcc gap-6'>
                         <ChangeTheme />
-                        {Object.keys(myProfile as any).length !== 0 ? (
+                        {myProfile && Object.keys(myProfile).length !== 0 ? (
                             <>
                                 <div>
                                     <BsCart3

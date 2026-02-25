@@ -1,13 +1,30 @@
 "use client"
-import { IChildren } from "@/types/Chilren";
 import { createContext, useContext, useEffect, useState } from "react";
+import { IChildren } from "@/types/Chilren";
 
-const MyProfileContext = createContext("");
-const SetMyProfileContext = createContext("");
+type UserProfile = {
+    _id: string
+    name: string
+    userName: string
+    password: string
+    email: string
+    profileImage: string
+    walletAmount: number
+    userAccess: string
+    courses: any[]
+    comments: any[]
+    createdAt: string
+    updatedAt: string
+    __v: number
+}
+
+const MyProfileContext = createContext<UserProfile | null>(null)
+const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<UserProfile | null>> | null
+>(null)
 
 function MyProfileProvider({ children }: IChildren) {
 
-    const [myProfile, setMyProfile] = useState<any>({});
+    const [myProfile, setMyProfile] = useState<UserProfile | null>(null)
 
     useEffect(() => {
         async function getUserProfile() {
@@ -19,37 +36,29 @@ function MyProfileProvider({ children }: IChildren) {
                     body: JSON.stringify(getIdLs)
                 })
 
-                const userProfileData = await response.json();
+                const userProfileData = await response.json()
                 setMyProfile(userProfileData.data)
-
             }
         }
-        getUserProfile();
 
+        getUserProfile()
     }, [])
-
 
     return (
         <MyProfileContext.Provider value={myProfile}>
-            <SetMyProfileContext.Provider value={setMyProfile as any}>
+            <SetMyProfileContext.Provider value={setMyProfile}>
                 {children}
             </SetMyProfileContext.Provider>
         </MyProfileContext.Provider>
-    );
+    )
 }
 
 export function useMyProfileContext() {
-    const context = useContext(MyProfileContext)
-    if (context) {
-        return context;
-    }
+    return useContext(MyProfileContext)
 }
 
 export function useSetMyProfileContext() {
-    const context = useContext(SetMyProfileContext)
-    if (context) {
-        return context;
-    }
+    return useContext(SetMyProfileContext)
 }
 
 export default MyProfileProvider

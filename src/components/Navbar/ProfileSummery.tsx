@@ -1,10 +1,18 @@
+import { useMyProfileContext } from '@/context/MyProfileProvider';
 import Link from 'next/link'
 import React from 'react'
 import { CiFolderOn } from "react-icons/ci";
 import { GrTransaction } from "react-icons/gr";
 import { IoLogOutOutline } from "react-icons/io5";
+import ProfileImage from '../ProfileImage/ProfileImage';
 
 function ProfileSummery() {
+
+    const myProfile = useMyProfileContext();
+
+    if (!myProfile) return null
+
+    const { name, userName, profileImage } = myProfile
 
     const links = [
         {
@@ -26,16 +34,15 @@ function ProfileSummery() {
             <div className=" bg-[var(--ligt-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25">
                 <div
                     className='flex items-start gap-4  mb-4'>
-                    <img
+                    <ProfileImage
                         className='size-11 rounded-full object-fill'
-                        src="../../../images/rootAccess_logo.png"
-                        alt="profile..."
+                        src={profileImage}
                     />
                     <div className='text-sm flex flex-col gap-1'>
-                        <span className='font-bold'>Damyal Lotfi</span>
+                        <span className='font-bold'>{name}</span>
                         <span
                             className='text-[var(--ligtBlack-color)] dark:text-[var(--lightWhite-color)]'>
-                            ixzed026
+                            {userName}
                         </span>
                     </div>
                 </div>
