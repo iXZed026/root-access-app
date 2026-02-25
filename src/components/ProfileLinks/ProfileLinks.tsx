@@ -5,6 +5,7 @@ import { GrTransaction } from "react-icons/gr";
 import { IoLogOutOutline } from "react-icons/io5";
 import { usePathname } from 'next/navigation';
 import { IoSettingsOutline } from "react-icons/io5";
+import LogoutBtn from '../Buttons/LogoutBtn';
 
 
 function ProfileLinks() {
@@ -49,12 +50,9 @@ function ProfileLinks() {
             ))}
             <li
                 className="text-red-500 absolute bottom-5">
-                <Link
-                    className='flex items-center md:gap-2 gap-0.5 md:pl-3 pl-0.1 py-.5 mb-2 hover:text-red-400 transition-colors text-xs text-md'
-                    href={""}>
-                    <IoLogOutOutline className='md:size-7 size-5' />
-                    Logout
-                </Link>
+                <LogoutBtn
+                    className=''
+                />
             </li>
         </ul>
     )
