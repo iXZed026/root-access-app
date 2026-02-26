@@ -27,7 +27,7 @@ function Navbar() {
                         <Logo />
                         <NavLinks />
                     </div>
-                    <div className='fcc md:gap-6 gap-2'>
+                    <div className='fcc md:gap-6 gap-4'>
                         <ChangeTheme />
                         {myProfile && Object.keys(myProfile).length !== 0 ? (
                             <>

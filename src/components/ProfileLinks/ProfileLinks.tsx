@@ -7,8 +7,11 @@ import { usePathname } from 'next/navigation';
 import { IoSettingsOutline } from "react-icons/io5";
 import LogoutBtn from '../Buttons/LogoutBtn';
 
+type TProps = {
+    closeHumbMenu: () => void
+}
 
-function ProfileLinks() {
+function ProfileLinks({ closeHumbMenu }: TProps) {
 
     const path = usePathname()
 
@@ -34,22 +37,24 @@ function ProfileLinks() {
     ]
 
     return (
-        <ul className='text-sm gap-3 flex md:flex-col relative  h-[100%] py-5 mb-10'>
+        <ul className='text-sm gap-5 flex flex-col relative  h-[100%] py-5 mb-10'>
             {links.map(link => (
                 <li
                     className={`${path === link.href ? "font-extrabold px-2 border-l-3 border-l-[--var(--green-color)] text-[var(--green-color)] profile-link-animation" : ""}`}
                     key={link.id}
                 >
                     <Link
-                        className='flex items-center md:gap-2 gap-0.5 md:pl-3 pl-0.1 py-.5 mb-2 hover:text-[var(--green-color)] transition-colors text-xs text-md'
-                        href={link.href}>
-                        <link.icon className='md:size-7 size-5' />
+                        className='flex items-center gap-2 pl-3  mb-2 hover:text-[var(--green-color)] transition-colors text-xs text-md'
+                        href={link.href}
+                        onClick={closeHumbMenu}
+                    >
+                        <link.icon className='md:size-7 size-6' />
                         {link.title}
                     </Link>
                 </li>
             ))}
             <li
-                className="text-red-500 absolute bottom-5">
+                className="text-red-500 absolute md:bottom-10 bottom-25">
                 <LogoutBtn
                     className=''
                 />

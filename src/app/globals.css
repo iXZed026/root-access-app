@@ -14,7 +14,7 @@
     /* Light */
     --black-color: black;
     --lightBlack-color: #1e2939;
-    --ligt-bg: #FFFFFF;
+    --light-bg: #FFFFFF;
     --light-bg2: #F7F7F7;
 }
 
@@ -94,7 +94,7 @@ body {
 }
 
 @keyframes profileLinkAni {
-    0%{
+    0% {
         border-left: none;
         padding: 0;
     }
@@ -110,6 +110,48 @@ body {
         width: 30%;
         padding: 0;
         gap: 0;
+    }
+}
+
+.profile-humb-menu {
+    height: 100vh;
+    width: 0;
+    background-color: var(--light-bg);
+    transition: all .3s ease-in-out;
+}
+
+.dark .profile-humb-menu {
+    height: 100vh;
+    width: 0;
+    background-color: var(--dark-bg);
+    transition: all .2s ease-in-out;
+}
+
+.dark .active-profile-menu,
+.active-profile-menu {
+    width: 17.5rem;
+    padding: 1.5rem;
+}
+
+.dark .deactive-profile-menu,
+.deactive-profile-menu {
+    width: 0;
+    padding: 0;
+}
+
+.profile-humb-items {
+    display: initial;
+    animation: profileHumbAni .3s ease-in 1;
+}
+
+@keyframes profileHumbAni {
+    0% {
+        display: none;
+        opacity: 0;
+    }
+    70% {
+        display: none;
+        opacity: 0;
     }
 }
 
@@ -204,7 +246,7 @@ body {
 
     /* PROFILE */
     .profile-link {
-        @apply md:p-5 p-4 lg:col-span-3 md:col-span-4 md:block  hidden border-1 border-gray-700/40 dark:border-gray-300/40 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-md shadow-lg shadow-gray-700/50 dark:shadow-gray-400/10
+        @apply md:p-5 p-4 lg:col-span-3 md:col-span-4 md:block hidden border-1 border-gray-700/40 dark:border-gray-300/40 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-md shadow-lg shadow-gray-700/50 dark:shadow-gray-400/10
     }
 
     .profile-page {
@@ -213,6 +255,10 @@ body {
 
     .profile-input {
         @apply w-full rounded-md border-1 border-gray-800/30 dark:border-gray-300/30 bg-gray-300 dark:bg-[var(--dark-bg)] flex justify-between items-center relative
+    }
+
+    .profile-humb-button {
+        @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer  hover:bg-green-500 transition-all
     }
 
 }

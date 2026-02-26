@@ -32,7 +32,7 @@ function ProfileSummery() {
     return (
         <div className='profile-popup py-6.5'>
             <div
-                className=" bg-[var(--ligt-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25"
+                className=" bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25"
             >
                 <div
                     className='flex items-start gap-4  mb-4'>
