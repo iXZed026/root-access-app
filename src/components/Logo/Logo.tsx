@@ -2,7 +2,7 @@ import Link from "next/link"
 
 function Logo() {
     return (
-        <Link href="/" className='fcc md:gap-2 gap-1 italic'>
+        <Link href="/" className='flex items-center md:gap-2 gap-1 italic'>
             <img
                 className='md:w-16 w-10'
                 src="../../images/rootAccess_logo.png"
