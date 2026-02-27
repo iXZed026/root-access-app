@@ -20,7 +20,7 @@ function Navbar() {
 
     return (
         <header
-            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc md:mb-6 mb-1"}`}>
+            className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc "}`}>
             <Container>
                 <div className='fsc'>
                     <div className='fsc gap-11'>
