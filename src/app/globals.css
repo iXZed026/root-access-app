@@ -300,4 +300,9 @@ body {
         @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer hover:bg-green-500 transition-all
     }
 
+    /* COURSES */
+    .course-box-body {
+        @apply bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] text-[var(--black-color)] dark:text-[var(--white-color)] rounded-b-lg rounded-xl
+    }
+
 }
