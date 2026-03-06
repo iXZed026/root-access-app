@@ -30,9 +30,25 @@ const CourseSchema: Schema = new Schema({
     price: { type: Number, default: 20 },
     off: { type: Number, default: 0 },
     description: { type: String, required: true },
-    category: { type: String, required: true },
     scores: { type: Number, default: 5 },
-    instructor: { type: String, required: true },
+    category: {
+        type: [
+            {
+                categoryTitle: String,
+                categoryLogo: String
+            }
+        ],
+        required: true
+    },
+    instructor: {
+        type: [
+            {
+                instructorName: { type: String, required: true },
+                instructorProfile: { type: String, default: "" }
+            }
+        ],
+        required: true
+    },
     videos: {
         type: [
             {
