@@ -12,12 +12,12 @@ function Facilities() {
     ]
 
     return (
-        <div className='fsc text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)]'>
+        <div className='fsc text-gray-700 dark:text-gray-400'>
             {facilities.map(facilitie => (
-                <div className='fcc gap-1' key={facilitie.id}>
-                    <facilitie.icon className='size-7' />
+                <div className='fcc gap-2 font-semibold' key={facilitie.id}>
+                    <facilitie.icon className='md:size-7 size-6 text-[var(--green-color)]' /> 
                     <span
-                        className='text-sm font-bold'
+                        className='md:text-sm text-xs font-bold '
                     >
                         {facilitie.title}
 

@@ -33,12 +33,12 @@ function Navbar() {
                             <>
                                 <div>
                                     <BsCart3
-                                        className='navbar-icon'
+                                        className='navbar-icon click'
                                     />
                                 </div>
                                 <div className='relative profile'>
                                     <Link href="/profile">
-                                        <FaRegUser className='navbar-icon ' />
+                                        <FaRegUser className='navbar-icon' />
                                     </Link>
                                     <ProfileSummery />
                                 </div>
@@ -46,7 +46,7 @@ function Navbar() {
                         ) : (
                             <Link
                                 href="/login"
-                                className='button button-green-border'
+                                className='button button-green-border click'
                             >
                                 Login | Signup
                             </Link>

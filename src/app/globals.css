@@ -3,6 +3,7 @@
 
 :root {
     /* Global */
+    /* --green-color: #00a64d; */
     --green-color: #00c35e;
     --red-color: #EA2231;
     /* Dark */
@@ -149,11 +150,44 @@ body {
         display: none;
         opacity: 0;
     }
+
     70% {
         display: none;
         opacity: 0;
     }
 }
+
+/*        HOME        */
+/*        HERO        */
+
+.hero-text {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40;
+    animation: heroTextAni .35s ease-in-out 1;
+}
+
+@keyframes heroTextAni {
+    0% {
+        transform: translate(-150, 0);
+        gap: 0;
+        opacity: 0;
+    }
+}
+
+.hero-image {
+    animation: heroImageAni .35s ease-in-out 1;
+}
+
+@keyframes heroImageAni {
+    0% {
+        transform: translate(100, 0);
+        opacity: 0;
+    }
+}
+
+
 
 /*        MOFAL        */
 
@@ -244,6 +278,11 @@ body {
         @apply w-full outline-1 dark:outline-gray-400 px-3 py-3 rounded-md
     }
 
+    /* PAGE */
+    .page {
+        @apply max-w-full min-h-[100vh] border-b-1 border-b-gray-900/50 dark:border-b-gray-300/50
+    }
+
     /* PROFILE */
     .profile-link {
         @apply md:p-5 p-4 lg:col-span-3 md:col-span-4 md:block hidden border-1 border-gray-700/40 dark:border-gray-300/40 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-md shadow-lg shadow-gray-700/50 dark:shadow-gray-400/10
@@ -258,7 +297,7 @@ body {
     }
 
     .profile-humb-button {
-        @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer  hover:bg-green-500 transition-all
+        @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer hover:bg-green-500 transition-all
     }
 
 }

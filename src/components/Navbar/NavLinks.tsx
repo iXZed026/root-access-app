@@ -16,7 +16,7 @@ function NavLinks() {
         <nav className='text-sm md:block hidden'>
             <ul className='fcc gap-6'>
                 {pages.map(page => (
-                    <li key={page.id}>
+                    <li className='click' key={page.id}>
                         <Link
                             href={page.href}
                             className={`hover:text-[var(--green-color)] transition-all ${path === page.href ? "font-extrabold" : ""}`}

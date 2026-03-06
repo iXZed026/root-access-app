@@ -13,7 +13,7 @@ function FormWrapper({ children }: IChildren) {
     return (
         <div className='max-h-[100vh] fcs'>
             <div className='flex flex-col justify-start'>
-                <div className='py-10'>
+                <div className='py-10 fcc'>
                     <Logo />
                 </div>
                 <div className='relative text-center fcc flex-col'>
