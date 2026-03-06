@@ -6,7 +6,7 @@ import Search from '../Search/Search'
 function Hero() {
 
     return (
-        <div className='lg:min-h-[calc(100vh-88px)]  fsc lg:flex-row flex-col-reverse lg:gap-0 gap-10 select-none'>
+        <div className='lg:min-h-[calc(100vh-88px)]  fsc lg:flex-row flex-col-reverse lg:gap-0 gap-10 select-none overflow-x-hidden'>
             <div className='lg:min-h-[calc(100vh-88px)] hero-text'>
                 <div className='xl:w-[500px] lg:w-[440px] sm:w-[500px] w-[350px] '>
                     <div className='text-center lg:text-left'>
