@@ -17,7 +17,7 @@ async function CoursesWrapper({ title }: IProps) {
         { id: 6, title: "Bootstrap course", score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 50 },
         { id: 7, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29 },
     ];
-    // try {
+    try {
 
     // const res = await fetch("http://localhost:3000/api/courses");
     // if (res.status === 200) {
@@ -44,9 +44,9 @@ async function CoursesWrapper({ title }: IProps) {
     //     console.error("internal error")
     // }
 
-    // } catch (err) {
-    //     console.error("faild to fetch courses: ", err);
-    // }
+    } catch (err) {
+        console.error("faild to fetch courses: ", err);
+    }
 
 
     return (
