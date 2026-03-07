@@ -187,6 +187,17 @@ body {
     }
 }
 
+/*        COURSE-BOX        */
+
+.course-box-body {
+    transition: all .35s ease-out;
+        transform: scale(1);
+
+}
+
+.course-box-body:hover {
+    transform: scale(1.03);
+}
 
 
 /*        MOFAL        */
