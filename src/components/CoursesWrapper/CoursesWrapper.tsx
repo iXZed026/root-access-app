@@ -53,14 +53,14 @@ async function CoursesWrapper({ title }: IProps) {
         <div className='min-h-[60vh] py-10 select-none'>
             {title?.trim() !== "all" && (
                 title?.trim() !== "" && (
-                    <div className='mb-10 fsc'>
-                        <h2 className='text-2xl font-bold'>
+                    <div className='py-4 mb-10 mb-5 fsc border-y-2 border-y-black/50 dark:border-y-white/50'>
+                        <h2 className='md:text-2xl text-xl font-bold'>
                             {/* {title?.charAt(0).toUpperCase() + title.slice(1)} */}
                             {title}
                             <span className='text-[var(--green-color)]'> Root Access Courses</span>
                         </h2>
                         <Link
-                            className='fcc gap-.5 font-semibold hover:text-[var(--green-color)] transition-all'
+                            className='fcc md:text-md text-sm gap-.5 font-semibold hover:text-[var(--green-color)] transition-all'
                             href={"/courses"}
                         >
                             Show All
@@ -71,7 +71,7 @@ async function CoursesWrapper({ title }: IProps) {
                 )
 
             )}
-            <div className='grid grid-cols-12 sm:gap-5 gap-3 box-wrapper'>
+            <div className='grid grid-cols-12 sm:gap-6 gap-3 box-wrapper'>
                 {
                     sliceCourses.map(course => (
                         <CourseBox key={course.id} {...course} />
