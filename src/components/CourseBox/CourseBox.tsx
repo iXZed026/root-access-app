@@ -19,11 +19,11 @@ function CourseBox(props: any) {
                 </div>
                 <div className='md:p-3 p-2 flex flex-col gap-6'>
                     <div>
-                        <h3 className='font-bold mb-2'>{title}</h3>
+                        <h3 className='font-bold line-clamp-2 h-13'>{title}</h3>
                         <p
-                            className='leading-relaxed text-xs font-semibold text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)]'
+                            className='course-box-description'
                         >
-                            {description}
+                            {description} Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         </p>
                     </div>
                     <div className='fsc text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)] text-sm'>

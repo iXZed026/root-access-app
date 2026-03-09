@@ -199,11 +199,36 @@ body {
     transform: scale(1.03);
 }
 
-/* .course-box-body p {
-    text-wrap-mode: nowrap;
+/*        FOOTER        */
+
+.footer {
+    user-select: none;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+}
+
+.footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4;
+}
+
+.footer ul li {
+    display: flex;
+    align-items: center;
+    gap: 2;
+}
+
+.footer ul li span {
+    color: var(--green-color);
+    font-size: x-large;
+    font-weight: bold;
+}
+
+.footer ul li a {
     text-overflow: ellipsis;
     overflow: hidden;
-} */
+}
 
 
 /*        MOFAL        */
@@ -240,35 +265,6 @@ body {
         opacity: .7;
         width: 100%;
     }
-}
-
-/*        FOOTER        */
-
-.footer {
-    user-select: none;
-}
-
-.footer ul {
-    display: flex;
-    flex-direction: column;
-    gap: 4;
-}
-
-.footer ul li {
-    display: flex;
-    align-items: center;
-    gap: 2;
-}
-
-.footer ul li span {
-    color: var(--green-color);
-    font-size: x-large;
-    font-weight: bold;
-}
-
-.footer ul li a {
-    text-overflow: ellipsis;
-    overflow: hidden;
 }
 
 
@@ -345,9 +341,13 @@ body {
         @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer hover:bg-green-500 transition-all
     }
 
-    /* COURSES */
+    /* COURSE BOX */
     .course-box-body {
         @apply bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] text-[var(--black-color)] dark:text-[var(--white-color)] rounded-b-lg rounded-xl
+    }
+
+    .course-box-description {
+        @apply leading-relaxed text-xs font-semibold text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)] line-clamp-2
     }
 
     /* FOOTER */

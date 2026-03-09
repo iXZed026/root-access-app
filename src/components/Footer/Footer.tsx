@@ -7,7 +7,7 @@ function Footer() {
 
     return (
         <FooterWrapper>
-            <div className=' relative my-40 h-100  text-[var(--white-color)]'>
+            <div className=' relative h-100  text-[var(--white-color)]'>
                 <FooterGreenBox />
                 <div className='absolute top-5'>
                     <div className='footer-body'>
