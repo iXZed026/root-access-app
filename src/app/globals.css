@@ -191,13 +191,19 @@ body {
 
 .course-box-body {
     transition: all .35s ease-out;
-        transform: scale(1);
-
+    transform: scale(1);
+    /* min-height: 310px; */
 }
 
 .course-box-body:hover {
     transform: scale(1.03);
 }
+
+/* .course-box-body p {
+    text-wrap-mode: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+} */
 
 
 /*        MOFAL        */
@@ -236,6 +242,34 @@ body {
     }
 }
 
+/*        FOOTER        */
+
+.footer {
+    user-select: none;
+}
+
+.footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4;
+}
+
+.footer ul li {
+    display: flex;
+    align-items: center;
+    gap: 2;
+}
+
+.footer ul li span {
+    color: var(--green-color);
+    font-size: x-large;
+    font-weight: bold;
+}
+
+.footer ul li a {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
 
 
 /*        UTILITES        */
@@ -314,6 +348,27 @@ body {
     /* COURSES */
     .course-box-body {
         @apply bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] text-[var(--black-color)] dark:text-[var(--white-color)] rounded-b-lg rounded-xl
+    }
+
+    /* FOOTER */
+    .footer-green-box {
+        @apply absolute top-0 left-0 h-40 bg-[var(--green-color)] sm:w-120 w-full rounded-lg
+    }
+
+    .footer-body {
+        @apply sm:w-[97%] w-[92%] mx-auto bg-[#242424] dark:bg-[var(--dark-bg2)] px-10 py-10 rounded-lg
+    }
+
+    .footer-title {
+        @apply text-xl font-bold mb-5
+    }
+
+    .footer-about-text {
+        @apply xl:text-sm lg:text-xs text-justify text-sm xl:leading-relaxed leading-loose
+    }
+
+    .footer-social-network {
+        @apply p-3 bg-gray-700 rounded-lg hover:bg-[var(--green-color)] transition-colors
     }
 
 }
