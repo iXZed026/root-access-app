@@ -19,34 +19,38 @@ async function CoursesWrapper({ title }: IProps) {
     ];
     try {
 
-    // const res = await fetch("http://localhost:3000/api/courses");
-    // if (res.status === 200) {
-    //     const courses = await res.json();
+        // const res = await fetch("http://localhost:3000/api/courses");
+        // if (res.status === 200) {
+        //     const courses = await res.json();
 
-    switch (title?.toUpperCase()) {
-        case "NEW":
-            // sliceCourses = courses.slice(courses.length - 4);
-            sliceCourses = sliceCourses.slice(sliceCourses.length - 4);
-            break;
-            return sliceCourses;
-        case "POPULAR":
-            // sliceCourses = courses.sort();
-            sliceCourses = sliceCourses.sort()
-            break;
-            return sliceCourses;
-        default:
-            break;
-            return sliceCourses;
-    }
+        switch (title?.toUpperCase()) {
+            case "NEW":
+                // sliceCourses = courses.slice(courses.length - 4);
+                sliceCourses = sliceCourses.slice(sliceCourses.length - 4);
+                break;
+            case "POPULAR":
+                // sliceCourses = courses.sort();
+                sliceCourses = sliceCourses.sort()
+                break;
+            default:
+                break;
+        }
 
-    //     }    
-    // }else {
-    //     console.error("internal error")
-    // }
+
+        //     }    
+        // }else {
+        //     console.error("internal error")
+        // }
 
     } catch (err) {
         console.error("faild to fetch courses: ", err);
     }
+
+    function newTitle(title?: string): string {
+        if (!title) return "";
+        return title.charAt(0).toUpperCase() + title.slice(1).toLowerCase();
+    }
+
 
 
     return (
@@ -55,8 +59,7 @@ async function CoursesWrapper({ title }: IProps) {
                 title?.trim() !== "" && (
                     <div className='py-4 mb-10 mb-5 fsc border-y-2 border-y-black/50 dark:border-y-white/50'>
                         <h2 className='md:text-2xl text-xl font-bold'>
-                            {/* {title?.charAt(0).toUpperCase() + title.slice(1)} */}
-                            {title}
+                            {newTitle(title)}
                             <span className='text-[var(--green-color)]'> Root Access Courses</span>
                         </h2>
                         <Link
