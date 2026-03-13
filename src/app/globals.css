@@ -356,7 +356,7 @@ body {
     }
 
     .footer-body {
-        @apply sm:w-[97%] w-[92%] mx-auto bg-[#242424] dark:bg-[var(--dark-bg2)] px-10 py-10 rounded-lg
+        @apply md:w-[98%] w-[96%] md:mr-0 ml-auto mr-auto bg-[#242424] dark:bg-[var(--dark-bg2)] px-10 py-10 rounded-lg
     }
 
     .footer-title {
