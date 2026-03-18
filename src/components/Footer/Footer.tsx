@@ -11,7 +11,7 @@ function Footer() {
                 <FooterGreenBox />
                 <div className='absolute top-5'>
                     <div className='footer-body'>
-                        <div className=' grid grid-cols-12 gap-8 mb-13 pt-5'>
+                        <div className=' grid grid-cols-12 mb-13 md:gap-8 gap-y-8 pt-5'>
                             <div className="lg:col-span-4 md:col-span-6 col-span-12">
                                 <div>
                                     <h2 className='footer-title'>About Us</h2>

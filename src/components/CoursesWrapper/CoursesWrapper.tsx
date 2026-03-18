@@ -57,16 +57,18 @@ async function CoursesWrapper({ title }: IProps) {
         <div className='min-h-[60vh] py-10 select-none'>
             {title?.trim() !== "all" && (
                 title?.trim() !== "" && (
-                    <div className='py-4 mb-10 mb-5 fsc border-y-2 border-y-black/50 dark:border-y-white/50'>
+                    <div className='py-4 mb-10 fsc border-y-2 border-y-black/80 dark:border-y-white/80'>
                         <h2 className='md:text-2xl text-xl font-bold'>
                             {newTitle(title)}
                             <span className='text-[var(--green-color)]'> Root Access Courses</span>
                         </h2>
                         <Link
-                            className='fcc md:text-md text-sm gap-.5 font-semibold hover:text-[var(--green-color)] transition-all'
+                            className='fcc gap-.5 hover:text-[var(--green-color)] transition-all'
                             href={"/courses"}
                         >
-                            Show All
+                            <span className='md:text-md text-sm font-semibold'>
+                                Show All
+                            </span>
                             <BiRightArrowAlt className='text-2xl' />
                         </Link>
                     </div>
