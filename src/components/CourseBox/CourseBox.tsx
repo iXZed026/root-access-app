@@ -9,19 +9,19 @@ function CourseBox(props: any) {
 
     return (
         <Link href={`courses/1`} className='xl:col-span-3 md:col-span-4 col-span-6'>
-            <div className='course-box-body'>
-                <div>
+            <div className='course-box-body flex sm:flex-col gap-1'>
+                <div className='sm:w-full w-5/6 fcc'>
                     <img
-                        className='rounded-xl'
+                        className='sm:rounded-xl rounded-md '
                         src={courseImage}
                         alt="course img"
                     />
                 </div>
-                <div className='md:p-3 p-2 flex flex-col gap-6'>
+                <div className='md:p-3 p-2 flex flex-col sm:gap-6 gap-3 justify-between w-full'>
                     <div>
-                        <h3 className='font-bold line-clamp-2 h-13'>{title}</h3>
+                        <h3 className='font-bold sm:line-clamp-2 sm:h-11 line-clamp-1 sm:mb-0'>{title}</h3>
                         <p
-                            className='course-box-description'
+                            className='course-box-description sm:block hidden'
                         >
                             {description} Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         </p>

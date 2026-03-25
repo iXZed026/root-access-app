@@ -2,7 +2,7 @@ import React from 'react'
 
 function CoursesInfo() {
   return (
-    <div>CoursesInfo</div>
+    <div className='py-50'>CoursesInfo</div>
   )
 }
 

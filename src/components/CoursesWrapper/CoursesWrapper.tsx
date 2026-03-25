@@ -76,7 +76,7 @@ async function CoursesWrapper({ title }: IProps) {
                 )
 
             )}
-            <div className='grid grid-cols-12 sm:gap-6 gap-3 box-wrapper'>
+            <div className='grid sm:grid-cols-12 grid-cols-6 sm:gap-6 gap-3 box-wrapper'>
                 {
                     sliceCourses.map(course => (
                         <CourseBox key={course.id} {...course} />
