@@ -24,14 +24,22 @@ export async function GET(req: NextRequest) {
 
     const searchParams = req.nextUrl.searchParams;
     let to = Number(searchParams.get("to"))
+    let category = searchParams.get("category")
 
 
 
 
     try {
+        let newCourses
 
-        let newCourses = sliceCourses.slice(0, to)
-        return NextResponse.json({ data: newCourses ,count:sliceCourses.length}, { status: 200 })
+        if (category) {
+            newCourses = sliceCourses.filter(course => course.category === category).slice(0, to)
+        }else {
+            newCourses = sliceCourses.slice(0, to)
+        }
+
+        // return NextResponse.json({ data: [to, category], count: sliceCourses.length }, { status: 200 })
+        return NextResponse.json({ data: newCourses, count: sliceCourses.length }, { status: 200 })
 
     } catch (err) {
         return NextResponse.json({ message: `internal server error:${err}` }, { status: 500 })
