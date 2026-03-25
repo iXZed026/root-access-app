@@ -20,7 +20,6 @@ function ShowMoreCourses({ courseCount }: any) {
         setCount(6)
     }, [])
 
-    // تابع ساخت URL درست
     function buildUrl() {
         const params = new URLSearchParams(searchParams)
         params.set("to", count < courseCount ? count : courseCount)
