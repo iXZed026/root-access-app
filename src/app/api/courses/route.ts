@@ -16,6 +16,7 @@ let sliceCourses = [
     { id: 12, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29, category: "frontend" },
     { id: 13, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29, category: "frontend" },
     { id: 14, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29, category: "frontend" },
+    { id: 15, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29, category: "network" },
 ];
 
 
@@ -31,15 +32,19 @@ export async function GET(req: NextRequest) {
 
     try {
         let newCourses
+        let count;
 
         if (category) {
-            newCourses = sliceCourses.filter(course => course.category === category).slice(0, to)
-        }else {
+                let filterCourses = sliceCourses.filter(course => course.category === category)
+                count = filterCourses.length
+                newCourses =  filterCourses.slice(0,to)
+        } else {
             newCourses = sliceCourses.slice(0, to)
+            count = sliceCourses.length
         }
 
         // return NextResponse.json({ data: [to, category], count: sliceCourses.length }, { status: 200 })
-        return NextResponse.json({ data: newCourses, count: sliceCourses.length }, { status: 200 })
+        return NextResponse.json({ data: newCourses, count: count }, { status: 200 })
 
     } catch (err) {
         return NextResponse.json({ message: `internal server error:${err}` }, { status: 500 })

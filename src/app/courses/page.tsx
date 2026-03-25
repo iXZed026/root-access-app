@@ -10,7 +10,7 @@ async function Courses({ searchParams }: any) {
     let courseCount;
 
     try {
-        const res = await fetch(`http://localhost:3000/api/courses?to=${params.to ? params.to : 3}&category=${params.category ? params.category : false}`);
+        const res = await fetch(`http://localhost:3000/api/courses?to=${params.to ? params.to : 3}&category=${params.category ? params.category : ''}`);
 
         if (res.status === 200) {
             const data = await res.json();
