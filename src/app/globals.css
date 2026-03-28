@@ -367,7 +367,7 @@ body {
         @apply w-7 h-15 bg-[var(--dark-bg2)] dark:bg-[var(--light-bg)] rounded-r-lg flex items-center justify-center cursor-pointer hover:bg-green-500 transition-all
     }
 
-    /* COURSEs */
+    /* COURSES */
     .courses {
         @apply grid lg:grid-cols-9 md:grid-cols-8 sm:grid-cols-12 grid-cols-6 lg:gap-6 md:gap-10 gap-x-5 gap-y-15
     }

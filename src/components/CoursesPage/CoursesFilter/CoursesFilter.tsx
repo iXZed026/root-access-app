@@ -1,8 +1,8 @@
 "use client"
 import Search from '@/components/Search/Search'
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
-import React, { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { useState } from 'react'
 import { BiCategory, BiFilterAlt } from 'react-icons/bi'
 import { CgClose } from 'react-icons/cg'
 
@@ -12,17 +12,7 @@ function CoursesFilter() {
   const [openFilter, setOpenFilter] = useState<boolean>(false)
 
   const searchParams = useSearchParams();
-  const category = searchParams.get("category")
-
-
-  function buildCategoryUrl(catHref: string) {
-    const params = new URLSearchParams(searchParams)
-    params.set("category", catHref)
-    return `/courses?${params.toString()}`
-  }
-
-
-  const path = usePathname();
+  const category = searchParams.get("category");
 
 
   const categoryes = [
@@ -41,6 +31,15 @@ function CoursesFilter() {
     setOpenFilter(false)
   }
 
+  console.log(category)
+
+
+  function buildCategoryUrl(catHref: string) {
+    const params = new URLSearchParams(searchParams)
+    params.set("to", "3")
+    params.set("category", catHref)
+    return `/courses?${params.toString()}`
+  }
 
   return (
     <>
@@ -66,14 +65,15 @@ function CoursesFilter() {
             <h3 className='font-bold'>Category</h3>
           </div>
           <ul className='flex flex-col gap-6'>
-            {categoryes.map((category: any) => (
-              <li className='text-sm' key={category.id} onClick={closeFilterHandler}>
+            {categoryes.map((cat: any) => (
+              <li className='text-sm' key={cat.id} onClick={closeFilterHandler}>
                 <Link
-                  href={buildCategoryUrl(category.href)}
+                  href={buildCategoryUrl(cat.href)}
+                  scroll={false}
                   className='flex items-center gap-2'
                 >
                   <div
-                    className={`w-3.5 h-3.5 rounded-xs border-1 ${path === `/courses${category.href}` ?
+                    className={`w-3.5 h-3.5 rounded-xs border-1 ${category === `${cat.href}` ?
                       "bg-green-500"
                       :
                       ""}`
@@ -81,7 +81,7 @@ function CoursesFilter() {
                   >
                     {/* GREEN CHECKBOX */}
                   </div>
-                  {category.title}
+                  {cat.title}
                 </Link>
               </li>
             ))}

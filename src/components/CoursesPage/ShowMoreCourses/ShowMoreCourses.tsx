@@ -6,7 +6,8 @@ import { useSearchParams } from 'next/navigation'
 function ShowMoreCourses({ courseCount }: any) {
 
     const searchParams = useSearchParams()
-    const [count, setCount] = useState<number>(6)
+    const to = Number(searchParams.get("to"));
+    const [count, setCount] = useState<number>(to + 3)
 
     const showMoreHandler = () => {
         if (courseCount > count) {
@@ -16,9 +17,6 @@ function ShowMoreCourses({ courseCount }: any) {
         }
     }
 
-    useEffect(() => {
-        setCount(6)
-    }, [])
 
     function buildUrl() {
         const params = new URLSearchParams(searchParams)
@@ -28,8 +26,9 @@ function ShowMoreCourses({ courseCount }: any) {
 
     return (
         <Link
-            className="button-green-border"
             href={buildUrl()}
+            scroll={false}
+            className="button-green-border"
             onClick={showMoreHandler}
         >
             Show More

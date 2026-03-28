@@ -8,7 +8,7 @@ function NavLinks() {
 
     const pages = [
         { id: 1, pageName: "Home", href: "/" },
-        { id: 2, pageName: "Courses", href: "/courses" },
+        { id: 2, pageName: "Courses", href: "/courses?category=&to=3" },
         { id: 3, pageName: "About", href: "/about" },
     ]
 
