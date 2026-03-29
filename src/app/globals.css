@@ -335,6 +335,10 @@ body {
         @apply bg-gray-400/50 rounded-md text-xs font-bold opacity-70 cursor-not-allowed
     }
 
+    .green-button {
+        @apply px-4 py-2 bg-[var(--green-color)] rounded-md text-sm text-black font-semibold
+    }
+
     /* HEADER */
     .header-utilites {
         @apply bg-[var(--white-bg)] dark:bg-[var(--dark-bg2)] h-20 md:h-22 border-1 border-gray-800/20 dark:border-white/20

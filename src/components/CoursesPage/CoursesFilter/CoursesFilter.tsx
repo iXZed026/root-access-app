@@ -70,7 +70,7 @@ function CoursesFilter() {
                 <Link
                   href={buildCategoryUrl(cat.href)}
                   scroll={false}
-                  className='flex items-center gap-2'
+                  className='flex items-center gap-2 click'
                 >
                   <div
                     className={`w-3.5 h-3.5 rounded-xs border-1 ${category === `${cat.href}` ?

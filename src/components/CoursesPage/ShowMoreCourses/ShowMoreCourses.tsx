@@ -28,7 +28,7 @@ function ShowMoreCourses({ courseCount }: any) {
         <Link
             href={buildUrl()}
             scroll={false}
-            className="button-green-border"
+            className="green-button click"
             onClick={showMoreHandler}
         >
             Show More
