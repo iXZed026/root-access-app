@@ -64,7 +64,7 @@ async function CoursesWrapper({ title }: IProps) {
                         </h2>
                         <Link
                             className='fcc gap-.5 hover:text-[var(--green-color)] transition-all'
-                            href={"/courses"}
+                            href={"/courses?category=all&to=3"}
                         >
                             <span className='md:text-md text-sm font-semibold'>
                                 Show All

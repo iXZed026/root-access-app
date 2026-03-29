@@ -16,7 +16,7 @@ function CoursesFilter() {
 
 
   const categoryes = [
-    { id: 1, title: "All", href: "" },
+    { id: 1, title: "All", href: "all" },
     { id: 2, title: "Frontend", href: "frontend" },
     { id: 3, title: "Backend", href: "backend" },
     { id: 4, title: "Security", href: "security" },
@@ -73,7 +73,7 @@ function CoursesFilter() {
                   className='flex items-center gap-2'
                 >
                   <div
-                    className={`w-3.5 h-3.5 rounded-xs border-1 ${category === `${cat.href}` ?
+                    className={`w-3.5 h-3.5 rounded-xs border-1z ${category === `${cat.href}` ?
                       "bg-green-500"
                       :
                       ""}`

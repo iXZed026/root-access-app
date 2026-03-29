@@ -1,6 +1,6 @@
 import CourseBox from "@/components/CourseBox/CourseBox";
 import ShowMoreCourses from "@/components/CoursesPage/ShowMoreCourses/ShowMoreCourses";
-import Link from "next/link";
+
 
 async function Courses({ searchParams }: any) {
 
@@ -10,7 +10,7 @@ async function Courses({ searchParams }: any) {
     let courseCount;
 
     try {
-        const res = await fetch(`http://localhost:3000/api/courses?to=${params.to ? params.to : 3}&category=${params.category ? params.category : ''}`);
+        const res = await fetch(`http://localhost:3000/api/courses?to=${params.to ? params.to : 3}&category=${params.category ? params.category : 'all'}`);
 
         if (res.status === 200) {
             const data = await res.json();

@@ -34,11 +34,11 @@ export async function GET(req: NextRequest) {
         let newCourses
         let count;
 
-        if (category) {
+        if (category && category !== "all") {
                 let filterCourses = sliceCourses.filter(course => course.category === category)
                 count = filterCourses.length
                 newCourses =  filterCourses.slice(0,to)
-        } else {
+        } else if(category==="all"){
             newCourses = sliceCourses.slice(0, to)
             count = sliceCourses.length
         }
