@@ -1,24 +1,36 @@
 import CourseBox from "@/components/CourseBox/CourseBox";
 import ShowMoreCourses from "@/components/CoursesPage/ShowMoreCourses/ShowMoreCourses";
 
+interface ICoursesSearchParams {
+    to?: string;
+    category?: string;
+    [key: string]: string | undefined;
+}
 
-async function Courses({ searchParams }: any) {
+interface ICoursesProps {
+    searchParams: Promise<ICoursesSearchParams>;
+}
 
-    const params = await searchParams
+
+async function Courses({ searchParams }: ICoursesProps) {
+
+    const { to, category } = await searchParams
 
     let courses = [];
     let courseCount;
 
     try {
-        const res = await fetch(`http://localhost:3000/api/courses?to=${params.to ? params.to : 3}&category=${params.category ? params.category : 'all'}`);
+        const res = await
+            fetch(
+                `http://localhost:3000/api/courses?to=${to ? to : 3}&category=${category ? category : 'all'}`
+            );
+        const data = await res.json();
 
         if (res.status === 200) {
-            const data = await res.json();
             courses = data.data;
             courseCount = data.count
-            console.log(data)
         } else {
-            console.log(res.status)
+            console.log("/courses: ", data.message, "", res.status)
         }
     }
     catch (err) {
@@ -27,17 +39,23 @@ async function Courses({ searchParams }: any) {
 
 
     return (
-        <div>
+        <div className="w-full">
             <div className="courses mb-10">
                 {courses.length > 0 ? (
                     courses.map((course: any) => <CourseBox key={course.id} {...course} />
                     ))
                     : (
-                        <h2>loading....</h2>
+                        <div className="w-full col-span-12 h-[63vh] fcc">
+                            <h2
+                                className="animate-spin border-t-6 border-t-green-600 rounded-full p-6"
+                            >
+
+                            </h2>
+                        </div>
                     )}
             </div>
             <div className="fcc">
-                {courses.length !== courseCount && (
+                {courses.length !== courseCount && courses.length > 0 && (
                     <ShowMoreCourses courseCount={courseCount} />
                 )}
             </div>

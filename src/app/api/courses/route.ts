@@ -27,23 +27,19 @@ export async function GET(req: NextRequest) {
     let to = Number(searchParams.get("to"))
     let category = searchParams.get("category")
 
-
-
-
     try {
         let newCourses
         let count;
 
         if (category && category !== "all") {
-                let filterCourses = sliceCourses.filter(course => course.category === category)
-                count = filterCourses.length
-                newCourses =  filterCourses.slice(0,to)
-        } else if(category==="all"){
-            newCourses = sliceCourses.slice(0, to)
+            let filterCourses = sliceCourses.filter(course => course.category === category)
+            count = filterCourses.length
+            newCourses = filterCourses.slice(0, to)
+        } else if (category === "all") {
             count = sliceCourses.length
+            newCourses = sliceCourses.slice(0, to)
         }
 
-        // return NextResponse.json({ data: [to, category], count: sliceCourses.length }, { status: 200 })
         return NextResponse.json({ data: newCourses, count: count }, { status: 200 })
 
     } catch (err) {

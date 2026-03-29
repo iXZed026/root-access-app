@@ -11,7 +11,7 @@ function layout({ children }: IChildren) {
                 <CoursesInfo />
             </div>
             <div className='lg:flex gap-4'>
-                <div className='lg:w-200 w-full mb-10'>
+                <div className='lg:w-120 w-full mb-10'>
                     <CoursesFilter />
                 </div>
                 {children}

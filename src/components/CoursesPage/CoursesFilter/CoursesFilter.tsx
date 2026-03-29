@@ -73,7 +73,7 @@ function CoursesFilter() {
                   className='flex items-center gap-2'
                 >
                   <div
-                    className={`w-3.5 h-3.5 rounded-xs border-1z ${category === `${cat.href}` ?
+                    className={`w-3.5 h-3.5 rounded-xs border-1 ${category === `${cat.href}` ?
                       "bg-green-500"
                       :
                       ""}`
