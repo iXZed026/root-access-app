@@ -199,19 +199,6 @@ body {
     }
 }
 
-.courses-filters-close{
-    animation: coursesFilterCloseAni .25s ease-in-out 1;
-    top: 1000px;
-}
-
-@keyframes coursesFilterCloseAni {
-    0%{
-        top: 0;
-    }
-    100%{
-        opacity: 0;
-    }
-} 
 
 /*        COURSE-BOX        */
 
@@ -411,3 +398,4 @@ body {
     }
 
 }
+
