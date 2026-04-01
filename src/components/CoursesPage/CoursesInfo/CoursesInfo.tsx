@@ -1,12 +1,24 @@
-import React from 'react'
-import { BiBox, BiUser } from 'react-icons/bi'
-import { BsListColumnsReverse } from 'react-icons/bs'
-import { CgCollage } from 'react-icons/cg'
-import { FaChalkboardTeacher } from 'react-icons/fa'
-import { GiTeacher } from 'react-icons/gi'
-import { MdProductionQuantityLimits } from 'react-icons/md'
+import { BiBox, BiUser } from "react-icons/bi";
+import { GiTeacher } from "react-icons/gi";
 
-function CoursesInfo() {
+
+async function CoursesInfo() {
+
+  let coursesInfo
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/courses/info`);
+    const data = await res.json()
+
+    if (res.status === 200) {
+      coursesInfo = data.data;
+    }
+
+  }
+  catch (err) {
+    console.log("Failed to fetch /courses/info: ", err)
+  }
+
   return (
     <div className="relative min-h-100 mb-10">
       <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 bg-[var(--green-color)] py-23 rounded-xl">
@@ -22,7 +34,7 @@ function CoursesInfo() {
               <BiUser className='text-2xl text-gray-300' />
             </div>
             <div>
-              <div className='font-semibold text-sm mb-1'>9952+</div>
+              <div className='font-semibold text-sm mb-1'>{coursesInfo.usersCount}</div>
               <div className='text-sm '>Users</div>
             </div>
           </div>
@@ -31,7 +43,7 @@ function CoursesInfo() {
               <BiBox className='text-2xl text-gray-300' />
             </div>
             <div>
-              <div className='font-semibold text-sm mb-1'>9952+</div>
+              <div className='font-semibold text-sm mb-1'>{coursesInfo.coursesCount}</div>
               <div className='text-sm '>Courses</div>
             </div>
           </div>
@@ -40,8 +52,8 @@ function CoursesInfo() {
               <GiTeacher className='text-2xl text-gray-300' />
             </div>
             <div>
-              <div className='font-semibold text-sm mb-1'>9952+</div>
-              <div className='text-sm '>Teachers</div>
+              <div className='font-semibold text-sm mb-1'>{coursesInfo.instructorsCount}</div>
+              <div className='text-sm '>instructor</div>
             </div>
           </div>
         </div>
