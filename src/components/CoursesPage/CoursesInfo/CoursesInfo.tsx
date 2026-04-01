@@ -4,7 +4,7 @@ import { GiTeacher } from "react-icons/gi";
 
 async function CoursesInfo() {
 
-  let coursesInfo
+  let coursesInfo 
 
   try {
     const res = await fetch(`http://localhost:3000/api/courses/info`);
@@ -20,11 +20,11 @@ async function CoursesInfo() {
   }
 
   return (
-    <div className="relative min-h-100 mb-10">
-      <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 bg-[var(--green-color)] py-23 rounded-xl">
+    <div className="relative md:min-h-100 min-h-90">
+      <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 bg-[var(--green-color)] md:py-23 py-20 rounded-xl">
         {/** GREEN-BOX */}
       </div>
-      <div className='absolute top-1/2 left-1/2 -translate-1/2 -translate-y-1/2 bg-[#242424] text-white dark:bg-[var(--dark-bg2)] md:py-17 py-8 w-[97%] mx-auto rounded-xl'>
+      <div className='absolute top-1/2 left-1/2 -translate-1/2 -translate-y-1/2 bg-[#242424] text-white dark:bg-[var(--dark-bg2)] md:py-17 py-5 w-[97%] mx-auto rounded-xl'>
         <div className='text-center md:mb-15 mb-10'>
           <h1 className='md:text-4xl text-xl font-bold'>All Courses</h1>
         </div>

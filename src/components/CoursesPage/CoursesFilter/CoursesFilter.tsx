@@ -53,7 +53,7 @@ function CoursesFilter() {
         </div>
       </div>
 
-      <div className={`courses-filters ${openFilter ? "" : "hidden"}`}>
+      <div className={`courses-filters ${openFilter ? "" : "md:block hidden"}`}>
         <CgClose
           className='mb-5 sm:hidden click cursor-pointer hover:opacity-50 transition-colors'
           onClick={closeFilterHandler}

@@ -3,6 +3,12 @@ import Course from "../../../../../model/Course";
 import User from "../../../../../model/User";
 import { NextResponse } from "next/server";
 
+interface ICoursesInfo {
+    coursesCount: number,
+    usersCount: number,
+    instructorsCount: number
+}
+
 let sliceCourses = [
     { id: 1, title: "Nextjs course", score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239, category: "backend" },
     { id: 2, title: "Reactjs course", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/flutter.webp", usersCount: 882, category: "frontend" },
