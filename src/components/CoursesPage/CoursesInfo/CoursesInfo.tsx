@@ -1,8 +1,53 @@
 import React from 'react'
+import { BiBox, BiUser } from 'react-icons/bi'
+import { BsListColumnsReverse } from 'react-icons/bs'
+import { CgCollage } from 'react-icons/cg'
+import { FaChalkboardTeacher } from 'react-icons/fa'
+import { GiTeacher } from 'react-icons/gi'
+import { MdProductionQuantityLimits } from 'react-icons/md'
 
 function CoursesInfo() {
   return (
-    <div className='py-50'>CoursesInfo</div>
+    <div className="relative min-h-100 mb-10">
+      <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 bg-[var(--green-color)] py-23 rounded-xl">
+        {/** GREEN-BOX */}
+      </div>
+      <div className='absolute top-1/2 left-1/2 -translate-1/2 -translate-y-1/2 bg-[#242424] text-white dark:bg-[var(--dark-bg2)] md:py-17 py-8 w-[97%] mx-auto rounded-xl'>
+        <div className='text-center md:mb-15 mb-10'>
+          <h1 className='md:text-4xl text-xl font-bold'>All Courses</h1>
+        </div>
+        <div className='fsc md:w-[60%] w-[85%] mx-auto'>
+          <div className='md:flex text-center gap-2'>
+            <div className='rounded-lg bg-gray-500/30 p-3 fcc'>
+              <BiUser className='text-2xl text-gray-300' />
+            </div>
+            <div>
+              <div className='font-semibold text-sm mb-1'>9952+</div>
+              <div className='text-sm '>Users</div>
+            </div>
+          </div>
+          <div className='md:flex text-center gap-2'>
+            <div className='rounded-lg bg-gray-500/30 p-3 fcc'>
+              <BiBox className='text-2xl text-gray-300' />
+            </div>
+            <div>
+              <div className='font-semibold text-sm mb-1'>9952+</div>
+              <div className='text-sm '>Courses</div>
+            </div>
+          </div>
+          <div className='md:flex text-center gap-2'>
+            <div className='rounded-lg bg-gray-500/30 p-3 fcc'>
+              <GiTeacher className='text-2xl text-gray-300' />
+            </div>
+            <div>
+              <div className='font-semibold text-sm mb-1'>9952+</div>
+              <div className='text-sm '>Teachers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   )
 }
 
