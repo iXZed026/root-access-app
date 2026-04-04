@@ -171,7 +171,6 @@ body {
 @keyframes heroTextAni {
     0% {
         transform: translate(-150, 0);
-        gap: 0;
         opacity: 0;
     }
 }
@@ -195,7 +194,6 @@ body {
 @keyframes coursesFilterAni {
     0% {
         top: 700px;
-        opacity: 0;
     }
 }
 
@@ -205,7 +203,6 @@ body {
 .course-box-body {
     transition: all .35s ease-out;
     transform: scale(1);
-    /* min-height: 310px; */
 }
 
 .course-box-body:hover {
