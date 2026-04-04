@@ -1,4 +1,5 @@
 import AboutOpration from '@/components/AboutPage/AboutOpration'
+import AboutServices from '@/components/AboutPage/AboutServices'
 import React from 'react'
 
 function About() {
@@ -10,7 +11,8 @@ function About() {
                     <h2 className='mb-4 font-semibold text-lg'>Welcome to Root Access</h2>
                     <p className='leading-7'>Root Access is a learning platform dedicated to helping people grow their skills in IT and modern technologies.We design practical, up‑to‑date training courses that focus on real‑world experience rather than theory alone.Our mission is to make technical knowledge accessible, clear, and useful for learners at any level.Each course is crafted by experts who understand the needs of today’s tech industry.At Root Access, we empower you to build confidence, gain hands‑on skills, and move forward in your IT journey.</p>
                 </div>
-                <AboutOpration/>
+                <AboutOpration />
+                <AboutServices />
             </div>
         </div>
     )
