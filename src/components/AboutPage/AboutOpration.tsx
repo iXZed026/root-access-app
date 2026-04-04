@@ -3,8 +3,8 @@ import React from 'react'
 function AboutOpration() {
     return (
         <div>
-            <h2 className='mb-4 text-lg font-semibold'>Misson And Vision</h2>
-            <ul className='leading-7 list-disc list-inside marker:text-[var(--green-color)]'>
+            <h2 className='about-title'>Misson And Vision</h2>
+            <ul className='about-list'>
                 <li>
                     To provide practical, accessible, and high‑quality IT education that empowers learners to build real‑world skills.
                 </li>

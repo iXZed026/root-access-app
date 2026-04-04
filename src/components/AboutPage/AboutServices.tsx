@@ -3,8 +3,8 @@ import React from 'react'
 function AboutServices() {
     return (
         <div>
-            <h2 className='mb-4 text-lg font-semibold'>Root Access Services</h2>
-            <ul className='leading-7 list-disc list-inside marker:text-[var(--green-color)]'>
+            <h2 className='about-title'>Root Access Services</h2>
+            <ul className='about-list'>
                 <li>Comprehensive IT training programs designed for real-world skills</li>
                 <li>Hands-on labs and practical exercises for deeper learning</li>
                 <li>Beginner‑to‑advanced courses tailored to different skill levels</li>

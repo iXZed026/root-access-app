@@ -3,8 +3,8 @@ import React from 'react'
 function AboutWhyUs() {
     return (
         <div>
-            <h2 className='mb-4 text-lg font-semibold'>Root Access Team</h2>
-            <ul className='leading-7 list-disc list-inside marker:text-[var(--green-color)]'>
+            <h2 className='about-title'>Root Access Team</h2>
+            <ul className='about-list'>
                 <li>
                     High-Level Support: You won’t be alone during your learning journey, as strong support is always available to resolve issues and answer your questions.
                 </li>
