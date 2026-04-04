@@ -1,6 +1,7 @@
 import AboutOpration from '@/components/AboutPage/AboutOpration'
 import AboutServices from '@/components/AboutPage/AboutServices'
 import AboutTeam from '@/components/AboutPage/AboutTeam'
+import AboutWhyUs from '@/components/AboutPage/AboutWhyUs'
 import React from 'react'
 
 function About() {
@@ -15,6 +16,7 @@ function About() {
                 <AboutOpration />
                 <AboutServices />
                 <AboutTeam />
+                <AboutWhyUs />
             </div>
         </div>
     )
