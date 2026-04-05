@@ -9,13 +9,13 @@ interface IProps {
 
 async function CoursesWrapper({ title }: IProps) {
     let sliceCourses = [
-        { id: 1, title: "Nextjs course", score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239 },
-        { id: 2, title: "Reactjs course", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 882 },
-        { id: 3, title: "Javascript course", score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 12 },
-        { id: 4, title: "Talwind CSS course", score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 485 },
-        { id: 5, title: "CSS course", score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 637 },
-        { id: 6, title: "Bootstrap course", score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 50 },
-        { id: 7, title: "Github", score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29 },
+        { id: 1, title: "Nextjs course", users: [{ name: "danyal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239 },
+        { id: 2, title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 882 },
+        { id: 3, title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 12 },
+        { id: 4, title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 485 },
+        { id: 5, title: "CSS course", users: [{ name: "sara" },], score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 637 },
+        { id: 6, title: "Bootstrap course", users: [{ name: "soheil" },], score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 50 },
+        { id: 7, title: "Github", users: [{ name: "farhad" }, { name: "reza" }, { name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29 },
     ];
     try {
 
@@ -26,13 +26,13 @@ async function CoursesWrapper({ title }: IProps) {
         switch (title?.toUpperCase()) {
             case "NEW":
                 // sliceCourses = courses.slice(courses.length - 4);
-                sliceCourses = sliceCourses.slice(sliceCourses.length - 4);
+                sliceCourses = sliceCourses.reverse().slice(0,4);
                 break;
             case "POPULAR":
                 // sliceCourses = courses.sort();
-                sliceCourses = sliceCourses.sort()
+                sliceCourses = sliceCourses.sort((a, b) => b.users.length - a.users.length).slice(0, 4)
                 break;
-            default:
+            default:    
                 break;
         }
 
@@ -54,10 +54,10 @@ async function CoursesWrapper({ title }: IProps) {
 
 
     return (
-        <div className='min-h-[60vh] py-10 select-none'>
+        <div className='min-h-[60vh] py-10 select-none mb-10'>
             {title?.trim() !== "all" && (
                 title?.trim() !== "" && (
-                    <div className='py-4 mb-10 fsc border-y-2 border-y-black/80 dark:border-y-white/80'>
+                    <div className='py-4 mb-15 fsc dark:border-y-white/80'>
                         <h2 className='md:text-2xl text-xl font-bold'>
                             {newTitle(title)}
                             <span className='text-[var(--green-color)]'> Root Access Courses</span>

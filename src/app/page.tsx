@@ -8,6 +8,7 @@ function Home() {
     <div>
       <Hero />
       <CoursesWrapper title={'new'} />
+      <CoursesWrapper title={'popular'} />
     </div>
   )
 }
