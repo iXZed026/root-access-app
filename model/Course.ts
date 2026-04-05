@@ -9,6 +9,12 @@ interface ICourse extends Document {
     category: string,
     scores: number;
     instructor: number;
+    encrollUsers: Array<{
+        userID: string;
+        name: string,
+        userName: string,
+        email: string
+    }>;
     videos: Array<{
         videoURL: string;
         createAt: Date;
@@ -76,7 +82,18 @@ const CourseSchema: Schema = new Schema({
             }
         ],
         default: []
-    }
+    },
+    encrollUsers: {
+        type: [
+            {
+                userID: { type: String, required: true },
+                name: { type: String, required: true },
+                userName: { type: String, required: true },
+                email: { type: String, required: true },
+            }
+        ],
+        default: []
+    },
 })
 
 export default mongoose.models.Course || mongoose.model<ICourse>("Course", CourseSchema);
