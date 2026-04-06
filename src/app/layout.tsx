@@ -40,7 +40,7 @@ export default function RootLayout({
       </head>
       <body
         cz-shortcut-listen="true"
-        className={`${manrope.className} bg-[var(--light-bg2)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]`}
+        className={`${manrope.className} body`}
       >
         <Layout>
           {children}

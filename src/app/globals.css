@@ -23,6 +23,7 @@ body {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    transition: all .2s ease;
 }
 
 
@@ -31,7 +32,7 @@ body {
 .button {
     cursor: pointer;
     border-radius: 10px;
-    font-size: small;
+
 }
 
 .click:active {
@@ -302,6 +303,12 @@ body {
     }
 
 
+    /* BODY */
+
+    .body {
+        @apply bg-[var(--light-bg2)] text-[var(--black-color)] dark:bg-[var(--dark-bg)] dark:text-[var(--white-color)]
+    }
+
     /* BUTTON */
     .button-green-border {
         @apply border-2 border-[var(--green-color)] md:p-2.5 p-1.5 text-[var(--green-color)] font-semibold hover:bg-green-200/5 transition-all
@@ -320,7 +327,7 @@ body {
     }
 
     .green-button {
-        @apply px-4 py-2 bg-[var(--green-color)] rounded-md text-sm text-black font-semibold
+        @apply px-4 py-2 bg-[var(--green-color)] rounded-md text-black font-semibold
     }
 
     /* HEADER */
