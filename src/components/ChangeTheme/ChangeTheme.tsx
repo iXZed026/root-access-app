@@ -32,7 +32,7 @@ function ChangeTheme() {
   }
 
   return (
-    <button className="click navbar-icon cursor-pointer" onClick={changeThemeHandler}>
+    <button className="click md:block hidden navbar-icon cursor-pointer" onClick={changeThemeHandler}>
       {isDark ? <MdOutlineLightMode /> : <MdOutlineDarkMode />}
     </button>
   );
