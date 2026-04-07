@@ -67,6 +67,29 @@ body {
     cursor: pointer;
 }
 
+/*        NAVBAR-HUMBURGER        */
+.openNavbar {
+    left: 0;
+    animation: openNavbarAni .15s ease-in-out 1;
+}
+
+@keyframes openNavbarAni {
+    0% {
+        left: -300;
+    }
+}
+
+.closeNavbar {
+    left: -300;
+    animation: closeNavbarAni .15s ease-in-out 1;
+}
+
+@keyframes closeNavbarAni {
+    0% {
+        left: 0;
+    }
+}
+
 /*       PROFILE       */
 
 .profile-popup {
@@ -333,6 +356,11 @@ body {
     /* HEADER */
     .header-utilites {
         @apply bg-[var(--white-bg)] dark:bg-[var(--dark-bg2)] h-20 md:h-22 border-1 border-gray-800/20 dark:border-white/20
+    }
+
+    /* HUMB */
+    .humb-navbar {
+        @apply w-[300px] h-[100vh] px-3 fixed top-0 left-0 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] z-30
     }
 
     /* LOGIN/SINGUP */

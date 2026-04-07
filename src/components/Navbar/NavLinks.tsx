@@ -1,8 +1,17 @@
 "use client"
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Dispatch, SetStateAction } from 'react';
+import { BsArrowRight } from 'react-icons/bs';
+import { GrNext } from 'react-icons/gr';
 
-function NavLinks() {
+interface IChangeThemeProps {
+    setIsOpen: Dispatch<SetStateAction<boolean>>
+}
+
+function NavLinks(props: IChangeThemeProps) {
+
+    const { setIsOpen } = props;
 
     const path = usePathname();
 
@@ -13,15 +22,19 @@ function NavLinks() {
     ]
 
     return (
-        <nav className='text-sm md:block hidden'>
-            <ul className='fcc gap-6'>
+        <nav className='text-sm'>
+            <ul className='md:flex-row flex  flex-col md:gap-6 gap-3'>
                 {pages.map(page => (
                     <li className='click' key={page.id}>
                         <Link
                             href={page.href}
-                            className={`hover:text-[var(--green-color)] transition-all ${path === page.href ? "font-extrabold" : ""}`}
+                            className={
+                                `w-full fsc hover:text-[var(--green-color)] transition-all ${path === page.href ? "font-extrabold" : ""}
+                                `}
+                            onClick={() => setIsOpen(false)}
                         >
                             {page.pageName}
+                            <GrNext className='md:hidden' />
                         </Link>
                     </li>
                 ))}
@@ -31,3 +44,4 @@ function NavLinks() {
 }
 
 export default NavLinks
+

@@ -9,6 +9,7 @@ import { useMyProfileContext } from '@/context/MyProfileProvider'
 import { FaRegUser } from "react-icons/fa";
 import { BsCart3 } from "react-icons/bs";
 import ProfileSummery from './ProfileSummery'
+import HumburgerMenu from './HumburgerMenu'
 
 
 function Navbar() {
@@ -23,12 +24,23 @@ function Navbar() {
             className={`${path == "/login" || path == "/register" ? "hidden" : "header-utilites fcc "}`}>
             <Container>
                 <div className='fsc'>
-                    <div className='fsc gap-11'>
-                        <Logo />
-                        <NavLinks />
+                    <div className='fsc gap-11 md:w-auto w-full'>
+                        <HumburgerMenu />
+                        <div className='md:block hidden'>
+                            <Logo />
+                        </div>
+                        <div className='md:block hidden'>
+                            <NavLinks />
+                        </div>
+                        
                     </div>
-                    <div className='fcc md:gap-6 gap-4'>
-                        <ChangeTheme />
+                    <div className='md:hidden md:flex-none flex items-center justify-center w-full '>
+                        <Logo />
+                    </div>
+                    <div className='md:fcc fec md:gap-6 gap-2 md:w-auto w-full'>
+                        <div className='md:block hidden'>
+                            <ChangeTheme />
+                        </div>
                         {myProfile && Object.keys(myProfile).length !== 0 ? (
                             <>
                                 <div>
@@ -46,9 +58,9 @@ function Navbar() {
                         ) : (
                             <Link
                                 href="/login"
-                                className='button button-green-border click'
+                                className='button green-button text-xs click'
                             >
-                                Login | Signup
+                                Sign in
                             </Link>
                         )}
                     </div>
