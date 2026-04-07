@@ -31,7 +31,7 @@ function NavLinks(props: IChangeThemeProps) {
                             className={
                                 `w-full fsc hover:text-[var(--green-color)] transition-all ${path === page.href ? "font-extrabold" : ""}
                                 `}
-                            onClick={() => setIsOpen(false)}
+                            onClick={() => setIsOpen && setIsOpen(false)}
                         >
                             {page.pageName}
                             <GrNext className='md:hidden' />
