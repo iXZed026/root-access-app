@@ -2,20 +2,19 @@ import Link from 'next/link'
 import React from 'react'
 import { BsStarFill } from 'react-icons/bs'
 import { BiUser } from 'react-icons/bi'
+import CoursesImage from './CoursesImage';
 
 function CourseBox(props: any) {
 
-    const { id, title, description, courseImage, score, usersCount, price ,} = props;
+    const { id, title, description, courseImage, score, usersCount, price, } = props;
+
+    console.log(courseImage)
 
     return (
-        <Link href={`courses/1`} className='xl:col-span-3 md:col-span-4 col-span-6'>
+        <Link href={`courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
             <div className='course-box-body flex sm:flex-col gap-1'>
                 <div className='sm:w-full w-5/6 fcc'>
-                    <img
-                        className='sm:rounded-xl rounded-md '
-                        src={courseImage}
-                        alt="course img"
-                    />
+                    <CoursesImage  courseImage={courseImage}/>
                 </div>
                 <div className='md:p-3 p-2 flex flex-col sm:gap-6 gap-3 justify-between w-full'>
                     <div>

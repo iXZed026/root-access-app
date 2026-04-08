@@ -54,10 +54,10 @@ async function CoursesWrapper({ title }: IProps) {
 
 
     return (
-        <div className='min-h-[60vh] py-10 select-none mb-10'>
+        <div className='min-h-[60vh] py-10 select-none mt-10'>
             {title?.trim() !== "all" && (
                 title?.trim() !== "" && (
-                    <div className='py-4 mb-15 fsc dark:border-y-white/80'>
+                    <div className='py-4 md:mb-10 mb-5 fsc dark:border-y-white/80'>
                         <h2 className='md:text-2xl text-xl font-bold'>
                             {newTitle(title)}
                             <span className='text-[var(--green-color)]'> Root Access Courses</span>

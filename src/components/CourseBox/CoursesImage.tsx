@@ -1,0 +1,24 @@
+"use client"
+import React, { useState } from 'react'
+
+function CoursesImage({ courseImage }: any) {
+
+    const [src, setSrc] = useState<string>("../../images/course-no-image.png")
+
+
+    return (
+        <img
+            className='sm:rounded-xl rounded-md object-contain w-full'
+            src={src}
+            onLoad={() => {
+                setSrc("../../images/course-no-image.png")
+            }}
+            onError={() => {
+                setSrc("../../images/course-no-image.png")
+            }}
+            alt="course img"
+        />
+    )
+}
+
+export default CoursesImage
