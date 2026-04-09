@@ -243,6 +243,35 @@ body {
     transform: scale(1.03);
 }
 
+/*        COURSE        */
+.course-price {
+    position: relative;
+}
+
+.course-price::after {
+    content: "";
+    top: 50%;
+    bottom: 50%;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 2px;
+     background-color: var(--lightBlack-color);
+     border-radius: 10px;
+}
+
+.dark .course-price::after {
+    content: "";
+    top: 50%;
+    bottom: 50%;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--lightWhite-color);
+    border-radius: 10px;
+}
+
 /*        FOOTER        */
 
 .footer {

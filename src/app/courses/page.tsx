@@ -1,4 +1,6 @@
 import CourseBox from "@/components/CourseBox/CourseBox";
+import CoursesFilter from "@/components/CoursesPage/CoursesFilter/CoursesFilter";
+import CoursesInfo from "@/components/CoursesPage/CoursesInfo/CoursesInfo";
 import ShowMoreCourses from "@/components/CoursesPage/ShowMoreCourses/ShowMoreCourses";
 
 interface ICoursesSearchParams {
@@ -39,27 +41,37 @@ async function Courses({ searchParams }: ICoursesProps) {
 
 
     return (
-        <div className="w-full">
-            <div className="courses mb-10">
-                {courses.length > 0 ? (
-                    courses.map((course: any) => <CourseBox key={course.id} {...course} />
-                    ))
-                    : (
-                        <div className="w-full col-span-12 h-[63vh] fcc">
-                            <h2
-                                className="animate-spin border-t-6 border-t-green-600 rounded-full p-6"
-                            >
-
-                            </h2>
-                        </div>
-                    )}
+        <div>
+            <div>
+                <CoursesInfo />
             </div>
-            <div className="fcc">
-                {courses.length !== courseCount && courses.length > 0 && (
-                    <ShowMoreCourses courseCount={courseCount} />
-                )}
-            </div>
+            <div className='lg:flex gap-4'>
+                <div className='lg:w-120 w-full mb-3'>
+                    <CoursesFilter />
+                </div>
+                <div className="w-full">
+                    <div className="courses mb-10">
+                        {courses.length > 0 ? (
+                            courses.map((course: any) => <CourseBox key={course.id} {...course} />
+                            ))
+                            : (
+                                <div className="w-full col-span-12 h-[63vh] fcc">
+                                    <h2
+                                        className="animate-spin border-t-6 border-t-green-600 rounded-full p-6"
+                                    >
 
+                                    </h2>
+                                </div>
+                            )}
+                    </div>
+                    <div className="fcc">
+                        {courses.length !== courseCount && courses.length > 0 && (
+                            <ShowMoreCourses courseCount={courseCount} />
+                        )}
+                    </div>
+
+                </div>
+            </div>
         </div>
     )
 }
