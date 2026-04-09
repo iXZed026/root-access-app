@@ -1,4 +1,5 @@
-import CourseHeader from '@/components/CoursesPage/Ciourse/CourseHeader/CourseHeader';
+import CourseBody from '@/components/CoursesPage/CioursePage/CourseBody/CourseBody';
+import CourseHeader from '@/components/CoursesPage/CioursePage/CourseHeader/CourseHeader';
 
 
 async function Course({ params }: { params: { id: string } }) {
@@ -25,6 +26,7 @@ async function Course({ params }: { params: { id: string } }) {
             {course ? (
                 <>
                     <CourseHeader {...course} />
+                    <CourseBody {...course} />
                 </>
             ) : (
                 <h2>Loading...</h2>
