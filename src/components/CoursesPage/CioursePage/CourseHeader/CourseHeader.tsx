@@ -17,7 +17,7 @@ function CourseHeader({ title, courseImage, off, price, description }: ICourseHe
     }
 
     return (
-        <div>
+        <div className='mb-20'>
             <div className='xl:flex-row flex flex-col gap-10 mt-20'>
                 <div className='xl:w-full md:w-4/5 mx-auto w-full'>
                     <CoursesImage courseImage={courseImage} />
