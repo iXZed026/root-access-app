@@ -1,7 +1,6 @@
 "use client"
 import { IChildren } from '@/types/Chilren';
 import { usePathname } from 'next/navigation';
-import React from 'react'
 
 function FooterWrapper({ children }: IChildren) {
 

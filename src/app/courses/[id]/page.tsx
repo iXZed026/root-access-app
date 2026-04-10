@@ -24,10 +24,12 @@ async function Course({ params }: { params: { id: string } }) {
     return (
         <>
             {course ? (
-                <>
+                <div className='overflow-hidden'>
+                    <div className="page-animation">
                     <CourseHeader {...course} />
                     <CourseBody {...course} />
-                </>
+                    </div>
+                </div>
             ) : (
                 <h2>Loading...</h2>
             )
