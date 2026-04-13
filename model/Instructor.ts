@@ -1,9 +1,9 @@
 import mongoose, { Schema, Document } from "mongoose";
 
 
-interface IInstructor extends Document {
+export interface IInstructor extends Document {
     fullName: string,
-    about: string,
+    stack: string,
     avatar: string,
 }
 
@@ -13,7 +13,7 @@ const InstructorSchema: Schema = new Schema({
         type: String,
         required: true
     },
-    about: String,
+    stack: String,
     avatar: String,
 
 })
