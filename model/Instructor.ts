@@ -13,9 +13,16 @@ const InstructorSchema: Schema = new Schema({
         type: String,
         required: true
     },
-    stack: String,
+    stack: { type: String, required: true },
     avatar: String,
-
+    about: { type: String, required: true },
+    socials: {
+        type: {
+            instagram: String,
+            telegram: String,
+            github: String,
+        }
+    }
 })
 
 export default mongoose.models.Instructor || mongoose.model<IInstructor>("Instructor", InstructorSchema);
