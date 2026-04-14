@@ -11,7 +11,7 @@ function CourseBox(props: any) {
     console.log(courseImage)
 
     return (
-        <Link href={`courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
+        <Link href={`/courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
             <div className='course-box-body flex sm:flex-col gap-1'>
                 <div className='sm:w-full w-5/6 fcc'>
                     <CoursesImage  courseImage={courseImage}/>

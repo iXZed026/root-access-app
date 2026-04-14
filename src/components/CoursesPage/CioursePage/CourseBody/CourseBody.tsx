@@ -6,7 +6,7 @@ function CourseBody({ course }: any) {
   return (
     <div className='grid grid-cols-12 gap-5'>
       <CourseVideos videos={course.videos} _id={course.id} />
-      <CourseInstructor instractorId={course.instractorId} />
+      <CourseInstructor instructorId={course.instructorId} />
     </div>
   )
 }

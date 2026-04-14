@@ -8,7 +8,7 @@ function CoursesImage({ courseImage }: any) {
 
     return (
         <img
-            className='sm:rounded-xl rounded-md object-contain w-full'
+            className='sm:rounded-xl rounded-md sm:h-auto h-full w-full'
             src={src}
             onLoad={() => {
                 setSrc("../../images/course-no-image.png")
