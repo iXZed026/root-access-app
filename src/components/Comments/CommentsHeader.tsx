@@ -21,7 +21,9 @@ function CommentsHeader({ comments }: any) {
             id: comments.length + 1,
             title: "Great job!",
             fullName: "Sara",
-            email: "sara@gmail.com"
+            email: "sara@gmail.com",
+            commentedAt:"2025/2/3",
+            profile:"/images/course-npp-image.png"
         }
         comments.push(newComment)
         console.log(comments)
@@ -59,6 +61,8 @@ function CommentsHeader({ comments }: any) {
                             border-[1px]
                             border-black/60
                             dark:border-white/60
+                            bg-[var(--light-bg2)]
+                             dark:bg-[var(--dark-bg)]
                             "
                         name="" id=""
                         placeholder="Add Your Comment"
