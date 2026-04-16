@@ -1,37 +1,49 @@
 "use client"
-import React, { useRef } from 'react'
+import React, {  useRef, useState } from 'react'
+import { BiPlay } from 'react-icons/bi';
 
-function Video({ src }: { src: string }) {
+function Video({ src, thumbnail }: { src: string, thumbnail: string }) {
 
+    const [playVideo, setPlayVideo] = useState<boolean>(false)
+    const [videoImg, setVideoImg] = useState<string>(thumbnail)
     const videoRef = useRef<HTMLVideoElement>(null);
 
-    function play() {
-        videoRef.current?.play();
-    }
 
-    function pause() {
-        videoRef.current?.pause();
-    }
-
-    const forward10 = () => {
+    function playVideoHandler() {
         if (!videoRef.current) return;
-        videoRef.current.currentTime += 10; 
-    };
-    return (
-        <>
-            <video
-                src={src}
-                className='w-full rounded-lg'
-                ref={videoRef}
-            >
+        setPlayVideo(true)
+        videoRef.current.play()
+    }
 
-            </video><br />
-            {/* <button onClick={play}>play</button><br />
-            <button onClick={pause}>pause</button><br />
-            <button onClick={forward10}>forward10</button><br /> */}
-        </>
+    return (
+        <div className='mb-3'>
+
+            <div className={`relative ${playVideo ? "hidden" : "block"}`}>
+                <img
+                    className={`w-full rounded-lg min-h-[453px]`}
+                    src={videoImg ? `${videoImg}` : "../../../images/course-no-image.png"}
+                    alt="Thumbnail"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                    {videoImg && (
+                        <BiPlay
+                            className='text-8xl text-green-500 cursor-pointer click'
+                            onClick={playVideoHandler}
+                        />
+                    )}
+                </div>
+            </div>
+            <div className={`${playVideo ? "block" : "hidden"}`}>
+                <video
+                    src={src}
+                    className={`w-full rounded-lg min-h-[453px]`}
+                    ref={videoRef}
+                    controls
+                />
+            </div>
+        </div>
 
     )
 }
 
-export default Video
+export default Video;

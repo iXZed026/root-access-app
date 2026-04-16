@@ -34,9 +34,9 @@ async function CourseVideo({ params }: any) {
                 video ? (
                     <div className='overflow-hidden min-h-[100vh] mt-10' >
                         <div className='page-animation'>
-                            <div className='grid grid-cols-12 md:gap-3 gap-y-15'>
+                            <div className='grid grid-cols-12 gap-3 gap-y-15'>
                                 <div className='lg:col-span-8 md:col-span-7 col-span-12'>
-                                    <Video src={video.src} />
+                                    <Video src={video.src} thumbnail={video.videoThumbnail} />
                                     <div className='bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg'>
                                         <div className='flex items-center mb-10 text-lg font-semibold gap-1'>
                                             <span>{typeof indexSession == "number" && (indexSession + 1)}.</span>

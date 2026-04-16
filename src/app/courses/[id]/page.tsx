@@ -1,4 +1,5 @@
 import CourseBody from '@/components/CoursesPage/CioursePage/CourseBody/CourseBody';
+import CourseFooter from '@/components/CoursesPage/CioursePage/CourseFooter/CourseFooter';
 import CourseHeader from '@/components/CoursesPage/CioursePage/CourseHeader/CourseHeader';
 
 
@@ -28,6 +29,7 @@ async function Course({ params }: { params: { id: string } }) {
                     <div className="page-animation">
                         <CourseHeader {...course} />
                         <CourseBody course={course} />
+                        <CourseFooter comments={course.comments}/>
                     </div>
                 </div>
             ) : (

@@ -17,8 +17,6 @@ async function CourseInstructor({ instructorId, children }: ICourseInstructorPro
 
         if (res.status === 200) {
             instructore = await data.data
-            console.log(instructore)
-            console.log(instructorId)
         }
 
     } catch (err) {
