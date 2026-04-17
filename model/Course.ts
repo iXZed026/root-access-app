@@ -8,7 +8,7 @@ interface ICourse extends Document {
     description: string;
     category: string,
     scores: number;
-    instructor: number;
+    instructor: string;
     encrollUsers: Array<{
         userID: string;
         name: string,
@@ -21,12 +21,11 @@ interface ICourse extends Document {
     }>;
     comments: Array<{
         userID: string;
-        name: string;
+        fullName: string;
         userName: string;
-        textMessage: Array<{
-            message: string;
-            createAT: Date;
-        }>;
+        email: string,
+        message: string,
+        profile: string,
     }>;
 }
 
@@ -34,7 +33,7 @@ interface ICourse extends Document {
 const CourseSchema: Schema = new Schema({
     courseName: { type: String, required: true },
     price: { type: Number, default: 20 },
-    off: { type: Number, default: 0 },
+    discount: { type: Number, default: 0 },
     description: { type: String, required: true },
     scores: { type: Number, default: 5 },
     category: {
@@ -47,12 +46,7 @@ const CourseSchema: Schema = new Schema({
         required: true
     },
     instructor: {
-        type: [
-            {
-                instructorName: { type: String, required: true },
-                instructorProfile: { type: String, default: "" }
-            }
-        ],
+        type: String,
         required: true
     },
     videos: {
@@ -68,17 +62,11 @@ const CourseSchema: Schema = new Schema({
         type: [
             {
                 userID: { type: String, required: true },
-                name: { type: String, required: true },
+                fullName: { type: String, required: true },
                 userName: { type: String, required: true },
-                textMessage: {
-                    type: [
-                        {
-                            message: { type: String, required: true },
-                            createAT: { type: Date, default: Date.now },
-                        }
-                    ],
-                    default: []
-                }
+                email: { type: String, required: true },
+                prfile: String,
+                message: { type: String, required: true },
             }
         ],
         default: []

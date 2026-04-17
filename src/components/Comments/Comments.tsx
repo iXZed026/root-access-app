@@ -1,14 +1,31 @@
-import React from 'react'
+"use client"
 import CommentsHeader from './CommentsHeader'
 import CommentsBody from './CommentsBody'
 import CommentsFooter from './CommentsFooter'
+import { useState } from 'react'
 
-function Comments({ comments }: any) {
+
+function Comments({ cmnt, id }: any) {
+
+  const [comments, setComments] = useState(cmnt)
+  const [showMoreCount, setShowMoreCount] = useState<number | null>(null)
+
+  function getShowMoreHandler(cnt: number): void {
+    setShowMoreCount(cnt)
+  }
+
   return (
     <div className='lg:col-span-8 col-span-12 p-5 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-lg gap-5'>
-      <CommentsHeader comments={comments}/>
-      <CommentsBody comments={comments}/>
-      <CommentsFooter />
+      {comments ? (
+        <>
+          <CommentsHeader id={id} comments={comments} setComments={setComments} />
+          <CommentsBody comments={comments} showMoreCount={showMoreCount} />
+          <CommentsFooter cmnt={cmnt} comments={comments} setComments={setComments} onMore={getShowMoreHandler} />
+        </>
+
+      ) : (
+        <h2>Loading...</h2>
+      )}
     </div>
   )
 }

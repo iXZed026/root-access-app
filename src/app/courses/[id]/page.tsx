@@ -29,7 +29,7 @@ async function Course({ params }: { params: { id: string } }) {
                     <div className="page-animation">
                         <CourseHeader {...course} />
                         <CourseBody course={course} />
-                        <CourseFooter comments={course.comments}/>
+                        <CourseFooter id={course.id} comments={course.comments} />
                     </div>
                 </div>
             ) : (

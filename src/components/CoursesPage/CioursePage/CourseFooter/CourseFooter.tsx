@@ -1,12 +1,15 @@
 import Comments from '@/components/Comments/Comments'
+import CommentsProvider from '@/context/CommentsProvider'
 import React from 'react'
 
-function CourseFooter({ comments }: any) {
+function CourseFooter({ comments,id }: any) {
 
 
     return (
         <div className='grid grid-cols-12'>
-            <Comments comments={comments}/>
+            <CommentsProvider>
+                <Comments id={id} cmnt={comments.reverse()} />
+            </CommentsProvider>
         </div>
     )
 }

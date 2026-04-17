@@ -1,5 +1,6 @@
-import { IChildren } from '@/types/Chilren'
+"use client"
 import React, { createContext, useContext, useState } from 'react'
+import { IChildren } from '@/types/Chilren'
 
 
 const CommentsContext = createContext(null)
@@ -19,13 +20,13 @@ function CommentsProvider({ children }: IChildren) {
 }
 
 
-export function useCommentContext() {
+export function UseCommentContext() {
     const context = useContext(CommentsContext)
     if (!context) return;
     return context
 }
 
-export function useSetCommentContext() {
+export function UseSetCommentContext() {
     const context = useContext(SetCommentsContext)
     if (!context) return;
     return context

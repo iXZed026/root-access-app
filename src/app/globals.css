@@ -397,6 +397,17 @@ textarea:focus {
 
 }
 
+.comment {
+    animation: commentAni .35s ease-in-out 1;
+}
+
+@keyframes commentAni {
+    0% {
+        opacity: 0;
+        transform: scale(.5);
+    }
+}
+
 /*        UTILITES        */
 
 @layer utilities {

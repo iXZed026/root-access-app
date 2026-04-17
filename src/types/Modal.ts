@@ -2,6 +2,6 @@
 
 export interface IModal {
     isSuccess: boolean,
-    isShow: boolean
+    isShow?: boolean
     message: string
 }
