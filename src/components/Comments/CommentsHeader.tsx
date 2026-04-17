@@ -40,16 +40,20 @@ function CommentsHeader({ comments, setComments, id }: any) {
                 body: JSON.stringify(newComment)
             })
 
+            const data = await res.json();
+
             if (res.status === 200) {
                 setComments((prev: any) => [newComment, ...prev]);
                 clearMessage();
                 setShowModal(true)
                 setShowTextA(false)
                 setTimeout(() => setShowModal(false), 6000)
+            }else {
+                console.error(data.message)
             }
 
         } catch (err) {
-            console.error("Failed to fetch /api/courses/[id] POST")
+            console.error("Failed to fetch /api/courses/[id] POST",err)
         }
 
 
