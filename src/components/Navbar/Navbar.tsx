@@ -32,21 +32,24 @@ function Navbar() {
                         <div className='md:block hidden'>
                             <NavLinks />
                         </div>
-                        
+
                     </div>
                     <div className='md:hidden md:flex-none flex items-center justify-center w-full '>
                         <Logo />
                     </div>
                     <div className='md:fcc fec md:gap-6 gap-2 md:w-auto w-full'>
-                        <div className='md:block hidden'>
+                        <div className='md:flex md:items-end hidden'>
                             <ChangeTheme />
                         </div>
-                        {myProfile && Object.keys(myProfile).length !== 0 ? (
+                        {/* {myProfile && Object.keys(myProfile).length !== 0 ? ( */}
+                        {1 ? (
                             <>
                                 <div>
-                                    <BsCart3
-                                        className='navbar-icon click'
-                                    />
+                                    <Link href={`/cart`}>
+                                        <BsCart3
+                                            className='navbar-icon click'
+                                        />
+                                    </Link>
                                 </div>
                                 <div className='relative profile'>
                                     <Link href="/profile">
