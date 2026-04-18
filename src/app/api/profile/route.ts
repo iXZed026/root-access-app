@@ -33,7 +33,7 @@ export async function PUT(req: NextRequest) {
             },
             { new: true }
         )
-
+        
         return NextResponse.json({ data: updatedUser, message: "user information successfuly updated!" }, { status: 200 });
     }
     catch (err) {
