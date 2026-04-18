@@ -41,8 +41,7 @@ function Navbar() {
                         <div className='md:flex md:items-end hidden'>
                             <ChangeTheme />
                         </div>
-                        {/* {myProfile && Object.keys(myProfile).length !== 0 ? ( */}
-                        {1 ? (
+                        {myProfile && Object.keys(myProfile).length !== 0 ? (
                             <>
                                 <div>
                                     <Link href={`/cart`}>

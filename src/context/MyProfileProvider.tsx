@@ -24,7 +24,21 @@ const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<Us
 
 function MyProfileProvider({ children }: IChildren) {
 
-    const [myProfile, setMyProfile] = useState<UserProfile | null>(null)
+    const [myProfile, setMyProfile] = useState<UserProfile | null>({
+        _id: "1",
+        name: "Danyal Lotfi",
+        userName: "ixzed026",
+        password: "Da222322232223",
+        email: "danyal.titanka24@gmail.com",
+        profileImage: "/images/Me.jpg",
+        walletAmount: 200,
+        userAccess: "user",
+        courses: [],
+        comments: [],
+        createdAt: "2025/13/2",
+        updatedAt: "danyal",
+        __v: 22,
+    })
 
     useEffect(() => {
         async function getUserProfile() {
