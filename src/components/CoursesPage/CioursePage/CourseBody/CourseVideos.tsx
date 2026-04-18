@@ -3,9 +3,19 @@ import React from 'react'
 import { BiPlay } from 'react-icons/bi'
 import { BsBox } from 'react-icons/bs'
 
-function CourseVideos({ videos ,_id}: any) {
+function CourseVideos({ videos, _id }: any) {
     return (
-        <div className='p-5 lg:col-span-8 col-span-12 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-lg'>
+        <div
+            className='
+                md:px-5 
+                py-5
+                px-3
+                lg:col-span-8 
+                col-span-12 
+                bg-[var(--light-bg)] 
+                dark:bg-[var(--dark-bg2)] 
+                rounded-lg'
+        >
             <div className='mb-10'>
                 <h3 className='flex items-center gap-2 font-extrabold text-lg'>
                     <BsBox className='text-2xl' />

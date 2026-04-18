@@ -1,8 +1,11 @@
 "use client"
-import React, {  useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { BiPlay } from 'react-icons/bi';
 
-function Video({ src, thumbnail }: { src: string, thumbnail: string }) {
+function Video({ src, thumbnail }: {
+    src: string,
+    thumbnail: string,
+}) {
 
     const [playVideo, setPlayVideo] = useState<boolean>(false)
     const [videoImg, setVideoImg] = useState<string>(thumbnail)
@@ -15,19 +18,21 @@ function Video({ src, thumbnail }: { src: string, thumbnail: string }) {
         videoRef.current.play()
     }
 
+
+
     return (
         <div className='mb-3'>
 
-            <div className={`relative ${playVideo ? "hidden" : "block"}`}>
+            <div className={`relative rounded-lg overflow-hidden ${playVideo ? "hidden" : "block"}`}>
                 <img
-                    className={`w-full rounded-lg min-h-[453px]`}
+                    className={`w-full`}
                     src={videoImg ? `${videoImg}` : "../../../images/course-no-image.png"}
                     alt="Thumbnail"
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
+                <div className="absolute inset-0 flex items-center justify-center bg-black/70">
                     {videoImg && (
                         <BiPlay
-                            className='text-8xl text-green-500 cursor-pointer click'
+                            className='text-8xl text-green-500 cursor-pointer click opacity active:scale-500 transition-all'
                             onClick={playVideoHandler}
                         />
                     )}
@@ -36,7 +41,7 @@ function Video({ src, thumbnail }: { src: string, thumbnail: string }) {
             <div className={`${playVideo ? "block" : "hidden"}`}>
                 <video
                     src={src}
-                    className={`w-full rounded-lg min-h-[453px]`}
+                    className={`w-full rounded-lg`}
                     ref={videoRef}
                     controls
                 />

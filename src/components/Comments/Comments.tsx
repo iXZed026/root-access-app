@@ -15,7 +15,18 @@ function Comments({ cmnt, id }: any) {
   }
 
   return (
-    <div className='lg:col-span-8 col-span-12 p-5 bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] rounded-lg gap-5'>
+    <div
+      className='
+        lg:col-span-8 
+        col-span-12 
+        md:px-5
+        py-5
+        px-2 
+        bg-[var(--light-bg)]
+        dark:bg-[var(--dark-bg2)] 
+        rounded-lg 
+        gap-5'
+    >
       {comments ? (
         <>
           <CommentsHeader id={id} comments={comments} setComments={setComments} />
