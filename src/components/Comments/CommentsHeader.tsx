@@ -22,9 +22,12 @@ function CommentsHeader({ comments, setComments, id }: any) {
     }
 
     async function sendComment() {
+
+        if (message.trim().length < 1) return;
+
         const newComment = {
             id: comments.length + 1,
-            message,
+            message:message.trim(),
             fullName: "Reza",
             email: "reza@gmail.com",
             commentedAt: "2025/21/3",
@@ -48,12 +51,12 @@ function CommentsHeader({ comments, setComments, id }: any) {
                 setShowModal(true)
                 setShowTextA(false)
                 setTimeout(() => setShowModal(false), 6000)
-            }else {
+            } else {
                 console.error(data.message)
             }
 
         } catch (err) {
-            console.error("Failed to fetch /api/courses/[id] POST",err)
+            console.error("Failed to fetch /api/courses/[id] POST", err)
         }
 
 
@@ -109,7 +112,7 @@ function CommentsHeader({ comments, setComments, id }: any) {
                             Send
                             <BsSend className="text-lg gap-2" />
                         </button>
-                        <button className="text-xs font-semibold cursor-pointer bg-red-600 click opacity px-4 py-2 rounded-lg">
+                        <button onClick={showSendComment} className="text-xs font-semibold cursor-pointer bg-red-600 click opacity px-4 py-2 rounded-lg">
                             Cancel
                         </button>
                     </div>
