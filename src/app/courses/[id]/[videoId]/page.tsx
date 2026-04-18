@@ -1,7 +1,7 @@
+import Comments from '@/components/Comments/Comments';
 import VideoButtons from '@/components/CoursesPage/CioursePage/CourseVideo/VideoButtons';
 import Video from '@/components/Video/Video';
 import Link from 'next/link';
-import React from 'react'
 import { BiPlay } from 'react-icons/bi';
 import { BsBox } from 'react-icons/bs';
 
@@ -12,16 +12,17 @@ async function CourseVideo({ params }: any) {
     let sessions = null;
     let indexSession: number | null = null;
 
+    
     try {
         const res = await fetch(`http://localhost:3000/api/courses/${id}/${videoId}`);
         const data = await res.json();
         if (res.status === 200) {
             video = data.data
+            console.log("videooooooooooooo",video)
             sessions = data.sessions
             indexSession = sessions.findIndex((session: any) => {
                 return session.courseId == videoId
             })
-            console.log(indexSession)
         }
 
     } catch (err) {
@@ -93,6 +94,9 @@ async function CourseVideo({ params }: any) {
                                         )}
                                     </div>
 
+                                </div>
+                                <div className='lg:col-span-8 md:col-span-7 col-span-12'>
+                                    <Comments id={id} cmnt={video.comments} />
                                 </div>
 
                             </div>
