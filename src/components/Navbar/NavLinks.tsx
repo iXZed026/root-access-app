@@ -6,7 +6,7 @@ import { BsArrowRight } from 'react-icons/bs';
 import { GrNext } from 'react-icons/gr';
 
 interface IChangeThemeProps {
-    setIsOpen: Dispatch<SetStateAction<boolean>>
+    setIsOpen?: Dispatch<SetStateAction<boolean>>
 }
 
 function NavLinks(props: IChangeThemeProps) {
