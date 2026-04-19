@@ -1,5 +1,5 @@
 import CoursesImage from '@/components/CourseBox/CoursesImage';
-import React from 'react'
+import AddToCartButton from './AddToCartButton';
 
 interface ICourseHeaderProps {
     title: string,
@@ -9,7 +9,9 @@ interface ICourseHeaderProps {
     description: string,
 }
 
-function CourseHeader({ title, courseImage, off, price, description }: ICourseHeaderProps) {
+function CourseHeader(props: ICourseHeaderProps) {
+
+    const { title, courseImage, off, price, description } = props;
 
     function calculatePrice(Price: number, Discount: number): number {
         let realPrice = (Price * (100 - Discount)) / 100;
@@ -56,10 +58,7 @@ function CourseHeader({ title, courseImage, off, price, description }: ICourseHe
 
                             </span>
                         </div>
-                        <button
-                            className="button green-button text-xs md:font-semibold fcc md:w-40 md:h-10 w-25 h-8 click">
-                            Add To Cart
-                        </button>
+                        <AddToCartButton course={props} />
                     </div>
                 </div>
             </div>

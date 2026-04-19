@@ -8,7 +8,7 @@ const SetCsartContext = createContext(null)
 
 function CartProvider({ children }: IChildren) {
 
-    const [carts, setCarts] = useState<any>({title:"Next js"})
+    const [carts, setCarts] = useState<any>([])
 
     return (
         <CartsContext.Provider value={carts}>
