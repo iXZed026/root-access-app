@@ -9,6 +9,16 @@ interface IUserComment {
     }>;
 }
 
+interface ITransaction {
+    items: Array<{
+        courseId: string;
+        title: string;
+        price: number;
+    }>;
+    transactionAmount: number; 
+    createdAt: Date;           
+}
+
 interface IUser extends Document {
     name: string,
     userName: string;
@@ -25,6 +35,7 @@ interface IUser extends Document {
     userAccess: "guest" | "user" | "admin" | "instructor";
     createdAt: Date;
     comments: IUserComment[];
+    transactions: ITransaction[]; 
 }
 
 const UserSchema: Schema<IUser> = new Schema({
@@ -85,6 +96,7 @@ const UserSchema: Schema<IUser> = new Schema({
         ],
         default: [],
     },
+
     userAccess: {
         type: String,
         enum: {
@@ -94,6 +106,27 @@ const UserSchema: Schema<IUser> = new Schema({
         default: "guest",
         required: true
     },
+
+    transactions: {  
+        type: [
+            {
+                items: {
+                    type: [
+                        {
+                            courseId: { type: String, required: true },
+                            title: { type: String, required: true },
+                            price: { type: Number, required: true }, 
+                        }
+                    ], 
+                    required: true
+                },
+                transactionAmount: { type: Number, required: true }, 
+                createdAt: { type: Date, default: Date.now },  
+            }
+        ],
+        default: []
+    },
+
     comments: {
         type: [
             {
