@@ -1,6 +1,23 @@
 import React from 'react'
+import PaymentButton from './PaymentButton';
 
-function PaymentCart() {
+function PaymentCart({ carts }: any) {
+
+  function calculateTotalPrice() {
+    const totalPrice = carts.reduce((sum: number, item: any) => sum + item.price, 0);
+    return totalPrice
+  }
+
+  function calculateTotalDiscount() {
+    const discountPrice = carts.reduce((sum: number, item: any) => sum + ((item.off * item.price) / 100), 0);
+    return discountPrice
+  }
+
+  function calulatePayablePrice() {
+    const payabalePrice = calculateTotalPrice() - calculateTotalDiscount()
+    return payabalePrice
+  }
+
   return (
     <div
       className='
@@ -21,11 +38,11 @@ function PaymentCart() {
         <div className='py-9 mb-2 flex flex-col gap-5 text-sm'>
           <div className='fsc'>
             <span>Total Price</span>
-            <span>$200</span>
+            <span>${calculateTotalPrice()}</span>
           </div>
           <div className='fsc text-[var(--green-color)]'>
             <span>Discount</span>
-            <span>$69</span>
+            <span>${calculateTotalDiscount()}</span>
           </div>
           <div className='fsc mb-8'>
             <span>Wallet</span>
@@ -33,16 +50,12 @@ function PaymentCart() {
           </div>
           <div className='fsc text-lg font-semibold'>
             <span>Payable</span>
-            <span>$200</span>
+            <span>${calulatePayablePrice()}</span>
           </div>
         </div>
 
         <div>
-          <button
-            className='green-button w-full text-sm md:font-semibold fcc md:h-11 opacity click cursor-pointer'
-          >
-            Payment
-          </button>
+          <PaymentButton />
         </div>
       </div>
 

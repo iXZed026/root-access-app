@@ -19,7 +19,7 @@ function Cart() {
             <div className='mt-10 overflow-hidden'>
               <div className="page-animation grid grid-cols-12 gap-5">
                 <MyCart carts={carts} />
-                <PaymentCart />
+                <PaymentCart carts={carts}/>
               </div>
             </div>
           </>
