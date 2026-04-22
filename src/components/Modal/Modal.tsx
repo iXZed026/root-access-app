@@ -5,7 +5,22 @@ import { MdCancel } from "react-icons/md";
 
 function Modal({ isSuccess, isShow, message }: IModal) {
     return (
-        <div className={`modal md:top-5 top-0 md:right-[10%] right-0 md:w-auto w-full text-left z-3 background1 relative`}>
+        <div
+            className={`
+                    modal 
+                    md:top-20 
+                    top-0 
+                    md:right-[10%]
+                    right-0 
+                    md:w-auto 
+                    w-full 
+                    text-left 
+                    z-3 
+                    background1
+                    border-1
+                    border-black/25
+                    dark:border-white/15
+                    relative`}>
             <div>
                 {isSuccess ? (
                     <IoMdCheckmarkCircle className='text-3xl text-green-500' />

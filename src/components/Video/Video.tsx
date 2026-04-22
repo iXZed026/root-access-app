@@ -26,7 +26,7 @@ function Video({ src, thumbnail }: {
             <div className={`relative rounded-lg overflow-hidden ${playVideo ? "hidden" : "block"}`}>
                 <img
                     className={`w-full`}
-                    src={videoImg ? `${videoImg}` : "../../../images/course-no-image.png"}
+                    src="../../../images/course-no-image.png"
                     alt="Thumbnail"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/70">

@@ -8,8 +8,7 @@ function MyCart({ carts }: any) {
         <>
             <div
                 className={`
-                        bg-[var(--light-bg2)]
-                        dark:bg-[var(--dark-bg2)]
+                        background2
                         rounded-lg
                         md:p-5
                         p-1
