@@ -13,7 +13,7 @@ function PaymentCart() {
          col-span-12
     '>
 
-      <div className='flex justify-between flex-col min-h-50'>
+      <div className='md:w-auto sm:w-100 mx-auto flex justify-between flex-col min-h-50'>
         <div>
           <h2 className='text-lg font-semibold'>Summery Order</h2>
         </div>
@@ -39,7 +39,7 @@ function PaymentCart() {
 
         <div>
           <button
-            className='green-button md:w-full text-sm md:font-semibold fcc md:h-11 opacity click cursor-pointer'
+            className='green-button w-full text-sm md:font-semibold fcc md:h-11 opacity click cursor-pointer'
           >
             Payment
           </button>

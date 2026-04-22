@@ -7,11 +7,11 @@ function ShowMoreCourses({ courseCount }: any) {
 
     const searchParams = useSearchParams()
     const to = Number(searchParams.get("to"));
-    const [count, setCount] = useState<number>(to + 3)
+    const [count, setCount] = useState<number>(to + 6)
 
     const showMoreHandler = () => {
         if (courseCount > count) {
-            setCount(prev => prev + 3)
+            setCount(prev => prev + 6)
         } else {
             setCount(courseCount)
         }

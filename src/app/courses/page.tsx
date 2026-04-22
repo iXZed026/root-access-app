@@ -24,7 +24,7 @@ async function Courses({ searchParams }: ICoursesProps) {
     try {
         const res = await
             fetch(
-                `http://localhost:3000/api/courses?to=${to ? to : 3}&category=${category ? category : 'all'}`
+                `http://localhost:3000/api/courses?to=${to ? to : 6}&category=${category ? category : 'all'}`
             );
         const data = await res.json();
 

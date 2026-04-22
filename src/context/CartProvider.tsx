@@ -1,5 +1,5 @@
 "use client"
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import { IChildren } from '@/types/Chilren'
 
 
@@ -9,6 +9,13 @@ const SetCsartContext = createContext(null)
 function CartProvider({ children }: IChildren) {
 
     const [carts, setCarts] = useState<any>([])
+
+    useEffect(() => {
+        const getCartLS = JSON.parse(localStorage.getItem("carts") as string)
+        if (getCartLS) {
+            setCarts(getCartLS)
+        }
+    }, [])
 
     return (
         <CartsContext.Provider value={carts}>

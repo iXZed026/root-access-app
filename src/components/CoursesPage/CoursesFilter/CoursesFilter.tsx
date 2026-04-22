@@ -31,12 +31,10 @@ function CoursesFilter() {
     setOpenFilter(false)
   }
 
-  console.log(category)
-
 
   function buildCategoryUrl(catHref: string) {
     const params = new URLSearchParams(searchParams)
-    params.set("to", "3")
+    params.set("to", "6")
     params.set("category", catHref)
     return `/courses?${params.toString()}`
   }
