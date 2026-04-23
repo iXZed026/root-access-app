@@ -8,7 +8,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import LogoutBtn from '../Buttons/LogoutBtn';
 
 type TProps = {
-    closeHumbMenu: () => void
+    closeHumbMenu?: () => void
 }
 
 function ProfileLinks({ closeHumbMenu }: TProps) {
@@ -31,7 +31,7 @@ function ProfileLinks({ closeHumbMenu }: TProps) {
         {
             id: 3,
             title: "Transactions",
-            href: "/",
+            href: "/profile/transactions",
             icon: GrTransaction,
         },
     ]

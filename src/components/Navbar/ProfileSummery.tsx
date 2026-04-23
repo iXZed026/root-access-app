@@ -24,7 +24,7 @@ function ProfileSummery() {
         {
             id: 2,
             title: "Transactions",
-            href: "/transactions",
+            href: "/profile/transactions",
             icon: GrTransaction,
         },
     ]
