@@ -44,8 +44,8 @@ export async function POST(req: NextRequest) {
     try {
 
         const userIndex = users.findIndex(user => user.id == id)
+        users[userIndex].transactions.push(newTransaction)
         if (userIndex !== -1) {
-            users[userIndex].transactions.push(newTransaction)
             const transaction = users[userIndex].transactions
             return NextResponse.json({ data: transaction }, { status: 200 })
         } else {
