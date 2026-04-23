@@ -55,10 +55,12 @@ function PaymentCart({ carts }: any) {
         </div>
 
         <div>
-          <PaymentButton />
+          <PaymentButton
+            carts={carts}
+            calulatePayablePrice={calulatePayablePrice}
+          />
         </div>
       </div>
-
     </div>
   )
 }
