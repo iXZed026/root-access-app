@@ -12,6 +12,7 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
             items: carts,
             transactionAmout: calulatePayablePrice(),
             createdAt: new Date(),
+            status:"paid"
         }
 
         try {

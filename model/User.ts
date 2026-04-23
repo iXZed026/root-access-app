@@ -15,8 +15,9 @@ interface ITransaction {
         title: string;
         price: number;
     }>;
-    transactionAmount: number; 
-    createdAt: Date;           
+    transactionAmount: number;
+    status: string;
+    createdAt: Date;
 }
 
 interface IUser extends Document {
@@ -35,7 +36,7 @@ interface IUser extends Document {
     userAccess: "guest" | "user" | "admin" | "instructor";
     createdAt: Date;
     comments: IUserComment[];
-    transactions: ITransaction[]; 
+    transactions: ITransaction[];
 }
 
 const UserSchema: Schema<IUser> = new Schema({
@@ -107,7 +108,7 @@ const UserSchema: Schema<IUser> = new Schema({
         required: true
     },
 
-    transactions: {  
+    transactions: {
         type: [
             {
                 items: {
@@ -115,13 +116,14 @@ const UserSchema: Schema<IUser> = new Schema({
                         {
                             courseId: { type: String, required: true },
                             title: { type: String, required: true },
-                            price: { type: Number, required: true }, 
+                            price: { type: Number, required: true },
                         }
-                    ], 
+                    ],
                     required: true
                 },
-                transactionAmount: { type: Number, required: true }, 
-                createdAt: { type: Date, default: Date.now },  
+                transactionAmount: { type: Number, required: true },
+                status: { type: String, required: true },
+                createdAt: { type: Date, default: Date.now },
             }
         ],
         default: []
