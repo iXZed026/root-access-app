@@ -31,7 +31,9 @@ function AddToCartButton({ course }: any) {
             })
 
             setModal(true);
-            setTimeout(() => setModal(false), 6000)
+            setTimeout(() => {
+                setModal(false)
+            }, 6000)
         } else {
             setModalInfo({
                 isSuccess: false,
@@ -47,7 +49,7 @@ function AddToCartButton({ course }: any) {
     return (
         <>
             {modal && (
-                <Modal {...modalInfo}/>
+                <Modal {...modalInfo} />
             )}
             <button
                 className="button green-button text-xs md:font-semibold fcc md:w-40 md:h-10 w-25 h-8 click"

@@ -54,10 +54,10 @@ function ProfileHumb() {
                     </div>
                 </div>
                 <div
-                    className='profile-humb-button click'
+                    className={`${active ? "" : "fixed"} profile-humb-button  click`}
                     onClick={!active ? openHumbMenu : closeHumbMenu}
                 >
-                    <button className='text-sm text-white dark:text-black'>
+                    <button className=' text-sm text-white dark:text-black'>
                         {active ? <FaAnglesLeft /> : <FaAnglesRight />}
                     </button>
                 </div>

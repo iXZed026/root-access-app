@@ -36,6 +36,31 @@ export let users = [
 
 ]
 
+export async function GET(req: NextRequest, { params }: any) {
+
+    const { id } = await params;
+
+    try {
+
+        const findUser = users.find(user => user.id == id)
+        const transactions = findUser?.transactions;
+
+        // await connectToDatabase();
+        // const newTransaction = await User.findByIdAndUpdate(
+        //     body.id,
+        //     {
+        //         $push: { transactions: body.newTransaction }
+        //     },
+        //     { new: true }
+        // )
+
+        return NextResponse.json({ data: transactions }, { status: 200 })
+
+    } catch (err) {
+        return NextResponse.json({ message: `Internal server error: ${err}` }, { status: 500 })
+    }
+}
+
 
 export async function POST(req: NextRequest) {
 

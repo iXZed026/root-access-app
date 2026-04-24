@@ -1,10 +1,24 @@
 "use client"
+import { UseSetCartsContext } from '@/context/CartProvider';
 import { useMyProfileContext } from '@/context/MyProfileProvider'
-import React from 'react'
+import { useState } from 'react';
+import Modal from '../Modal/Modal';
+import { useRouter } from 'next/navigation';
+
 
 function PaymentButton({ carts, calulatePayablePrice }: any) {
 
+    const [modal, setModal] = useState<boolean>(false)
+    const [modalInfo, setModalInfo] = useState({
+        isSuccess: false,
+        message: "",
+    })
+
     const myProfile = useMyProfileContext() as any;
+    const setCarts = UseSetCartsContext() as any;
+
+    const router = useRouter();
+
 
     async function paymentHandler() {
         const newTransaction = {
@@ -12,7 +26,7 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
             items: carts,
             transactionAmout: calulatePayablePrice(),
             createdAt: new Date(),
-            status:"paid"
+            status: "paid"
         }
 
         try {
@@ -28,9 +42,23 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
             })
             const data = await res.json();
 
-            if(res.status === 200){
-                console.log(data.data)
-            }else {
+            if (res.status === 200) {
+                
+                setModalInfo({
+                    isSuccess: true,
+                    message: `The payment transaction was completed successfully.`
+                })
+                
+                setModal(true);
+                setTimeout(() => {
+                    setModal(false)
+                    setCarts([]);
+                    localStorage.removeItem("carts")
+                    router.push("/profile/transactions");
+                }, 6000)
+                
+
+            } else {
                 console.log(data.message)
             }
 
@@ -40,8 +68,12 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
     }
 
     return (
-        <button
-            className='
+        <>
+            {modal && (
+                <Modal {...modalInfo} />
+            )}
+            <button
+                className='
             green-button 
             w-full 
             text-sm 
@@ -51,10 +83,11 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
             opacity 
             click 
             cursor-pointer'
-            onClick={paymentHandler}
-        >
-            Payment
-        </button>
+                onClick={paymentHandler}
+            >
+                Payment
+            </button>
+        </>
     )
 }
 

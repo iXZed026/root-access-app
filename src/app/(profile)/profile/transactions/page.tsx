@@ -1,12 +1,12 @@
-import TransTabale from '@/components/ProfilePage/TransactionPage/TransTabale'
+import TransTabale from '@/components/ProfilePage/TransactionPage/TransTable'
 import React from 'react'
 
 function Transactions() {
   return (
-    <div className='fkex-none profile-page'>
+    <div className='fkex-none profile-page transaction-page'>
       <div className=''>
-        <div>
-          <h2>My Transaction List</h2>
+        <div className='mb-5'>
+          <h2 className='text-lg font-semibold'>My Transaction List</h2>
         </div>
         <div>
           <TransTabale />
