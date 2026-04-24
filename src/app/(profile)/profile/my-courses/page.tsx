@@ -1,8 +1,18 @@
+import MyCourseBox from '@/components/ProfilePage/MyCoursesPage/MyCourseBox'
 import React from 'react'
 
 function MyCourses() {
   return (
-    <div>MyCourses</div>
+    <div className='profile-page'>
+      <div className='mb-5'>
+        <h2 className='text-lg font-semibold'>
+          My Courses
+        </h2>
+      </div>
+      <div className='grid grid-cols-12 gap-3'>
+        <MyCourseBox />
+      </div>
+    </div>
   )
 }
 
