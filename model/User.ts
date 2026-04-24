@@ -27,7 +27,7 @@ interface IUser extends Document {
     email: string;
     profileImage?: string;
     walletAmount: number;
-    courses: {
+    myCourses: {
         courseId: string;
         title: string;
         price: number;
@@ -73,7 +73,7 @@ const UserSchema: Schema<IUser> = new Schema({
         default: 50,
         min: 0
     },
-    courses: {
+    myCourses: {
         type: [
             {
                 courseId: {
