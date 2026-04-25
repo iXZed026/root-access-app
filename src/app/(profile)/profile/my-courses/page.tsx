@@ -2,6 +2,9 @@ import MyCourseBox from '@/components/ProfilePage/MyCoursesPage/MyCourseBox'
 import React from 'react'
 
 function MyCourses() {
+
+
+
   return (
     <div className='profile-page'>
       <div className='mb-5'>
