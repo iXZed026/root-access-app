@@ -8,7 +8,7 @@ function CourseFooter({ comments,id }: any) {
     return (
         <div className='grid grid-cols-12'>
             <CommentsProvider>
-                <Comments id={id} cmnt={comments.reverse()} />
+                <Comments id={id} cmnt={comments} />
             </CommentsProvider>
         </div>
     )

@@ -10,6 +10,9 @@ function Comments({ cmnt, id }: any) {
   const [comments, setComments] = useState(cmnt)
   const [showMoreCount, setShowMoreCount] = useState<number | null>(null)
 
+  console.log("comments: ", comments);
+  console.log("cmnt: ", cmnt);
+
   function getShowMoreHandler(cnt: number): void {
     setShowMoreCount(cnt)
   }

@@ -28,7 +28,6 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
 
         const course = sliceCourses.find((course: any) => course.id == id)
         course?.comments.push(body)
-        course?.comments.reverse();
 
         // await connectToDatabase();
         // const course = await Course.findByIdAndUpdate(
