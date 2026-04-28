@@ -442,11 +442,11 @@ textarea:focus {
 
 /*        TRANSACTION        */
 
-.transaction-page {
-    animation: transactionAni .35s ease-in-out 1;
+.profile-page-animation {
+    animation: profilePageAni .35s ease-in-out 1;
 }
 
-@keyframes transactionAni {
+@keyframes profilePageAni {
     0%{
         transform: scale(.7);
         opacity: 0;

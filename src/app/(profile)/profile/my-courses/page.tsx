@@ -6,7 +6,7 @@ function MyCourses() {
 
 
   return (
-    <div className='profile-page'>
+    <div className='profile-page profile-page-animation'>
       <div className='mb-5'>
         <h2 className='text-lg font-semibold'>
           My Courses

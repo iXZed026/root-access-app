@@ -3,7 +3,7 @@ import { useMyProfileContext } from '@/context/MyProfileProvider';
 import React, { useEffect, useState } from 'react';
 
 
-function TransTabaleBodu() {
+function TransTabaleBody() {
 
   const [transactions, setTransactions] = useState<any>([])
 
@@ -41,7 +41,7 @@ function TransTabaleBodu() {
                 <td className='text-left'>
                   <ul className={`${trans.items.length > 2 ? "overflow-y-scroll flex" : "flex justify-center"} h-15  flex-col`}>
                     {trans.items.map((item: any, count: number) => (
-                      <li>{count + 1}. {item.title}</li>
+                      <li key={count}>{count + 1}. {item.title}</li>
                     ))}
                   </ul>
                 </td>
@@ -71,4 +71,4 @@ function TransTabaleBodu() {
   )
 }
 
-export default TransTabaleBodu
+export default TransTabaleBody
