@@ -1,10 +1,20 @@
 import Link from 'next/link'
-import React from 'react'
 import { BsStarFill } from 'react-icons/bs'
 import { BiUser } from 'react-icons/bi'
 import CoursesImage from './CoursesImage';
 
-function CourseBox(props: any) {
+interface ICourseBoxProps {
+    id: string | number,
+    title: string,
+    description: string,
+    courseImage: string,
+    score: number,
+    usersCount: number,
+    price: number,
+}
+
+
+function CourseBox(props: ICourseBoxProps) {
 
     const { id, title, description, courseImage, score, usersCount, price, } = props;
 
@@ -14,7 +24,7 @@ function CourseBox(props: any) {
         <Link href={`/courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
             <div className='course-box-body flex sm:flex-col gap-1'>
                 <div className='sm:w-full w-5/6 fcc'>
-                    <CoursesImage  courseImage={courseImage}/>
+                    <CoursesImage courseImage={courseImage} />
                 </div>
                 <div className='md:p-3 p-2 flex flex-col sm:gap-6 gap-3 justify-between w-full'>
                     <div>
@@ -25,9 +35,13 @@ function CourseBox(props: any) {
                             {description} Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         </p>
                     </div>
-                    <div className='fsc text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)] text-sm'>
+                    <div className='fsc text-color text-sm'>
                         <div className='flex items-center  sm:gap-2 gap-1'>
-                            <img src="../../../images/emptyProfile.png" className='w-6 rounded-full' alt="profile" />
+                            <img
+                                src="../../../images/emptyProfile.png"
+                                className='w-6 rounded-full'
+                                alt="profile"
+                            />
                             Saeedi rad
                         </div>
                         <div className='flex items-center sm:gap-2 gap-1'>
@@ -35,7 +49,7 @@ function CourseBox(props: any) {
                             {score}
                         </div>
                     </div>
-                    <div className='fsc text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)] text-sm'>
+                    <div className='fsc text-color text-sm'>
                         <div className='fcc gap-1'>
                             <BiUser className='text-xl' />
                             {usersCount}

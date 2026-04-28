@@ -1,6 +1,5 @@
 import { useMyProfileContext } from '@/context/MyProfileProvider';
 import Link from 'next/link'
-import React from 'react'
 import { CiFolderOn } from "react-icons/ci";
 import { GrTransaction } from "react-icons/gr";
 import ProfileImage from '../ProfileImage/ProfileImage';

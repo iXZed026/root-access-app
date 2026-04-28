@@ -9,7 +9,7 @@ interface IProps {
 
 async function CoursesWrapper({ title }: IProps) {
     let sliceCourses = [
-        { id: 1, title: "Nextjs course", users: [{ name: "danyal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239 },
+        { id: 1, title: "Nextjs course", users: [{ name: "dal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239 },
         { id: 2, title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 882 },
         { id: 3, title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 12 },
         { id: 4, title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 485 },
