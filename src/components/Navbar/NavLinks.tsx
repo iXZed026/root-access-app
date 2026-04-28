@@ -9,13 +9,19 @@ interface IChangeThemeProps {
     setIsOpen?: Dispatch<SetStateAction<boolean>>
 }
 
+interface IPage {
+    id: number,
+    pageName: string,
+    href: string,
+}
+
 function NavLinks(props: IChangeThemeProps) {
 
     const { setIsOpen } = props;
 
     const path = usePathname();
 
-    const pages = [
+    const pages: IPage[] = [
         { id: 1, pageName: "Home", href: "/" },
         { id: 2, pageName: "Courses", href: "/courses?category=all&to=6" },
         { id: 3, pageName: "About", href: "/about" },
@@ -29,7 +35,14 @@ function NavLinks(props: IChangeThemeProps) {
                         <Link
                             href={page.href}
                             className={
-                                `w-full fsc hover:text-[var(--green-color)] transition-all py-1 click ${path === page.href ? "font-extrabold" : ""}
+                                `
+                                w-full 
+                                fsc
+                                hover:text-[var(--green-color)] 
+                                transition-all 
+                                py-1 
+                                click
+                                ${path === page.href ? "font-extrabold" : ""}
                                 `}
                             onClick={() => setIsOpen && setIsOpen(false)}
                         >

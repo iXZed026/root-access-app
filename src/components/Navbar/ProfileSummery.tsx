@@ -5,6 +5,14 @@ import { CiFolderOn } from "react-icons/ci";
 import { GrTransaction } from "react-icons/gr";
 import ProfileImage from '../ProfileImage/ProfileImage';
 import LogoutBtn from '../Buttons/LogoutBtn';
+import { IconType } from 'react-icons';
+
+interface ILinks {
+    id: number,
+    title: string,
+    href: string,
+    icon: IconType,
+}
 
 function ProfileSummery() {
 
@@ -14,7 +22,7 @@ function ProfileSummery() {
 
     const { name, userName, profileImage } = myProfile
 
-    const links = [
+    const links: ILinks[] = [
         {
             id: 1,
             title: "My Courses",
@@ -32,7 +40,14 @@ function ProfileSummery() {
     return (
         <div className='profile-popup py-6.5'>
             <div
-                className=" bg-[var(--light-bg)] dark:bg-[var(--dark-bg2)] p-5 rounded-lg border-1 border-gray-700/25 dark:border-gray-300/25"
+                className=" 
+                    bg-[var(--light-bg)] 
+                    dark:bg-[var(--dark-bg2)] 
+                    p-5 
+                    rounded-lg 
+                    border-1 
+                    border-gray-700/25 
+                    dark:border-gray-300/25"
             >
                 <div
                     className='flex items-start gap-4  mb-4'>
@@ -43,18 +58,34 @@ function ProfileSummery() {
                     <div className='text-sm flex flex-col gap-1'>
                         <span className='font-bold'>{name}</span>
                         <span
-                            className='text-[var(--ligtBlack-color)] dark:text-[var(--lightWhite-color)]'>
+                            className='text-color'>
                             {userName}
                         </span>
                     </div>
                 </div>
                 <ul
-                    className='text-xs font-bold border-y-1 border-y-gray-700/20 dark:border-y-gray-300/20 py-5 mb-3'
+                    className='
+                        text-xs 
+                        font-bold
+                         border-y-1 
+                        border-y-gray-700/20 
+                        dark:border-y-gray-300/20 
+                        py-5 
+                        mb-3'
                 >
                     <li className='mb-2'>
                         {links.map(link => (
                             <Link
-                                className='flex items-center gap-2 py-2 rounded-xl px-1.5 transition-all hover:bg-[var(--light-bg2)] dark:hover:bg-gray-700/40'
+                                className='
+                                    flex 
+                                    items-center
+                                    gap-2 
+                                    py-2 
+                                    rounded-xl 
+                                    px-1.5 
+                                    transition-all 
+                                    hover:bg-[var(--light-bg2)] 
+                                    dark:hover:bg-gray-700/40'
                                 href={link.href}
                                 key={link.id}
                             >

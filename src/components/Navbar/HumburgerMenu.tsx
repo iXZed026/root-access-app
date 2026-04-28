@@ -20,8 +20,9 @@ function HumburgerMenu() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (e: any) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+    const handleClickOutside = (e: MouseEvent): void => {
+      const target = e.target as Node
+      if (navRef.current && !navRef.current.contains(target)) {
         closeNavbar()
       }
     };
@@ -33,12 +34,12 @@ function HumburgerMenu() {
     };
   }, [isOpen]);
 
-  const openNavbar = () => {
+  const openNavbar = (): void => {
     setAnimationEnabled(true)
     setIsOpen(true)
   }
 
-  const closeNavbar = () => {
+  const closeNavbar = (): void => {
     setAnimationEnabled(true)
     setIsOpen(false)
   }
@@ -51,7 +52,18 @@ function HumburgerMenu() {
       />
       <div className='w-full'>
         <div className={
-          `${isOpen === false ? "hidden" : "w-full h-[100vh] fixed top-0 left-0 bg-black/40 z-30"}`}
+          `${isOpen === false ?
+            "hidden" :
+            `
+              w-full
+              h-[100vh] 
+              fixed 
+              top-0
+              left-0 
+              bg-black/40
+              z-30
+              `
+          }`}
         >
           {/* BLACK SCREEN */}
         </div>
@@ -67,7 +79,7 @@ function HumburgerMenu() {
           <div>
             <div className='mb-10'>
               <h3 className='mb-5 font-bold'>Links</h3>
-              <NavLinks setIsOpen={setIsOpen}/>
+              <NavLinks setIsOpen={setIsOpen} />
             </div>
             <div className=''>
               <h3 className='mb-5 font-bold'>Theme</h3>

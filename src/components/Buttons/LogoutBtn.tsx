@@ -25,7 +25,14 @@ function LogoutBtn({ className }: { className: string }) {
 
     return (
         <button
-            className={`${className} text-red-500 cursor-pointer hover:text-red-400 transition-all flex items-center gap-1`}
+            className={`${className} 
+                text-red-500 
+                cursor-pointer 
+                hover:text-red-400 t
+                ransition-all 
+                flex 
+                items-center 
+                gap-1`}
             onClick={logoutHandler}
         >
             <IoLogOutOutline className='text-2xl' />

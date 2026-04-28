@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 
 function ChangeTheme() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(false);
 
-  function changeThemeHandler() {
+  function changeThemeHandler(): void {
     setIsDark(prev => {
       const next = !prev;
 
@@ -24,7 +24,7 @@ function ChangeTheme() {
     }
   }, []);
 
-  function updateHtmlTheme(isDark: boolean) {
+  function updateHtmlTheme(isDark: boolean): void {
     const html = document.documentElement;
 
     if (isDark) html.classList.add("dark");
