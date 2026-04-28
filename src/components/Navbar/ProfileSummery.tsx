@@ -18,7 +18,7 @@ function ProfileSummery() {
         {
             id: 1,
             title: "My Courses",
-            href: "/my-courses",
+            href: "/profile/my-courses",
             icon: CiFolderOn,
         },
         {

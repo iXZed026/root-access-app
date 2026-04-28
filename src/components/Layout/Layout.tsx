@@ -4,6 +4,7 @@ import Navbar from '../Navbar/Navbar'
 import MyProfileProvider from '@/context/MyProfileProvider'
 import Footer from '../Footer/Footer'
 import CartProvider from '@/context/CartProvider'
+import MyCoursesProvider from '@/context/MyCoursesProvider'
 
 
 function Layout({ children }: IChildren) {
@@ -11,11 +12,13 @@ function Layout({ children }: IChildren) {
         <div>
             <MyProfileProvider>
                 <CartProvider>
-                    <Navbar />
-                    <Container>
-                        {children}
-                        <Footer />
-                    </Container>
+                    <MyCoursesProvider>
+                        <Navbar />
+                        <Container>
+                            {children}
+                            <Footer />
+                        </Container>
+                    </MyCoursesProvider>
                 </CartProvider>
             </MyProfileProvider>
         </div>

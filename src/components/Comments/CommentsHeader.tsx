@@ -27,7 +27,7 @@ function CommentsHeader({ comments, setComments, id }: any) {
 
         const newComment = {
             id: comments.length + 1,
-            message:message.trim(),
+            message: message.trim(),
             fullName: "Reza",
             email: "reza@gmail.com",
             commentedAt: "2025/21/3",
@@ -67,8 +67,8 @@ function CommentsHeader({ comments, setComments, id }: any) {
         <>
             {showModal && <Modal isSuccess={true} message={"Your Comment sended Successfuly!"} />}
             <div className="mb-5">
-                <div className='fsc mb-1'>
-                    <div className='flex items-center gap-2 mb-5'>
+                <div className='fsc mb-5'>
+                    <div className='flex items-center gap-2 '>
                         <FaComments className='text-4xl' />
                         <h3 className='text-xl font-bold'>Comments</h3>
                     </div>

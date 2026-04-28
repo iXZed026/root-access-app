@@ -1,4 +1,5 @@
 "use client"
+import { UseMyCoursesContext, UseSetMyCoursesContext } from '@/context/MyCoursesProvider'
 import { useMyProfileContext } from '@/context/MyProfileProvider'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -6,8 +7,10 @@ import { CgArrowRight } from 'react-icons/cg'
 
 function MyCourseBox() {
 
-    const [myCourses, setMyCourses] = useState<any>([]);
+    const myCourses = UseMyCoursesContext() as any;
+    const setMyCourses = UseSetMyCoursesContext() as any;
     const myProfile = useMyProfileContext() as any;
+
 
     useEffect(() => {
         async function fetchMyCourses() {
@@ -29,8 +32,8 @@ function MyCourseBox() {
                         }
                     }
 
-                    console.log(combineCourses)
                     setMyCourses(combineCourses);
+                    console.log(myCourses)
 
                 }
             } catch (err) {
@@ -64,7 +67,8 @@ function MyCourseBox() {
                                         fcc
                                         text-xs 
                                         py-2.5 
-                                        bg-green-400/10 
+                                        bg-green-400/20
+                                        dark:bg-green-400/10 
                                         opacity
                                         click
                                         text-[var(--green-color)]
@@ -78,7 +82,9 @@ function MyCourseBox() {
                     ))}
                 </>
             ) : (
-                <h2>no COuese found</h2>
+                <div className="col-span-12 fcc">
+                    <p>You have no courses</p>
+                </div>
             )}
         </>
     )

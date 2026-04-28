@@ -34,9 +34,9 @@ function TransTabaleBodu() {
     <>
       {transactions.length > 0 ? (
         <>
-          {transactions.map((trans: any) => (
+          {transactions.map((trans: any, key: number) => (
             <>
-              <tr className='background1 trans-table-body-tr [&>td]:py-1 mb-2' key={trans.id}>
+              <tr className='background1 trans-table-body-tr [&>td]:py-1 mb-2' key={key}>
                 <td className='w-15 font-bold'>{trans.id}</td>
                 <td className='text-left'>
                   <ul className={`${trans.items.length > 2 ? "overflow-y-scroll flex" : "flex justify-center"} h-15  flex-col`}>
