@@ -1,32 +1,39 @@
 "use client"
-import { UseSetCartsContext } from '@/context/CartProvider';
-import { useMyProfileContext } from '@/context/MyProfileProvider'
+import { TCart, TSetCart, UseSetCartsContext } from '@/context/CartProvider';
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider'
 import { useState } from 'react';
 import Modal from '../Modal/Modal';
 import { useRouter } from 'next/navigation';
+import { IModalInfo } from '../CoursesPage/CioursePage/CourseHeader/AddToCartButton';
+import { ITransactions } from '@/app/api/users/[id]/transactions/route';
+
+interface IPaymentButtonProps {
+    carts: TCart[],
+    calulatePayablePrice: () => number
+}
 
 
-function PaymentButton({ carts, calulatePayablePrice }: any) {
+function PaymentButton({ carts, calulatePayablePrice }: IPaymentButtonProps) {
 
     const [modal, setModal] = useState<boolean>(false)
-    const [modalInfo, setModalInfo] = useState({
+    const [modalInfo, setModalInfo] = useState<IModalInfo>({
         isSuccess: false,
         message: "",
     })
 
-    const myProfile = useMyProfileContext() as any;
-    const setCarts = UseSetCartsContext() as any;
+    const myProfile = useMyProfileContext() as TMyProfile;
+    const setCarts = UseSetCartsContext() as TSetCart;
 
     const router = useRouter();
 
 
     async function paymentHandler() {
-        const newTransaction = {
+        const newTransaction: ITransactions = {
             id: 1,
             items: carts,
             transactionAmout: calulatePayablePrice(),
             createdAt: new Date(),
-            status: "paid"
+            status: "Paid"
         }
 
         try {
@@ -43,12 +50,12 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
             const data = await res.json();
 
             if (res.status === 200) {
-                
+
                 setModalInfo({
                     isSuccess: true,
                     message: `The payment transaction was completed successfully.`
                 })
-                
+
                 setModal(true);
                 setTimeout(() => {
                     setModal(false)
@@ -56,7 +63,7 @@ function PaymentButton({ carts, calulatePayablePrice }: any) {
                     localStorage.removeItem("carts")
                     router.push("/profile/transactions");
                 }, 6000)
-                
+
 
             } else {
                 console.log(data.message)

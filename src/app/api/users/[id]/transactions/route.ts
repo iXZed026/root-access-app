@@ -1,9 +1,26 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import User from "../../../../../../model/User";
+import { TMyProfile } from "@/context/MyProfileProvider";
+import { TCart } from "@/context/CartProvider";
 
+export interface ITransactions {
+    id: number
+    items: TCart[]
+    transactionAmout: number,
+    createdAt: string | Date
+    status: string
+}
 
-export let users = [
+export interface IUser {
+    id: string | number,
+    fullName: string,
+    userName: string,
+    email: string,
+    transactions: ITransactions[],
+}
+
+export let users: IUser[] = [
     {
         id: 1,
         fullName: "Danyal Lotfi",
@@ -42,7 +59,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string |
 
     try {
 
-        const findUser = users.find(user => user.id == id)
+        const findUser: IUser | undefined = users.find((user: IUser) => user.id == id)
         const transactions = findUser?.transactions;
 
         // await connectToDatabase();
@@ -68,10 +85,10 @@ export async function POST(req: NextRequest) {
 
     try {
 
-        const userIndex = users.findIndex(user => user.id == id)
+        const userIndex: number = users.findIndex((user: IUser) => user.id == id)
         users[userIndex].transactions.push(newTransaction)
         if (userIndex !== -1) {
-            const transaction = users[userIndex].transactions
+            const transaction: ITransactions[] = users[userIndex].transactions
             return NextResponse.json({ data: transaction }, { status: 200 })
         } else {
             return NextResponse.json({ message: "User not found!" }, { status: 404 })

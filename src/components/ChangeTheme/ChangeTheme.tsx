@@ -7,7 +7,7 @@ function ChangeTheme() {
 
   function changeThemeHandler(): void {
     setIsDark(prev => {
-      const next = !prev;
+      const next: boolean = !prev;
 
       localStorage.setItem("darkTheme", String(next));
       updateHtmlTheme(next);
@@ -17,7 +17,7 @@ function ChangeTheme() {
   }
 
   useEffect(() => {
-    const saved = localStorage.getItem("darkTheme");
+    const saved: string | null = localStorage.getItem("darkTheme");
 
     if (saved !== null) {
       setIsDark(saved === "true");

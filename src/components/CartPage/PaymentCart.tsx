@@ -1,19 +1,20 @@
 import React from 'react'
 import PaymentButton from './PaymentButton';
+import { TCart } from '@/context/CartProvider';
 
-function PaymentCart({ carts }: any) {
+function PaymentCart({ carts }: { carts: TCart[] }) {
 
-  function calculateTotalPrice() {
-    const totalPrice = carts.reduce((sum: number, item: any) => sum + item.price, 0);
+  function calculateTotalPrice(): number {
+    const totalPrice: number = carts.reduce((sum: number, item: TCart) => sum + item.price, 0);
     return totalPrice
   }
 
-  function calculateTotalDiscount() {
-    const discountPrice = carts.reduce((sum: number, item: any) => sum + ((item.off * item.price) / 100), 0);
+  function calculateTotalDiscount(): number {
+    const discountPrice = carts.reduce((sum: number, item: TCart) => sum + ((item.off * item.price) / 100), 0);
     return discountPrice
   }
 
-  function calulatePayablePrice() {
+  function calulatePayablePrice(): number {
     const payabalePrice = calculateTotalPrice() - calculateTotalDiscount()
     return payabalePrice
   }
@@ -21,8 +22,7 @@ function PaymentCart({ carts }: any) {
   return (
     <div
       className='
-        bg-[var(--light-bg)]
-        dark:bg-[var(--dark-bg2)]
+        background2
         rounded-lg
         md:p-5
         p-3

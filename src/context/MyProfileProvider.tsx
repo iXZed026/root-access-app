@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { IChildren } from "@/types/Chilren";
 
-type UserProfile = {
+export type TMyProfile = {
     _id: string
     name: string
     userName: string
@@ -18,13 +18,12 @@ type UserProfile = {
     __v: number
 }
 
-const MyProfileContext = createContext<UserProfile | null>(null)
-const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<UserProfile | null>> | null
->(null)
+const MyProfileContext = createContext<TMyProfile | null>(null)
+const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<TMyProfile | null>> | null>(null)
 
 function MyProfileProvider({ children }: IChildren) {
 
-    const [myProfile, setMyProfile] = useState<UserProfile | null>({
+    const [myProfile, setMyProfile] = useState<TMyProfile | null>({
         _id: "1",
         name: "Danyal Lotfi",
         userName: "ixzed026",

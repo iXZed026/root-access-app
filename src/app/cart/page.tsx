@@ -2,14 +2,14 @@
 import EmptyCart from '@/components/CartPage/EmptyCart';
 import MyCart from '@/components/CartPage/MyCart';
 import PaymentCart from '@/components/CartPage/PaymentCart';
-import { UseCartsContext } from '@/context/CartProvider';
-import { useMyProfileContext } from '@/context/MyProfileProvider'
+import { TCart, UseCartsContext } from '@/context/CartProvider';
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider'
 
 
 function Cart() {
 
-  const carts = UseCartsContext() as any;
-  const myProfile = useMyProfileContext();
+  const carts = UseCartsContext() as TCart[];
+  const myProfile = useMyProfileContext() as TMyProfile;
 
   return (
     <>
@@ -19,7 +19,7 @@ function Cart() {
             <div className='mt-10 overflow-hidden'>
               <div className="page-animation grid grid-cols-12 gap-5">
                 <MyCart carts={carts} />
-                <PaymentCart carts={carts}/>
+                <PaymentCart carts={carts} />
               </div>
             </div>
           </>

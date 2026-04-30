@@ -1,21 +1,21 @@
-import { UseCartsContext, UseSetCartsContext } from '@/context/CartProvider';
+import { TCart, TSetCart, UseCartsContext, UseSetCartsContext } from '@/context/CartProvider';
 import { MdDelete } from 'react-icons/md';
 import Course from '../../../model/Course';
 import { useEffect } from 'react';
 
-function CartBox({ cart }: any) {
+function CartBox({ cart }: { cart: TCart }) {
 
-    const carts = UseCartsContext() as any
-    const setCarts = UseSetCartsContext() as any
+    const carts = UseCartsContext() as TCart[]
+    const setCarts = UseSetCartsContext() as TSetCart
 
 
     function calculatePrice(Price: number, Discount: number): number {
-        let realPrice = (Price * (100 - Discount)) / 100;
+        let realPrice: number = (Price * (100 - Discount)) / 100;
         return realPrice
     }
 
     const removeCourseFromCart = (ID: number): void => {
-        const newCarts = carts.filter((cart: any) => cart.id !== ID)
+        const newCarts: TCart[] = carts.filter((cart: TCart) => cart.id !== ID)
         setCarts(() => {
             if (newCarts.length > 0) {
                 localStorage.setItem("carts", JSON.stringify(newCarts))

@@ -1,8 +1,9 @@
 "use client"
+import { TCart } from '@/context/CartProvider';
 import CartBox from './CartBox';
 
 
-function MyCart({ carts }: any) {
+function MyCart({ carts }: { carts: TCart[] }) {
 
 
     return (
@@ -23,8 +24,8 @@ function MyCart({ carts }: any) {
                     <h2 className='p-2 text-lg font-semibold mb-5'>My Carts</h2>
                 </div>
                 <div className={`h-83 ${carts.length > 3 ? "overflow-y-scroll" : ""}`}>
-                    {carts.map((cart: any) => (
-                        <CartBox cart={cart} key={cart.id}/>
+                    {carts.map((cart: TCart) => (
+                        <CartBox cart={cart} key={cart.id} />
                     ))}
                 </div >
             </div >
