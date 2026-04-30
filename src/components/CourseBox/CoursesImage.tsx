@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 
-function CoursesImage({ courseImage }: any) {
+function CoursesImage({ courseImage }: { courseImage: string }) {
 
     const [src, setSrc] = useState<string>("../../images/course-no-image.png")
 

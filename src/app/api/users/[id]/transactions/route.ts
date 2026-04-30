@@ -8,8 +8,8 @@ export interface ITransactions {
     id: number
     items: TCart[]
     transactionAmout: number,
-    createdAt: string | Date
-    status: string
+    createdAt: Date | string;
+    status: "Paid" | "Pending" | "Failed" | "Canceled";
 }
 
 export interface IUser {

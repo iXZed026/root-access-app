@@ -1,13 +1,29 @@
 "use client"
-import { useMyProfileContext } from '@/context/MyProfileProvider';
+import { ICourse } from '@/app/api/courses/route';
+import { ITransactions } from '@/app/api/users/[id]/transactions/route';
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider';
 import React, { useEffect, useState } from 'react';
 
 
 function TransTabaleBody() {
 
-  const [transactions, setTransactions] = useState<any>([])
+  const [transactions, setTransactions] = useState<ITransactions[]>([])
 
-  const myProfile = useMyProfileContext() as any;
+  const myProfile = useMyProfileContext() as TMyProfile;
+
+  function formatDateTime(date: Date | string): string {
+    const dateObj = typeof date === 'string' ? new Date(date) : date;
+
+    return dateObj.toLocaleString('en-US', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+  }
 
   useEffect(() => {
     const fetchTransactions = async () => {
@@ -17,7 +33,6 @@ function TransTabaleBody() {
 
         if (res.status === 200) {
           setTransactions(data.data)
-          console.log(transactions)
         } else {
           console.error(data.message);
         }
@@ -34,18 +49,18 @@ function TransTabaleBody() {
     <>
       {transactions.length > 0 ? (
         <>
-          {transactions.map((trans: any, key: number) => (
+          {transactions.map((trans: ITransactions, key: number) => (
             <>
               <tr className='background1 trans-table-body-tr [&>td]:py-1 mb-2' key={key}>
                 <td className='w-15 font-bold'>{trans.id}</td>
                 <td className='text-left'>
                   <ul className={`${trans.items.length > 2 ? "overflow-y-scroll flex" : "flex justify-center"} h-15  flex-col`}>
-                    {trans.items.map((item: any, count: number) => (
+                    {trans.items.map((item: ICourse, count: number) => (
                       <li key={count}>{count + 1}. {item.title}</li>
                     ))}
                   </ul>
                 </td>
-                <td>{trans.createdAt}</td>
+                <td>{formatDateTime(trans.createdAt)}</td>
                 <td>${trans.transactionAmout}</td>
                 <td>
                   <button className='bg-green-500/30 py-1.5 rounded-md md:px-4 px-2 text-xs'>

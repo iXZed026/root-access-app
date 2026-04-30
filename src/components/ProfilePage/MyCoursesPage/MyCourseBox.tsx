@@ -1,15 +1,17 @@
 "use client"
-import { UseMyCoursesContext, UseSetMyCoursesContext } from '@/context/MyCoursesProvider'
-import { useMyProfileContext } from '@/context/MyProfileProvider'
+import { ICourse } from '@/app/api/courses/route'
+import { ITransactions } from '@/app/api/users/[id]/transactions/route'
+import { TMyCourses, TSetMyCourse, UseMyCoursesContext, UseSetMyCoursesContext } from '@/context/MyCoursesProvider'
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider'
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { CgArrowRight } from 'react-icons/cg'
 
 function MyCourseBox() {
 
-    const myCourses = UseMyCoursesContext() as any;
-    const setMyCourses = UseSetMyCoursesContext() as any;
-    const myProfile = useMyProfileContext() as any;
+    const myCourses = UseMyCoursesContext() as TMyCourses[];
+    const setMyCourses = UseSetMyCoursesContext() as TSetMyCourse;
+    const myProfile = useMyProfileContext() as TMyProfile;
 
 
     useEffect(() => {
@@ -20,11 +22,11 @@ function MyCourseBox() {
 
                 if (res.status === 200) {
                     const transactions = data.data;
-                    const courses = transactions.map((trans: any) => {
+                    const courses = transactions.map((trans: ITransactions) => {
                         return trans.items
                     })
 
-                    let combineCourses = [];
+                    let combineCourses: ICourse[] = [];
 
                     for (let i = 0; i < courses.length; i++) {
                         for (let j = 0; j < courses[i].length; j++) {
@@ -33,7 +35,6 @@ function MyCourseBox() {
                     }
 
                     setMyCourses(combineCourses);
-                    console.log(myCourses)
 
                 }
             } catch (err) {
@@ -48,7 +49,7 @@ function MyCourseBox() {
         <>
             {myCourses.length > 0 ? (
                 <>
-                    {myCourses.map((course: any, key: number) => (
+                    {myCourses.map((course: TMyCourses, key: number) => (
                         <div key={key} className='background1 rounded-t-lg overflow-hidden xl:col-span-3 md:col-span-4 col-span-6'>
                             <div>
                                 <img

@@ -1,6 +1,7 @@
 "use client"
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, Dispatch, SetStateAction, useContext, useEffect, useState } from "react";
 import { IChildren } from "@/types/Chilren";
+import { IComment, ICourse } from "@/app/api/courses/route";
 
 export type TMyProfile = {
     _id: string
@@ -11,12 +12,14 @@ export type TMyProfile = {
     profileImage: string
     walletAmount: number
     userAccess: string
-    courses: any[]
-    comments: any[]
+    courses: ICourse[]
+    comments: IComment[]
     createdAt: string
     updatedAt: string
     __v: number
 }
+
+export type TSetMyProfile = Dispatch<SetStateAction<TMyProfile | null>>
 
 const MyProfileContext = createContext<TMyProfile | null>(null)
 const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<TMyProfile | null>> | null>(null)
@@ -38,6 +41,8 @@ function MyProfileProvider({ children }: IChildren) {
         updatedAt: "danyal",
         __v: 22,
     })
+
+
 
     useEffect(() => {
         async function getUserProfile() {

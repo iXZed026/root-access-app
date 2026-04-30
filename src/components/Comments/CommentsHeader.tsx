@@ -108,7 +108,7 @@ function CommentsHeader({ comments, setComments, id }: ICommentsHeader) {
                             "
                             name="" id=""
                             placeholder="Add Your Comment"
-                            {...messageBinding as any}
+                            {...messageBinding}
                         >
 
                         </textarea>

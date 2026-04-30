@@ -1,6 +1,11 @@
 import { BsInstagram, BsLinkedin, BsTelegram } from 'react-icons/bs'
-
 import Link from 'next/link';
+
+interface ILink {
+    id: number | string,
+    title: string,
+    href?: string
+}
 
 function FoooterListItems() {
 
@@ -12,7 +17,7 @@ function FoooterListItems() {
         ],
         [
             { id: 1, title: "Frontend" },
-            { id: 2, title: "Baclend" },
+            { id: 2, title: "Backend" },
             { id: 3, title: "Network" },
             { id: 4, title: "Security" },
         ],
@@ -29,10 +34,12 @@ function FoooterListItems() {
                 <div className='col-span-6 text-sm'>
                     <h2 className='footer-title'>Links</h2>
                     <ul>
-                        {listItem[0].map(list => (
+                        {listItem[0].map((list: ILink) => (
                             <li key={list.id}>
                                 <span>-</span>
-                                <Link href={list?.href}>{list.title}</Link>
+                                {list.href && (
+                                    <Link href={list.href}>{list.title}</Link>
+                                )}
                             </li>
                         ))}
                     </ul>

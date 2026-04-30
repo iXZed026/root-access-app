@@ -61,7 +61,7 @@ function RegisterForm() {
                 });
 
                 setTimeout(() => {
-                    setModal((prev: any) => {
+                    setModal((prev: IModal) => {
                         return { ...prev, isShow: false }
                     });
                     router.push("/login")
@@ -74,7 +74,7 @@ function RegisterForm() {
                         return { ...prev, isShow: true, message: "Database Error,Please check ypur connection", isSuccess: false, }
                     });
                     setTimeout(() => {
-                        setModal((prev: any) => {
+                        setModal((prev: IModal) => {
                             return { ...prev, isShow: false, isSuccess: false, }
                         });
                     }, 6000)

@@ -1,4 +1,4 @@
-import { useMyProfileContext } from '@/context/MyProfileProvider';
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider';
 import Link from 'next/link'
 import { CiFolderOn } from "react-icons/ci";
 import { GrTransaction } from "react-icons/gr";
@@ -15,7 +15,7 @@ interface ILinks {
 
 function ProfileSummery() {
 
-    const myProfile = useMyProfileContext();
+    const myProfile: TMyProfile = useMyProfileContext() as TMyProfile;
 
     if (!myProfile) return null
 

@@ -1,12 +1,14 @@
+// hooks/useInput.ts
 "use client";
-import { IOnChangeInput } from "@/types/Events";
 import { useState, ChangeEvent } from "react";
+
+type TInputElement = HTMLInputElement | HTMLTextAreaElement;
 
 type UseInputReturn = [
     string,
     {
         value: string;
-        onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+        onChange: (e: ChangeEvent<TInputElement>) => void;
     },
     () => void
 ];
@@ -18,7 +20,7 @@ function useInput(initialValue: string): UseInputReturn {
         setInput("");
     }
 
-    function changeInput(e: IOnChangeInput) {
+    function changeInput(e: ChangeEvent<TInputElement>) {
         setInput(e.target.value);
     }
 

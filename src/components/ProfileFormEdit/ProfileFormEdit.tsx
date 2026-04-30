@@ -1,5 +1,5 @@
 "use client"
-import { useMyProfileContext } from '@/context/MyProfileProvider';
+import { TMyProfile, useMyProfileContext } from '@/context/MyProfileProvider';
 import React, { useEffect, useRef, useState } from 'react'
 import { FaRegEdit } from "react-icons/fa";
 import { CgNametag } from "react-icons/cg";
@@ -13,13 +13,13 @@ import ProfileImage from '../ProfileImage/ProfileImage';
 
 function ProfileFormEdit() {
 
-    const profile = useMyProfileContext()
+    const profile: TMyProfile = useMyProfileContext() as TMyProfile
 
     //states
     //convert image url to base64
     const [base64, setBase64] = useState<string>("");
     const [nameInput, setNameInput] = useState<string>("");
-    const [disabled, setDisabled] = useState(true);
+    const [disabled, setDisabled] = useState<boolean>(true);
     //Modal
     const [modal, setModal] = useState<IModal>({
         isSuccess: true,
@@ -106,7 +106,7 @@ function ProfileFormEdit() {
                 });
 
                 setTimeout(() => {
-                    setModal((prev) => {
+                    setModal((prev: IModal) => {
                         return { ...prev, isShow: false }
                     });
                 }, 6000)

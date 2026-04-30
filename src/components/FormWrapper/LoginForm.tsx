@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import useInput from '@/hooks/useInput'
 import { IOnSubmitForm } from '@/types/Events';
-import { useMyProfileContext, useSetMyProfileContext } from '@/context/MyProfileProvider';
+import { TMyProfile, TSetMyProfile, useMyProfileContext, useSetMyProfileContext } from '@/context/MyProfileProvider';
 import { useRouter } from 'next/navigation';
 import Modal from '../Modal/Modal';
 import { IModal } from '@/types/Modal';
@@ -20,8 +20,8 @@ function LoginForm() {
     const [error, setError] = useState<string>("");
 
     //Profile Context
-    const myProfile = useMyProfileContext();
-    const setMyProfile = useSetMyProfileContext() as any;
+    const myProfile = useMyProfileContext() as TMyProfile;
+    const setMyProfile = useSetMyProfileContext() as TSetMyProfile;
 
     //Modal
     const [modal, setModal] = useState<IModal>({
@@ -56,12 +56,12 @@ function LoginForm() {
                 clearPassword();
 
                 setError("");
-                setModal((prev: any) => {
+                setModal((prev: IModal) => {
                     return { ...prev, isShow: true, message: data.message, isSuccess: true, }
                 });
 
                 setTimeout(() => {
-                    setModal((prev: any) => {
+                    setModal((prev: IModal) => {
                         return { ...prev, isShow: false }
                     });
                     router.push("/");
@@ -71,11 +71,11 @@ function LoginForm() {
                 if (!data.message.includes("MongoServerSelectionError")) {
                     setError(data.message)
                 } else {
-                    setModal((prev: any) => {
+                    setModal((prev: IModal) => {
                         return { ...prev, isShow: true, message: "Database Error,Please check ypur connection", isSuccess: false, }
                     });
                     setTimeout(() => {
-                        setModal((prev: any) => {
+                        setModal((prev: IModal) => {
                             return { ...prev, isShow: false, isSuccess: false, }
                         });
                     }, 6000)
@@ -96,12 +96,12 @@ function LoginForm() {
         <>
             {modal.isShow && <Modal {...modal} />}
             <form
-                className='w-80 p-7 bg-[var(--white-color)] dark:bg-[var(--dark-bg2)] rounded-xl absolute top-4 z-2'
+                className='w-80 p-7 background2 rounded-xl absolute top-4 z-2'
                 onSubmit={loginFormSubmit}
             >
                 <div>
                     <p className='text-2xl font-extrabold mb-2'>Login</p>
-                    <p className='text-xs text-[var(--ligtBlack-color)] dark:text-[var(--lightWhite-color)] mb-3'>
+                    <p className='text-xs text-color mb-3'>
                         <span>Haven't registered yet? </span>
                         <Link href="/register" className='font-semibold text-[var(--green-color)]'>Register</Link>
                     </p>
