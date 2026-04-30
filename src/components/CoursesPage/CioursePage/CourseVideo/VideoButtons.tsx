@@ -1,14 +1,24 @@
+import { IVideo } from '@/app/api/courses/route'
 import Link from 'next/link'
 import { BiLeftArrowAlt, BiRightArrowAlt } from 'react-icons/bi'
 
-function VideoButtons({ id, sessions, indexSession }: any) {
+interface IVideoButtonsProps {
+    id: string | number
+    sessions: IVideo[]
+    indexSession: number
+}
+
+function VideoButtons({ id, sessions, indexSession }: IVideoButtonsProps) {
+
+    const prevSession = sessions[indexSession - 1];
+    const nextSession = sessions[indexSession + 1];
 
     return (
         <>
             <div>
                 <Link
                     className={`course-button click ${indexSession == 0 ? "hidden" : "fcc"}`}
-                    href={`/courses/${id}/${sessions[indexSession - 1]?.courseId}`}
+                    href={`/courses/${id}/${prevSession?.courseId}`}
                 >
                     <BiLeftArrowAlt className='text-xl ' />
                     Prev
@@ -18,7 +28,7 @@ function VideoButtons({ id, sessions, indexSession }: any) {
             <div>
                 <Link
                     className={`course-button click ${sessions.length - 1 == indexSession ? "hidden" : "fcc"}`}
-                    href={`/courses/${id}/${sessions[indexSession + 1]?.courseId}`}>
+                    href={`/courses/${id}/${nextSession?.courseId}`}>
                     Next
                     <BiRightArrowAlt className='text-xl ' />
                 </Link>

@@ -2,16 +2,21 @@
 import CommentsHeader from './CommentsHeader'
 import CommentsBody from './CommentsBody'
 import CommentsFooter from './CommentsFooter'
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
+import { TComment, TSetComment } from '@/context/CommentsProvider'
+
+interface ICoummentsProps {
+  cmnt: TComment[],
+  id: number | string,
+}
 
 
-function Comments({ cmnt, id }: any) {
 
-  const [comments, setComments] = useState(cmnt)
+function Comments({ cmnt, id }: ICoummentsProps) {
+
+  const [comments, setComments] = useState<TComment[]>(cmnt)
   const [showMoreCount, setShowMoreCount] = useState<number | null>(null)
 
-  console.log("comments: ", comments);
-  console.log("cmnt: ", cmnt);
 
   function getShowMoreHandler(cnt: number): void {
     setShowMoreCount(cnt)
@@ -20,21 +25,20 @@ function Comments({ cmnt, id }: any) {
   return (
     <div
       className='
-        lg:col-span-8 
-        col-span-12 
-        md:px-5
-        py-5
-        px-2 
-        bg-[var(--light-bg)]
-        dark:bg-[var(--dark-bg2)] 
-        rounded-lg 
-        gap-5'
+          lg:col-span-8 
+          col-span-12 
+          md:px-5
+          py-5
+          px-2 
+          background2
+          rounded-lg 
+          gap-5'
     >
       {comments ? (
         <>
           <CommentsHeader id={id} comments={comments} setComments={setComments} />
           <CommentsBody comments={comments} showMoreCount={showMoreCount} />
-          <CommentsFooter cmnt={cmnt} comments={comments} setComments={setComments} onMore={getShowMoreHandler} />
+          <CommentsFooter comments={comments} onMore={getShowMoreHandler} />
         </>
 
       ) : (

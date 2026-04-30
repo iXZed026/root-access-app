@@ -1,9 +1,9 @@
-import React from 'react'
+// import React from 'react'
 
-function Instructores() {
-  return (
-    <div>Instructores</div>
-  )
-}
+// function Instructores() {
+//   return (
+//     <div>Instructores</div>
+//   )
+// }
 
-export default Instructores
+// export default Instructores

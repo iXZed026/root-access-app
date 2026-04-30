@@ -1,20 +1,15 @@
 import CoursesImage from '@/components/CourseBox/CoursesImage';
 import AddToCartButton from './AddToCartButton';
+import { ICourse } from '@/app/api/courses/route';
 
-interface ICourseHeaderProps {
-    title: string,
-    courseImage: string,
-    off: number,
-    price: number,
-    description: string,
-}
 
-function CourseHeader(props: ICourseHeaderProps) {
+
+function CourseHeader(props: ICourse) {
 
     const { title, courseImage, off, price, description } = props;
 
     function calculatePrice(Price: number, Discount: number): number {
-        let realPrice = (Price * (100 - Discount)) / 100;
+        let realPrice: number = (Price * (100 - Discount)) / 100;
         return realPrice
     }
 
@@ -33,8 +28,7 @@ function CourseHeader(props: ICourseHeaderProps) {
                                     md:text-sm 
                                     text-xs  
                                     xl:text-justify 
-                                    dark:text-[var(--lightWhite-color)] 
-                                    text-[var(--lightBlack-color)]
+                                    text-color
                                     "
                         >
                             {description} Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quis perspiciatis sit vero? Dolores amet aperiam, omnis minus similique nulla sequi dignissimos, tempore soluta aut exercitationem quasi! Accusamus aliquam ab voluptatem?</p>

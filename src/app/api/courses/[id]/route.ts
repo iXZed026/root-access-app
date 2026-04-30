@@ -1,6 +1,6 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
-import { sliceCourses } from "../route";
+import { ICourse, sliceCourses } from "../route";
 import Course from "../../../../../model/Course";
 
 
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     try {
         const { id } = await params;
 
-        const course = sliceCourses.find((course: any) => course.id == id)
+        const course = sliceCourses.find((course: ICourse) => course.id == id as string | number)
 
         // await connectToDatabase();
         // const course = await Course.findById(id);
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         const { id } = await params;
         const body = await req.json();
 
-        const course = sliceCourses.find((course: any) => course.id == id)
+        const course = sliceCourses.find((course: ICourse) => course.id == id as string | number)
         course?.comments.push(body)
 
         // await connectToDatabase();

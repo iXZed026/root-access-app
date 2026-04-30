@@ -1,9 +1,14 @@
+import { IVideo } from '@/app/api/courses/route'
 import Link from 'next/link'
-import React from 'react'
 import { BiPlay } from 'react-icons/bi'
 import { BsBox } from 'react-icons/bs'
 
-function CourseVideos({ videos, _id }: any) {
+interface ICourseVideosProps {
+    videos: IVideo[],
+    _id: number | string
+}
+
+function CourseVideos({ videos, _id }: ICourseVideosProps) {
     return (
         <div
             className='
@@ -12,8 +17,7 @@ function CourseVideos({ videos, _id }: any) {
                 px-3
                 lg:col-span-8 
                 col-span-12 
-                bg-[var(--light-bg)] 
-                dark:bg-[var(--dark-bg2)] 
+                background2
                 rounded-lg'
         >
             <div className='mb-10'>
@@ -23,10 +27,10 @@ function CourseVideos({ videos, _id }: any) {
                 </h3>
             </div>
             <div>
-                {videos.map((video: any, count: number) => (
+                {videos.map((video: IVideo, count: number) => (
                     <Link
                         href={`/courses/${_id}/${video.courseId}`}
-                        className='fsc font-semibold p-4 bg-[var(--light-bg2)] dark:bg-[var(--dark-bg)] mb-2 rounded-lg click'
+                        className='fsc font-semibold p-4 background1 mb-2 rounded-lg click'
                         key={video.courseId}
                     >
                         <div className='flex gap-1'>

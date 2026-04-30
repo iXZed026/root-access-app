@@ -1,10 +1,11 @@
+import { ICoursesInfo } from "@/app/api/courses/info/route";
 import { BiBox, BiUser } from "react-icons/bi";
 import { GiTeacher } from "react-icons/gi";
 
 
 async function CoursesInfo() {
 
-  let coursesInfo 
+  let coursesInfo
 
   try {
     const res = await fetch(`http://localhost:3000/api/courses/info`);
@@ -16,7 +17,7 @@ async function CoursesInfo() {
 
   }
   catch (err) {
-    console.log("Failed to fetch /courses/info: ", err)
+    console.error("Failed to fetch /courses/info: ", err)
   }
 
   return (

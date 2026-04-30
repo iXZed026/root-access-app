@@ -2,6 +2,7 @@ import CourseBox from "@/components/CourseBox/CourseBox";
 import CoursesFilter from "@/components/CoursesPage/CoursesFilter/CoursesFilter";
 import CoursesInfo from "@/components/CoursesPage/CoursesInfo/CoursesInfo";
 import ShowMoreCourses from "@/components/CoursesPage/ShowMoreCourses/ShowMoreCourses";
+import { ICourse } from "../api/courses/route";
 
 interface ICoursesSearchParams {
     to?: string;
@@ -18,8 +19,8 @@ async function Courses({ searchParams }: ICoursesProps) {
 
     const { to, category } = await searchParams
 
-    let courses = [];
-    let courseCount;
+    let courses: ICourse[] | [] = [];
+    let courseCount: number | undefined;
 
     try {
         const res = await
@@ -32,7 +33,7 @@ async function Courses({ searchParams }: ICoursesProps) {
             courses = data.data;
             courseCount = data.count
         } else {
-            console.log("/courses: ", data.message, "", res.status)
+            console.error("/courses: ", data.message, "", res.status)
         }
     }
     catch (err) {
@@ -53,7 +54,7 @@ async function Courses({ searchParams }: ICoursesProps) {
                     <div className="w-full">
                         <div className="courses mb-10">
                             {courses.length > 0 ? (
-                                courses.map((course: any) => <CourseBox key={course.id} {...course} />
+                                courses.map((course: ICourse) => <CourseBox key={course.id} {...course} />
                                 ))
                                 : (
                                     <div className="w-full col-span-12 h-[63vh] fcc">
@@ -67,7 +68,7 @@ async function Courses({ searchParams }: ICoursesProps) {
                         </div>
                         <div className="fcc">
                             {courses.length !== courseCount && courses.length > 0 && (
-                                <ShowMoreCourses courseCount={courseCount} />
+                                <ShowMoreCourses courseCount={courseCount as number} />
                             )}
                         </div>
 

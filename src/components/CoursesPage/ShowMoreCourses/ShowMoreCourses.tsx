@@ -2,14 +2,15 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { CountQueuingStrategy } from 'stream/web'
 
-function ShowMoreCourses({ courseCount }: any) {
+function ShowMoreCourses({ courseCount }: { courseCount: number }) {
 
-    const searchParams = useSearchParams()
-    const to = Number(searchParams.get("to"));
+    const searchParams = useSearchParams();
+    const to: number = Number(searchParams.get("to"));
     const [count, setCount] = useState<number>(to + 6)
 
-    const showMoreHandler = () => {
+    const showMoreHandler = (): void => {
         if (courseCount > count) {
             setCount(prev => prev + 6)
         } else {
@@ -17,12 +18,12 @@ function ShowMoreCourses({ courseCount }: any) {
         }
     }
 
-
-    function buildUrl() {
-        const params = new URLSearchParams(searchParams)
-        params.set("to", count < courseCount ? count : courseCount)
+    function buildUrl(): string {
+        const params = new URLSearchParams(searchParams?.toString() ?? '')
+        params.set("to", String(count < courseCount ? count : courseCount))
         return `/courses?${params.toString()}`
     }
+
 
     return (
         <Link

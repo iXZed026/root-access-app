@@ -1,3 +1,4 @@
+import { IComment, ICourse } from '@/app/api/courses/route';
 import CourseBody from '@/components/CoursesPage/CioursePage/CourseBody/CourseBody';
 import CourseFooter from '@/components/CoursesPage/CioursePage/CourseFooter/CourseFooter';
 import CourseHeader from '@/components/CoursesPage/CioursePage/CourseHeader/CourseHeader';
@@ -6,7 +7,7 @@ import CourseHeader from '@/components/CoursesPage/CioursePage/CourseHeader/Cour
 async function Course({ params }: { params: { id: string } }) {
 
     const { id } = await params
-    let course = null;
+    let course: ICourse | null = null;
 
     try {
         const res = await fetch(`http://localhost:3000/api/courses/${id}`);

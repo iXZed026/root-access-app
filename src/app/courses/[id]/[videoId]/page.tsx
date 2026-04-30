@@ -1,3 +1,4 @@
+import { IVideo } from '@/app/api/courses/route';
 import Comments from '@/components/Comments/Comments';
 import VideoButtons from '@/components/CoursesPage/CioursePage/CourseVideo/VideoButtons';
 import Video from '@/components/Video/Video';
@@ -5,12 +6,20 @@ import Link from 'next/link';
 import { BiPlay, BiVideo } from 'react-icons/bi';
 import { BsBox } from 'react-icons/bs';
 
-async function CourseVideo({ params }: any) {
+interface ICourseVideoProps {
+    params: {
+        id: number | string
+        videoId: number | string
+    }
+
+}
+
+async function CourseVideo({ params }: ICourseVideoProps) {
     const { id, videoId } = await params;
 
-    let video = null;
-    let sessions = null;
-    let indexSession: number | null = null;
+    let video: IVideo | null = null;
+    let sessions: IVideo[] = [];
+    let indexSession: number = -1;
 
 
     try {
@@ -18,9 +27,8 @@ async function CourseVideo({ params }: any) {
         const data = await res.json();
         if (res.status === 200) {
             video = data.data
-            console.log("videooooooooooooo", video)
             sessions = data.sessions
-            indexSession = sessions.findIndex((session: any) => {
+            indexSession = sessions?.findIndex((session: IVideo) => {
                 return session.courseId == videoId
             })
 
@@ -45,15 +53,14 @@ async function CourseVideo({ params }: any) {
                                             md:px-5 
                                             py-5 
                                             px-2
-                                            bg-[var(--light-bg)]
-                                            dark:bg-[var(--dark-bg2)]  
+                                            background2 
                                             rounded-lg
                                         '
 
                                     >
                                         <div className='fsc mb-10 md:font-semibold'>
                                             <h2 className='md:text-lg flex items-center gap-2'>
-                                                <BiVideo className='md:text-3xl text-2xl'/>
+                                                <BiVideo className='md:text-3xl text-2xl' />
                                                 {video.title}
                                             </h2>
                                             <span className='text-sm text-[var(--green-color)]'>
@@ -76,8 +83,7 @@ async function CourseVideo({ params }: any) {
                                         lg:col-span-4 
                                         md:col-span-5
                                         col-span-12 
-                                        bg-[var(--light-bg)]
-                                        dark:bg-[var(--dark-bg2)]
+                                        background2
                                         rounded-lg
                                         '
                                 >
@@ -87,7 +93,7 @@ async function CourseVideo({ params }: any) {
                                     </div>
                                     <div>
                                         {sessions && (
-                                            sessions.map((session: any) => (
+                                            sessions.map((session: IVideo) => (
                                                 <Link
                                                     href={`/courses/${id}/${session.courseId}`}
                                                     className={`
@@ -96,8 +102,7 @@ async function CourseVideo({ params }: any) {
                                                         py-5
                                                         mb-5 
                                                         text-sm
-                                                        bg-[var(--light-bg2)]
-                                                        dark:bg-[var(--dark-bg)]
+                                                        background1
                                                         rounded-r-lg
                                                         ${session.courseId == videoId && "border-l-4 border-l-[var(--green-color)]"}
                                                         click
@@ -106,7 +111,12 @@ async function CourseVideo({ params }: any) {
                                                 >
                                                     <h4 className='line-clamp-1'>{session.title}</h4>
                                                     <div>
-                                                        <BiPlay className='text-lg' />
+                                                        <BiPlay
+                                                            className={`
+                                                                text-lg 
+                                                                ${session.courseId == videoId && "text-[var(--green-color)]"}
+                                                             `}
+                                                        />
                                                     </div>
                                                 </Link>
 

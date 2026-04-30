@@ -1,8 +1,13 @@
+import { IComment } from '@/app/api/courses/route'
 import Comments from '@/components/Comments/Comments'
 import CommentsProvider from '@/context/CommentsProvider'
-import React from 'react'
 
-function CourseFooter({ comments,id }: any) {
+interface ICourseFooterProps {
+    comments: IComment[],
+    id: number | string,
+}
+
+function CourseFooter({ comments, id }: ICourseFooterProps) {
 
 
     return (

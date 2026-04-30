@@ -1,14 +1,17 @@
 "use client"
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { IChildren } from '@/types/Chilren'
+import { ICourse } from '@/app/api/courses/route'
 
+export type TCart = ICourse
+export type TSetCart = React.Dispatch<React.SetStateAction<TCart[]>>
 
-const CartsContext = createContext(null)
-const SetCsartContext = createContext(null)
+const CartsContext = createContext<TCart[] | null>(null)
+const SetCsartContext = createContext<TSetCart | null>(null)
 
 function CartProvider({ children }: IChildren) {
 
-    const [carts, setCarts] = useState<any>([])
+    const [carts, setCarts] = useState<TCart[]>([])
 
     useEffect(() => {
         const getCartLS = JSON.parse(localStorage.getItem("carts") as string)
@@ -19,7 +22,7 @@ function CartProvider({ children }: IChildren) {
 
     return (
         <CartsContext.Provider value={carts}>
-            <SetCsartContext.Provider value={setCarts as any}>
+            <SetCsartContext.Provider value={setCarts}>
                 {children}
             </SetCsartContext.Provider>
         </CartsContext.Provider>
@@ -27,15 +30,15 @@ function CartProvider({ children }: IChildren) {
 }
 
 
-export function UseCartsContext() {
+export function UseCartsContext(): TCart[] | null {
     const context = useContext(CartsContext)
-    if (!context) return;
+    if (!context) return null;
     return context
 }
 
-export function UseSetCartsContext() {
+export function UseSetCartsContext(): TSetCart | null {
     const context = useContext(SetCsartContext)
-    if (!context) return;
+    if (!context) return null;
     return context
 }
 

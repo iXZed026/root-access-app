@@ -1,7 +1,7 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import Course from "../../../../../model/Course";
-import { sliceCourses } from "../route";
+import { ICourse, sliceCourses } from "../route";
 
 
 export async function POST(req: NextRequest) {
@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
 
     try {
 
-        let instructoreCourses = sliceCourses.filter(course => course.instructorId == id)
+        let instructoreCourses = sliceCourses.filter((course: ICourse) => course.instructorId == id)
 
         // await connectToDatabase();
         // const instructoreCourses = await Course.find({ instructoreId: id })

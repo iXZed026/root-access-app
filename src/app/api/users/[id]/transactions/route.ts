@@ -36,7 +36,7 @@ export let users = [
 
 ]
 
-export async function GET(req: NextRequest, { params }: any) {
+export async function GET(req: NextRequest, { params }: { params: { id: string | number } }) {
 
     const { id } = await params;
 

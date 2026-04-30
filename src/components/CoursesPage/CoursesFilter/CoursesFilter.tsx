@@ -6,6 +6,11 @@ import { useState } from 'react'
 import { BiCategory, BiFilterAlt } from 'react-icons/bi'
 import { CgClose } from 'react-icons/cg'
 
+export interface ICategory {
+  id: number,
+  title: string,
+  href: string,
+}
 
 function CoursesFilter() {
 
@@ -15,7 +20,7 @@ function CoursesFilter() {
   const category = searchParams.get("category");
 
 
-  const categoryes = [
+  const categoryes: ICategory[] = [
     { id: 1, title: "All", href: "all" },
     { id: 2, title: "Frontend", href: "frontend" },
     { id: 3, title: "Backend", href: "backend" },
@@ -23,11 +28,11 @@ function CoursesFilter() {
     { id: 5, title: "Network", href: "network" },
   ]
 
-  const openFilterHandler = () => {
+  const openFilterHandler = (): void => {
     setOpenFilter(true)
   }
 
-  function closeFilterHandler() {
+  function closeFilterHandler(): void {
     setOpenFilter(false)
   }
 
@@ -63,7 +68,7 @@ function CoursesFilter() {
             <h3 className='font-bold'>Category</h3>
           </div>
           <ul className='flex flex-col gap-6'>
-            {categoryes.map((cat: any) => (
+            {categoryes.map((cat: ICategory) => (
               <li className='text-sm' key={cat.id} onClick={closeFilterHandler}>
                 <Link
                   href={buildCategoryUrl(cat.href)}

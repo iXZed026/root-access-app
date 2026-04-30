@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { BiPlay } from 'react-icons/bi';
 
 function Video({ src, thumbnail }: {
@@ -12,7 +12,7 @@ function Video({ src, thumbnail }: {
     const videoRef = useRef<HTMLVideoElement>(null);
 
 
-    function playVideoHandler() {
+    function playVideoHandler(): void {
         if (!videoRef.current) return;
         setPlayVideo(true)
         videoRef.current.play()
@@ -32,7 +32,13 @@ function Video({ src, thumbnail }: {
                 <div className="absolute inset-0 flex items-center justify-center bg-black/70">
                     {videoImg && (
                         <BiPlay
-                            className='text-8xl text-green-500 cursor-pointer click opacity active:scale-500 transition-all'
+                            className='
+                                text-8xl 
+                                text-green-500 
+                                cursor-pointer 
+                                click opacity 
+                                active:scale-500 
+                                transition-all'
                             onClick={playVideoHandler}
                         />
                     )}

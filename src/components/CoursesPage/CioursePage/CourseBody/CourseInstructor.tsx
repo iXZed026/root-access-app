@@ -28,15 +28,14 @@ async function CourseInstructor({ instructorId, children }: ICourseInstructorPro
             {instructore && (
                 <div
                     className='
-                text-center
-                lg:col-span-4 
-                col-span-12 
-                bg-[var(--light-bg)]
-                dark:bg-[var(--dark-bg2)] 
-                rounded-lg
-                p-10
-                fcc
-                flex-col
+                        text-center
+                        lg:col-span-4 
+                        col-span-12 
+                        background2
+                        rounded-lg
+                        p-10
+                        fcc
+                        flex-col
                 '
                 >
                     <div className='w-24 h-24 mx-auto rounded-full overflow-hidden mb-5'>
@@ -49,7 +48,7 @@ async function CourseInstructor({ instructorId, children }: ICourseInstructorPro
                     <div className='mb-5'>
                         <h3 className='font-semibold mb-3'>{instructore.fullName}</h3>
                         <span
-                            className='text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)] text-sm'
+                            className='text-color text-sm'
                         >
                             {instructore.stack}
                         </span>
@@ -59,14 +58,14 @@ async function CourseInstructor({ instructorId, children }: ICourseInstructorPro
                             <Link
                                 href={`/instructores/${instructorId}`}
                                 className='
-                                bg-[var(--green-color)]/10 
-                                px-5 
-                                rounded-lg 
-                                py-2 
-                                text-[var(--green-color)] 
-                                text-xs 
-                                font-semibold 
-                                click
+                                    bg-[var(--green-color)]/10 
+                                    px-5 
+                                    rounded-lg 
+                                    py-2 
+                                    text-[var(--green-color)] 
+                                    text-xs 
+                                    font-semibold 
+                                    click
                                 '
                             >
                                 Instructor Courses

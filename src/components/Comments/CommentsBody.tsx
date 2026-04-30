@@ -1,17 +1,22 @@
 "use client"
 
+import { TComment } from "@/context/CommentsProvider"
 
-function CommentsBody({ comments, showMoreCount }: any) {
+interface ICommentsBodyProps {
+  comments: TComment[],
+  showMoreCount: number | null,
+}
+
+function CommentsBody({ comments, showMoreCount }: ICommentsBodyProps) {
 
   return (
     <>
       {showMoreCount ? (
-        comments.slice(0, showMoreCount).map((comment: any, key: number) => (
+        comments.slice(0, showMoreCount).map((comment: TComment, key: number) => (
           <div
             className='
               comment
-              bg-[var(--light-bg2)]
-              dark:bg-[var(--dark-bg)]
+              background1
               rounded-lg
               mb-5
               p-4'
@@ -27,7 +32,7 @@ function CommentsBody({ comments, showMoreCount }: any) {
               </div>
               <div className='text-xs flex flex-col gap-1'>
                 <h5 className='font-semibold'>{comment.fullName}</h5>
-                <span className='text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)]'>
+                <span className='text-color'>
                   {comment.commentedAt}
                 </span>
               </div>
@@ -35,7 +40,7 @@ function CommentsBody({ comments, showMoreCount }: any) {
 
             <div className='py-5'>
               <p
-                className='text-sm text-[var(--lightBlack-color)] dark:text-[var(--lightWhite-color)]'
+                className='text-sm text-color'
               >
                 {comment.message}
 

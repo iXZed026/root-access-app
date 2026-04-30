@@ -1,27 +1,33 @@
 "use client"
 
+import { ICourse } from "@/app/api/courses/route";
 import Modal from "@/components/Modal/Modal";
-import { UseCartsContext, UseSetCartsContext } from "@/context/CartProvider"
-import { UseMyCoursesContext } from "@/context/MyCoursesProvider";
+import { TCart, TSetCart, UseCartsContext, UseSetCartsContext } from "@/context/CartProvider"
+import { TMyCourses, UseMyCoursesContext } from "@/context/MyCoursesProvider";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BiPlay } from "react-icons/bi";
 
-function AddToCartButton({ course }: any) {
+export interface IModalInfo {
+    isSuccess: boolean,
+    message: string,
+}
 
-    const myCourses = UseMyCoursesContext() as any;
+function AddToCartButton({ course }: { course: ICourse }) {
+
+    const myCourses = UseMyCoursesContext() as TMyCourses[];
 
     const [modal, setModal] = useState<boolean>(false)
-    const [modalInfo, setModalInfo] = useState({
+    const [modalInfo, setModalInfo] = useState<IModalInfo>({
         isSuccess: false,
         message: "",
     })
 
-    const carts = UseCartsContext() as any;
-    const setCarts = UseSetCartsContext() as any;
+    const carts = UseCartsContext() as TCart[];
+    const setCarts = UseSetCartsContext() as TSetCart;
 
     function checkBtnHandler() {
-        const isThere = myCourses.some((item: any) => item.id == course.id)
+        const isThere = myCourses.some((item: TMyCourses) => item.id == course.id)
         console.log(myCourses)
         const AddToCartBTNStyle = "button text-xs md:font-semibold fcc md:w-40 md:h-10 w-25 h-8 opacity click"
 
@@ -45,9 +51,9 @@ function AddToCartButton({ course }: any) {
 
 
     function addToCactHandler() {
-        const isThere = carts.some((cart: any) => cart.id === course.id)
+        const isThere = carts.some((cart: TCart) => cart.id === course.id)
         if (!isThere) {
-            setCarts((prev: any) => {
+            setCarts((prev: ICourse[]) => {
                 const newCourse = [...prev, course]
                 localStorage.setItem("carts", JSON.stringify(newCourse))
                 return newCourse

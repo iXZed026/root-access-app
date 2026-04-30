@@ -1,8 +1,9 @@
 import CourseInstructor from "@/components/CoursesPage/CioursePage/CourseBody/CourseInstructor";
-import Instructores from "../page";
 import CoursesWrapper from "@/components/CoursesWrapper/CoursesWrapper";
 import CourseBox from "@/components/CourseBox/CourseBox";
 import { BiLogoGithub, BiLogoInstagram, BiLogoTelegram } from "react-icons/bi";
+import { IInteructor } from "@/app/api/instructores/[id]/route";
+import { ICourse } from "@/app/api/courses/route";
 
 interface IInstructoresParams {
     params: { id: string, }
@@ -12,8 +13,8 @@ async function page({ params }: IInstructoresParams) {
 
     const { id } = await params;
 
-    let instructore = null
-    let instCourses = null
+    let instructore: IInteructor | null = null
+    let instCourses: ICourse[] | null = null
 
     try {
         const insRes = await fetch(`http://localhost:3000/api/instructores/${id}`)
@@ -65,7 +66,7 @@ async function page({ params }: IInstructoresParams) {
                                     grid-cols-6 
                                     gap-4
                             ">
-                                {instCourses.map((course: any) => (
+                                {instCourses.map((course: ICourse) => (
                                     <CourseBox key={course.id} {...course} />
                                 ))}
                             </div>
@@ -78,8 +79,7 @@ async function page({ params }: IInstructoresParams) {
                                                     text-justify 
                                                     text-xs 
                                                     leading-7
-                                                    text-[var(--lightBlack-color)]
-                                                    dark:text-[var(--lightWhite-color)]
+                                                    text-color
                                                     "
                                             >
                                                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel adipisci quod, ipsum dolorum et fugiat mollitia inventore eum deserunt commodi dicta ut illo consequuntur. Ullam dignissimos eaque dicta nam quae.
@@ -96,7 +96,6 @@ async function page({ params }: IInstructoresParams) {
                                                 <BiLogoGithub className="text-2xl click" />
                                             </a>
                                         </div>
-                                        <div></div>
                                     </div>
                                 </CourseInstructor>
                             </div>

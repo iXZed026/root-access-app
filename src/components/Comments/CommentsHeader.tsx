@@ -1,13 +1,20 @@
 "use client"
 import useInput from "@/hooks/useInput"
-import { useState } from "react"
+import { Dispatch, SetStateAction, useState } from "react"
 import { BiPlus, BiSend } from "react-icons/bi"
 import { BsSend } from "react-icons/bs"
 import { FaComments } from "react-icons/fa"
 import Modal from "../Modal/Modal"
+import { TComment, TSetComment } from "@/context/CommentsProvider"
+import { IComment } from "@/app/api/courses/route"
 
+interface ICommentsHeader {
+    comments: TComment[]
+    setComments: React.Dispatch<React.SetStateAction<TComment[]>>
+    id: number | string
+}
 
-function CommentsHeader({ comments, setComments, id }: any) {
+function CommentsHeader({ comments, setComments, id }: ICommentsHeader) {
 
     const [showTextA, setShowTextA] = useState<boolean>(false)
     const [isAnimation, setIsAnimation] = useState<boolean>(false);
@@ -25,8 +32,8 @@ function CommentsHeader({ comments, setComments, id }: any) {
 
         if (message.trim().length < 1) return;
 
-        const newComment = {
-            id: comments.length + 1,
+        const newComment: TComment = {
+            userId: comments.length + 1,
             message: message.trim(),
             fullName: "Reza",
             email: "reza@gmail.com",
@@ -46,7 +53,7 @@ function CommentsHeader({ comments, setComments, id }: any) {
             const data = await res.json();
 
             if (res.status === 200) {
-                setComments((prev: any) => [newComment, ...prev]);
+                setComments((prev: TComment[]) => [newComment, ...prev]);
                 clearMessage();
                 setShowModal(true)
                 setShowTextA(false)
@@ -89,16 +96,15 @@ function CommentsHeader({ comments, setComments, id }: any) {
                     <div className="mb-3">
                         <textarea
                             className="
-                            w-full
-                            h-40
-                            p-2 
-                            text-sm 
-                            rounded-lg 
-                            border-[1px]
-                            border-black/60
-                            dark:border-white/60
-                            bg-[var(--light-bg2)]
-                             dark:bg-[var(--dark-bg)]
+                                w-full
+                                h-40
+                                p-2 
+                                text-sm 
+                                rounded-lg 
+                                border-2
+                                border-black/60
+                                dark:border-white/60
+                                background1
                             "
                             name="" id=""
                             placeholder="Add Your Comment"

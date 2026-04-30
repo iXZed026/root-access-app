@@ -1,7 +1,13 @@
 "use client"
+import { TComment } from '@/context/CommentsProvider'
 import React, { use, useEffect, useState } from 'react'
 
-function CommentsFooter({ comments, setComments, onMore }: any) {
+interface ICommentsFooterProps {
+  comments: TComment[]
+  onMore: (cnt: number) => void
+}
+
+function CommentsFooter({ comments, onMore }: ICommentsFooterProps) {
 
   const [showMoreCount, setShowMoreCount] = useState<number>(2)
 
@@ -10,7 +16,7 @@ function CommentsFooter({ comments, setComments, onMore }: any) {
   }, [showMoreCount])
 
 
-  function showMoreBtnHandler() {
+  function showMoreBtnHandler(): void {
     if (comments.length > showMoreCount) {
       setShowMoreCount(prev => prev + 3)
     } else {
