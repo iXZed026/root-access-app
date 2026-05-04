@@ -34,7 +34,7 @@ function ProfileFormEdit() {
     useEffect(() => setBase64(profile?.profileImage ?? ""), [profile?.profileImage])
 
     if (!profile) return null
-    const { _id, name, userName, email, createdAt, profileImage } = profile
+    const { _id, userName, email, createdAt, profileImage } = profile
 
 
 
@@ -136,8 +136,22 @@ function ProfileFormEdit() {
                             src={profileImage}
                             ref={imageRef}
                         />
-                        <input id='profile' className='hidden' type="file" onChange={changeImage} />
-                        <div className='fcc gap-1 text-xs font-semibold hover:text-[var(--green-color)] hover:opacity-90 transition-colors'>
+                        <input
+                            id='profile'
+                            className='hidden'
+                            type="file"
+                            accept="image/*"
+                            onChange={changeImage}
+                        />
+                        <div className='
+                            fcc 
+                            gap-1 
+                            text-xs 
+                            font-semibold 
+                            hover:text-[var(--green-color)] 
+                            hover:opacity-90 
+                            transition-colors'
+                        >
                             <FaRegEdit className='size-4' />
                             Change Profile
                         </div>

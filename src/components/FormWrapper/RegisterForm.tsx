@@ -133,7 +133,7 @@ function RegisterForm() {
         <>
             {modal.isShow && <Modal {...modal} />}
             <form
-                className='w-80 p-7 bg-[var(--white-color)] dark:bg-[var(--dark-bg2)] rounded-xl absolute top-4 z-2'
+                className='w-80 p-7 background2 rounded-xl absolute top-4 z-2'
                 onSubmit={registerFormSubmit}
             >
                 <div className='mb-13'>

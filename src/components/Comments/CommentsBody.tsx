@@ -40,7 +40,7 @@ function CommentsBody({ comments, showMoreCount }: ICommentsBodyProps) {
 
             <div className='py-5'>
               <p
-                className='text-sm text-color'
+                className='text-sm text-color whitespace-pre-wrap wrap-break-word'
               >
                 {comment.message}
 

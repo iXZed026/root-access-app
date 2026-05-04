@@ -83,8 +83,8 @@ function MyCourseBox() {
                     ))}
                 </>
             ) : (
-                <div className="col-span-12 fcc">
-                    <p>You have no courses</p>
+                <div className="col-span-12 background1 h-70 fcc">
+                    <p className='text-xl font-semibold'>You have no courses</p>
                 </div>
             )}
         </>

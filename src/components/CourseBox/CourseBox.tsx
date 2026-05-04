@@ -8,6 +8,7 @@ interface ICourseBoxProps {
     title: string,
     description: string,
     courseImage: string,
+    off: number,
     score: number,
     usersCount: number,
     price: number,
@@ -16,9 +17,12 @@ interface ICourseBoxProps {
 
 function CourseBox(props: ICourseBoxProps) {
 
-    const { id, title, description, courseImage, score, usersCount, price, } = props;
+    const { id, title, description, courseImage, off, score, usersCount, price, } = props;
 
-    console.log(courseImage)
+    function calculatePrice(Price: number, Discount: number): number {
+        let realPrice: number = (Price * (100 - Discount)) / 100;
+        return realPrice
+    }
 
     return (
         <Link href={`/courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
@@ -26,7 +30,7 @@ function CourseBox(props: ICourseBoxProps) {
                 <div className='sm:w-full w-5/6 fcc'>
                     <CoursesImage courseImage={courseImage} />
                 </div>
-                <div className='md:p-3 p-2 flex flex-col sm:gap-6 gap-3 justify-between w-full'>
+                <div className='md:p-3 p-2 flex flex-col sm:gap-4 gap-3 justify-between w-full'>
                     <div>
                         <h3 className='font-bold sm:line-clamp-2 sm:h-11 line-clamp-1 sm:mb-0'>{title}</h3>
                         <p
@@ -49,13 +53,49 @@ function CourseBox(props: ICourseBoxProps) {
                             {score}
                         </div>
                     </div>
-                    <div className='fsc text-color text-sm'>
+                    <div className={`
+                     text-color text-sm fsc
+                            `}>
                         <div className='fcc gap-1'>
                             <BiUser className='text-xl' />
                             {usersCount}
                         </div>
-                        <div className='font-bold'>
-                            <span className='text-[var(--green-color)]'>${price}</span>
+                        <div className='fcc gap-2'>
+                            <div className='fcc flex-col text-xs'>
+                                <span className='
+                                    bg-[var(--green-color)] 
+                                    px-2 
+                                    py-1 
+                                    rounded-sm 
+                                    text-black
+                                    font-semibold
+                                    '
+                                >
+                                    %{off}
+                                </span>
+                                <span className='text-[var(--green-color)]'>Discount</span>
+                            </div>
+                            <div className='fcc flex-col'>
+                                <span
+                                    className={`
+                                ${off > 0 ?
+                                            "course-price opacity-60 text-xs" :
+                                            "text-[var(--green-color)] "
+                                        }`}
+                                >
+                                    ${price}
+                                </span>
+                                <span
+                                    className={`
+                                    text-[var(--green-color)]  
+                                    ${off > 0 ?
+                                            "font-semibold" :
+                                            "hidden "
+                                        }
+                                `}>
+                                    ${calculatePrice(price, off)}
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
