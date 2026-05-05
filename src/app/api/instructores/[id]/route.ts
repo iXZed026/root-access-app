@@ -26,7 +26,7 @@ export async function GET(req: NextRequest,
     try {
 
         // await connectToDatabase();
-        // const instructure = await Instructor.findOne({ _id: id });
+        // const instructure = await Instructor.findOne({ _id: id }).lean();
 
         const newInstructure = instructores.find((course:IInteructor) => course.id == id)
 

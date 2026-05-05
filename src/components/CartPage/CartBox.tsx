@@ -37,10 +37,12 @@ function CartBox({ cart }: { cart: TCart }) {
             key={cart.id}
         >
             <div className='flex w-80 md:gap-3 gap-1'>
-                < img
-                    className='md:w-110 sm:w-85 w-80'
-                    src={`../..${cart.courseImage}`} alt=""
-                />
+                <div className='md:w-110  sm:w-85 w-80'>
+                    < img
+                        className='w-full'
+                        src={`${cart.courseImage}`} alt=""
+                    />
+                </div>
                 <div className='w-full py-2 md:font-semibold'>
                     <h3 className='md:mb-5 mb-3 text-sm line-clamp-1'>{cart.title}</h3>
                     <h3

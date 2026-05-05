@@ -12,7 +12,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         const course = sliceCourses.find((course: ICourse) => course.id == id as string | number)
 
         // await connectToDatabase();
-        // const course = await Course.findById(id);
+        // const course = await Course.findById(id).lean();
 
         return NextResponse.json({ data: course }, { status: 200 })
     } catch (err) {

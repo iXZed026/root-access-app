@@ -4,7 +4,9 @@ import { ICourse } from "@/app/api/courses/route";
 import Modal from "@/components/Modal/Modal";
 import { TCart, TSetCart, UseCartsContext, UseSetCartsContext } from "@/context/CartProvider"
 import { TMyCourses, UseMyCoursesContext } from "@/context/MyCoursesProvider";
+import { TMyProfile, useMyProfileContext } from "@/context/MyProfileProvider";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BiPlay } from "react-icons/bi";
 
@@ -16,12 +18,15 @@ export interface IModalInfo {
 function AddToCartButton({ course }: { course: ICourse }) {
 
     const myCourses = UseMyCoursesContext() as TMyCourses[];
+    const myProfile = useMyProfileContext() as TMyProfile;
 
     const [modal, setModal] = useState<boolean>(false)
     const [modalInfo, setModalInfo] = useState<IModalInfo>({
         isSuccess: false,
         message: "",
     })
+
+    const router = useRouter();
 
     const carts = UseCartsContext() as TCart[];
     const setCarts = UseSetCartsContext() as TSetCart;
@@ -51,6 +56,7 @@ function AddToCartButton({ course }: { course: ICourse }) {
 
 
     function addToCactHandler() {
+        if (!myProfile) return router.push("/register")
         const isThere = carts.some((cart: TCart) => cart.id === course.id)
         if (!isThere) {
             setCarts((prev: ICourse[]) => {

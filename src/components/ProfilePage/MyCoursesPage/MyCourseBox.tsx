@@ -54,7 +54,7 @@ function MyCourseBox() {
                             <div>
                                 <img
                                     className='w-full'
-                                    src="../../images/course-no-image.png" alt="course image"
+                                    src={course.courseImage} alt="course image"
                                 />
                             </div>
                             <div className='flex flex-col gap-3'>

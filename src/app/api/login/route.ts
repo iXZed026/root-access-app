@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json()
 
         await connectToDatabase();
-        const user = await User.findOne({ email: body.email });
+        const user = await User.findOne({ email: body.email }).lean();
 
         const isMatch = await bcrypt.compare(body.password, user.password);
 

@@ -18,8 +18,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string, 
         //     {
         //         "videos.videoId": videoId
         //     },
-        //     { "videos.$" : 1,videoId}
-        // );
+        //     { "videos.$": 1, videoId }
+        // ).lean();
 
         return NextResponse.json({ data: courseVideo, sessions }, { status: 200 })
     } catch (err) {

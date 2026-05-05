@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
         let instructoreCourses = sliceCourses.filter((course: ICourse) => course.instructorId == id)
 
         // await connectToDatabase();
-        // const instructoreCourses = await Course.find({ instructoreId: id })
+        // const instructoreCourses = await Course.find({ instructoreId: id }).lean()
 
         return NextResponse.json({ data: instructoreCourses }, { status: 200 })
     } catch (err) {

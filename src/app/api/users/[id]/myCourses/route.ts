@@ -25,7 +25,7 @@ export async function GET(req: NextRequest, { params }: IUsersPatams) {
 
 
         // await connectToDatabase();
-        // const myCourses = await User.findById(id).select("myCourses")
+        // const myCourses = await User.findById(id).select("myCourses").lean()
 
         return NextResponse.json({ data: findUser }, { status: 200 })
     } catch (err) {
