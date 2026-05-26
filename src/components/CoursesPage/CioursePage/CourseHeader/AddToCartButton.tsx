@@ -33,7 +33,6 @@ function AddToCartButton({ course }: { course: ICourse }) {
 
     function checkBtnHandler() {
         const isThere = myCourses.some((item: TMyCourses) => item.id == course.id)
-        console.log(myCourses)
         const AddToCartBTNStyle = "button text-xs md:font-semibold fcc md:w-40 md:h-10 w-25 h-8 opacity click"
 
         if (!isThere) {
@@ -46,7 +45,7 @@ function AddToCartButton({ course }: { course: ICourse }) {
         } else {
             return <Link
                 href={`/courses/${course.id}/${course.videos[0].courseId}`}
-                className={`bg-gray-500 dark:bg-gray-700 gap-1 ${AddToCartBTNStyle}`}
+                className={`bg-gray-950 text-white ${AddToCartBTNStyle}`}
             >
                 <span>Watch videos</span>
                 <BiPlay className="text-2xl" />

@@ -41,7 +41,7 @@ async function CourseInstructor({ instructorId, children }: ICourseInstructorPro
                     <div className='w-24 h-24 mx-auto rounded-full overflow-hidden mb-5'>
                         <img
                             className='w-full h-full object-right'
-                            src={instructore.avatar}
+                            src={`/${instructore.avatar}`}
                             alt="istractor avatar"
                         />
                     </div>

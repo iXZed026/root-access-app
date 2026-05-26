@@ -47,7 +47,7 @@ function CourseHeader(props: ICourse) {
                                 ${price}
 
                             </span>
-                            <span className={`${off > 0 ? "initial" : "hidden"}`}>
+                            <span className={`text-[var(--green-color)] ${off > 0 ? "initial" : "hidden"}`}>
                                 ${calculatePrice(price, off)}
 
                             </span>

@@ -54,12 +54,19 @@ async function Courses({ searchParams }: ICoursesProps) {
                     <div className="w-full">
                         <div className="courses mb-10">
                             {courses.length > 0 ? (
-                                courses.map((course: ICourse) => <CourseBox key={course.id} {...course} />
+                                courses.map((course: ICourse) => (
+                                    <CourseBox key={course.id} {...course} />
+                                )
                                 ))
                                 : (
                                     <div className="w-full col-span-12 h-[63vh] fcc">
                                         <h2
-                                            className="animate-spin border-t-6 border-t-green-600 rounded-full p-6"
+                                            className="
+                                                animate-spin 
+                                                border-t-6 
+                                                border-t-green-600 
+                                                rounded-full p-6
+                                                "
                                         >
 
                                         </h2>

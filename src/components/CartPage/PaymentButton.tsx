@@ -61,7 +61,7 @@ function PaymentButton({ carts, calulatePayablePrice }: IPaymentButtonProps) {
                     setModal(false)
                     setCarts([]);
                     localStorage.removeItem("carts")
-                    router.push("/profile/transactions");
+                    router.push("/profile/my-courses");
                 }, 6000)
 
 

@@ -9,12 +9,12 @@ export interface IInteructor {
     avatar: string,
 }
 
-const instructores: IInteructor[] = [
-    { id: 1, fullName: "Danyal Lotfi", stack: "Fullstack Developer", avatar: "../../../images/course-no-image.png" },
-    { id: 2, fullName: "Reza Saraei", stack: "Frontend Developer", avatar: "../../../images/course-no-image.png" },
-    { id: 3, fullName: "Mohammad Ataei", stack: "Backend Developer", avatar: "../../../images/course-no-image.png" },
-    { id: 4, fullName: "Meysam Aghaei", stack: "Network Enginear", avatar: "../../../images/course-no-image.png" },
-    { id: 5, fullName: "Sara Niazi", stack: "Cyber Security Enginear", avatar: "../../../images/course-no-image.png" },
+export const instructores: IInteructor[] = [
+    { id: 1, fullName: "Danyal Lotfi", stack: "Fullstack Developer", avatar: "images/me.jpg" },
+    { id: 2, fullName: "Reza Saraei", stack: "Frontend Developer", avatar: "images/Reza.jpg" },
+    { id: 3, fullName: "Mohammad Ataei", stack: "Backend Developer", avatar: "images/Mohammad.jpg" },
+    { id: 4, fullName: "Meysam Aghaei", stack: "Network Enginear", avatar: "images/Meysalm.jpg" },
+    { id: 5, fullName: "Sara Niazi", stack: "Cyber Security Enginear", avatar: "images/Sara.jpg" },
 ]
 
 export async function GET(req: NextRequest,
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest,
         // await connectToDatabase();
         // const instructure = await Instructor.findOne({ _id: id }).lean();
 
-        const newInstructure = instructores.find((course:IInteructor) => course.id == id)
+        const newInstructure = instructores.find((course: IInteructor) => course.id == id)
 
         return NextResponse.json({ data: newInstructure }, { status: 200 });
 

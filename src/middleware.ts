@@ -13,11 +13,11 @@ export function middleware(req: NextRequest) {
     const isAuthPath = authPaths.some(path => pathname.startsWith(path));
 
     if (isPrivatePaths && !token) {
-        return NextResponse.redirect(new URL('/register', req.url));
+        return NextResponse.redirect(new URL('/login', req.url));
     }
 
     if (isAuthPath && token) {
-        return NextResponse.redirect(new URL('/profile', req.url));
+        return NextResponse.redirect(new URL('/cart', req.url));
     }
 
     return NextResponse.next();

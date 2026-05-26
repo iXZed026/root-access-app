@@ -9,13 +9,13 @@ interface IProps {
 
 async function CoursesWrapper({ title }: IProps) {
     let sliceCourses = [
-        { id: 1,off:60,title: "Nextjs course", users: [{ name: "dal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 239 },
-        { id: 2,off:20,title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 882 },
-        { id: 3,off:40,title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 12 },
-        { id: 4,off:6,title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 485 },
-        { id: 5,off:10,title: "CSS course", users: [{ name: "sara" },], score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 637 },
-        { id: 6,off:90,title: "Bootstrap course", users: [{ name: "soheil" },], score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 50 },
-        { id: 7,off:80,title: "Github", users: [{ name: "farhad" }, { name: "reza" }, { name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "https://teh-1.s3.poshtiban.com/wordpress-uploads/2025/11/NuxtJs3.webp", usersCount: 29 },
+        { id: 1,off:60,title: "Nextjs course", users: [{ name: "dal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 239 },
+        { id: 2,off:20,title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 882 },
+        { id: 3,off:40,title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 12 },
+        { id: 4,off:6,title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 485 },
+        { id: 5,off:10,title: "CSS course", users: [{ name: "sara" },], score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 637 },
+        { id: 6,off:90,title: "Bootstrap course", users: [{ name: "soheil" },], score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 50 },
+        { id: 7,off:80,title: "Github", users: [{ name: "farhad" }, { name: "reza" }, { name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 29 },
     ];
     try {
 

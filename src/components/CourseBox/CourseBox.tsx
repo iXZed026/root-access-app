@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BsStarFill } from 'react-icons/bs'
 import { BiUser } from 'react-icons/bi'
 import CoursesImage from './CoursesImage';
+import { IInteructor } from '@/app/api/instructores/[id]/route';
 
 interface ICourseBoxProps {
     id: string | number,
@@ -12,16 +13,32 @@ interface ICourseBoxProps {
     score: number,
     usersCount: number,
     price: number,
+    instructorId: number | string
 }
 
 
-function CourseBox(props: ICourseBoxProps) {
+async function CourseBox(props: ICourseBoxProps) {
 
-    const { id, title, description, courseImage, off, score, usersCount, price, } = props;
+    const { id, title, description, courseImage, off, score, usersCount, price, instructorId } = props;
+
+    let instructore: IInteructor | null = null
 
     function calculatePrice(Price: number, Discount: number): number {
         let realPrice: number = (Price * (100 - Discount)) / 100;
         return realPrice
+    }
+
+    try {
+        const res = await fetch(`http://localhost:3000/api/instructores/${instructorId}`);
+        const data = await res.json();
+
+        if (res.status === 200) {
+            instructore = data.data
+        }
+
+
+    } catch (err) {
+        console.error("Failed to fetch api\instructores\[id]: ", err)
     }
 
     return (
@@ -39,20 +56,22 @@ function CourseBox(props: ICourseBoxProps) {
                             {description} Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         </p>
                     </div>
-                    <div className='fsc text-color text-sm'>
-                        <div className='flex items-center  sm:gap-2 gap-1'>
-                            <img
-                                src="../../../images/emptyProfile.png"
-                                className='w-6 rounded-full'
-                                alt="profile"
-                            />
-                            Saeedi rad
+                    {instructore && (
+                        <div className='fsc text-color text-sm'>
+                            <div className='flex items-center  sm:gap-2 gap-1'>
+                                <img
+                                    src={`/${instructore.avatar}`}
+                                    className='w-6 h-6 rounded-full'
+                                    alt="profile"
+                                />
+                                {instructore.fullName}
+                            </div>
+                            <div className='flex items-center sm:gap-2 gap-1'>
+                                <BsStarFill className='text-md text-amber-500' />
+                                {score}
+                            </div>
                         </div>
-                        <div className='flex items-center sm:gap-2 gap-1'>
-                            <BsStarFill className='text-md text-amber-500' />
-                            {score}
-                        </div>
-                    </div>
+                    )}
                     <div className={`
                      text-color text-sm fsc
                             `}>

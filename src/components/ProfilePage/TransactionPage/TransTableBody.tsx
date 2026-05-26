@@ -50,25 +50,23 @@ function TransTabaleBody() {
       {transactions.length > 0 ? (
         <>
           {transactions.map((trans: ITransactions, key: number) => (
-            <>
-              <tr className='background1 trans-table-body-tr [&>td]:py-1 mb-2' key={key}>
-                <td className='w-15 font-bold'>{trans.id}</td>
-                <td className='text-left'>
-                  <ul className={`${trans.items.length > 2 ? "overflow-y-scroll flex" : "flex justify-center"} h-15  flex-col`}>
-                    {trans.items.map((item: ICourse, count: number) => (
-                      <li key={count}>{count + 1}. {item.title}</li>
-                    ))}
-                  </ul>
-                </td>
-                <td>{formatDateTime(trans.createdAt)}</td>
-                <td>${trans.transactionAmout}</td>
-                <td>
-                  <button className='bg-green-500/30 py-1.5 rounded-md md:px-4 px-2 text-xs'>
-                    {trans.status}
-                  </button>
-                </td>
-              </tr>
-            </>
+            <tr className='background1 trans-table-body-tr [&>td]:py-1 mb-2' key={key}>
+              <td className='w-15 font-bold'>{key + 1}</td>
+              <td className='text-left'>
+                <ul className={`${trans.items.length > 2 ? "overflow-y-scroll flex" : "flex justify-center"} h-15  flex-col`}>
+                  {trans.items.map((item: ICourse, count: number) => (
+                    <li key={count}>{count + 1}. {item.title}</li>
+                  ))}
+                </ul>
+              </td>
+              <td>{formatDateTime(trans.createdAt)}</td>
+              <td>${trans.transactionAmout}</td>
+              <td>
+                <button className='bg-green-500/30 py-1.5 rounded-md md:px-4 px-2 text-xs'>
+                  {trans.status}
+                </button>
+              </td>
+            </tr>
           ))}
         </>
       ) : (

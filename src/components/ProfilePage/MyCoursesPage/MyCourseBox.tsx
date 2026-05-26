@@ -34,7 +34,7 @@ function MyCourseBox() {
                         }
                     }
 
-                    setMyCourses(combineCourses);
+                    await setMyCourses(combineCourses);
 
                 }
             } catch (err) {
