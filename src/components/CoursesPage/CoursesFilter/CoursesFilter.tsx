@@ -44,6 +44,9 @@ function CoursesFilter() {
     return `/courses?${params.toString()}`
   }
 
+
+
+
   return (
     <>
       <div className='sm:hidden'>
@@ -61,7 +64,7 @@ function CoursesFilter() {
           className='mb-5 sm:hidden click cursor-pointer hover:opacity-50 transition-colors'
           onClick={closeFilterHandler}
         />
-        <Search />
+        <Search items={""} route={`/courses`} />
         <div className='mt-15'>
           <div className='flex gap-2 items-center mb-10'>
             <BiCategory className='text-3xl' />

@@ -14,7 +14,7 @@ function Hero() {
             lg:gap-0 
             gap-10 
             select-none 
-            overflow-x-hidden'
+            overflow'
         >
             <div className='lg:min-h-[calc(100vh-88px)] hero-text'>
                 <div className='xl:w-[500px] lg:w-[440px] sm:w-[500px] w-[350px] '>
@@ -38,7 +38,7 @@ function Hero() {
                         </h4>
                     </div>
                 </div>
-                <Search />
+                <Search route={`/courses`}/>
                 <Facilities />
             </div>
             <div className='
