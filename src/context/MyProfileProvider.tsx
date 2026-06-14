@@ -26,23 +26,23 @@ const SetMyProfileContext = createContext<React.Dispatch<React.SetStateAction<TM
 
 function MyProfileProvider({ children }: IChildren) {
 
-    const [myProfile, setMyProfile] = useState<TMyProfile | null>(
-        {
-            _id: "1",
-            name: "Danyal Lotfi",
-            userName: "ixzed026",
-            password: "Da222322232223",
-            email: "danyal.titanka24@gmail.com",
-            profileImage: "/images/Me.jpg",
-            walletAmount: 200,
-            userAccess: "user",
-            courses: [],
-            comments: [],
-            createdAt: "2025/13/2",
-            updatedAt: "danyal",
-            __v: 22,
-        }
-    )
+    const [myProfile, setMyProfile] = useState<TMyProfile | null>(null);
+
+        //     {
+        //     _id: "1",
+        //     name: "Danyal Lotfi",
+        //     userName: "ixzed026",
+        //     password: "Da222322232223",
+        //     email: "danyal.titanka24@gmail.com",
+        //     profileImage: "/images/Me.jpg",
+        //     walletAmount: 200,
+        //     userAccess: "user",
+        //     courses: [],
+        //     comments: [],
+        //     createdAt: "2025/13/2",
+        //     updatedAt: "danyal",
+        //     __v: 22,
+        // }
 
 
 

@@ -71,16 +71,17 @@ export async function GET(req: NextRequest) {
         await connectToDatabase();
 
         if (category && category !== "all") {
-            // newCourses = await Course.find({ category: category }).limit(to).lean()
-            // count = Course.countDocuments({})
-            let filterCourses = sliceCourses.filter(course => course.category === category)
-            count = filterCourses.length
-            newCourses = filterCourses.slice(0, to)
-        } else if (category === "all") {
-            // newCourses = await Course.find({}).limit(to).lean()
-            // count = Course.countDocuments({})
-            count = sliceCourses.length
-            newCourses = sliceCourses.slice(0, to)
+            newCourses = await Course.find({ category: category }).limit(to).lean()
+            count = await Course.countDocuments({category});
+            // let filterCourses = newCourses.filter(course => course.category === category)
+            // count = newCourses.length
+            // newCourses = filterCourses.slice(0, to)
+        }
+        else if (category === "all") {
+            newCourses = await Course.find({}).limit(to).lean()
+            count = await Course.countDocuments({})
+            // count = newCourses.length
+            newCourses = newCourses.slice(0, to)
         }
 
         return NextResponse.json({ data: newCourses, count: count }, { status: 200 })

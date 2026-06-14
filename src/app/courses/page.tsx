@@ -32,6 +32,7 @@ async function Courses({ searchParams }: ICoursesProps) {
         if (res.status === 200) {
             courses = data.data;
             courseCount = data.count
+            console.log("count: ",data.count)
         } else {
             console.error("/courses: ", data.message, "", res.status)
         }
@@ -54,8 +55,8 @@ async function Courses({ searchParams }: ICoursesProps) {
                     <div className="w-full">
                         <div className="courses mb-10">
                             {courses.length > 0 ? (
-                                courses.map((course: ICourse) => (
-                                    <CourseBox key={course.id} {...course} />
+                                courses.map((course: ICourse,key) => (
+                                    <CourseBox key={key} {...course} />
                                 )
                                 ))
                                 : (

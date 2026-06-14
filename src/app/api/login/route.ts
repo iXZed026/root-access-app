@@ -8,7 +8,10 @@ export async function POST(req: NextRequest) {
         const body = await req.json()
 
         await connectToDatabase();
-        const user = await User.findOne({ email: body.email }).lean();
+        // const user = await User.findOne({ email: body.email }).lean();
+        const user = await User.findOne({ email: body.email })
+
+        !user && NextResponse.json({message:"not found",status:404})
 
         const isMatch = await bcrypt.compare(body.password, user.password);
 
@@ -27,6 +30,7 @@ export async function POST(req: NextRequest) {
         });
 
         return response
+
 
     }
     catch (err) {
