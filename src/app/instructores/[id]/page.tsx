@@ -67,7 +67,7 @@ async function page({ params }: IInstructoresParams) {
                                     gap-4
                             ">
                                 {instCourses.map((course: ICourse) => (
-                                    <CourseBox key={course.id} {...course} />
+                                    <CourseBox key={course._id} {...course} />
                                 ))}
                             </div>
                             <div className="xl:col-span-3 lg:col-span-4 col-span-12">

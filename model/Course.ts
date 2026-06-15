@@ -58,7 +58,7 @@ const CourseSchema = new Schema(
             required: true,
         },
 
-        scores: {
+        score: {
             type: Number,
             default: 5,
         },
