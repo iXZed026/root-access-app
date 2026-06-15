@@ -30,7 +30,7 @@ async function Course({ params }: { params: { id: string } }) {
                     <div className="page-animation">
                         <CourseHeader {...course} />
                         <CourseBody course={course} />
-                        <CourseFooter id={course.id} comments={course.comments.reverse()} />
+                        <CourseFooter id={course._id} comments={course.comments.reverse()} />
                     </div>
                 </div>
             ) : (

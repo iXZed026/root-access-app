@@ -9,10 +9,9 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     try {
         const { id } = await params;
 
-        const course = sliceCourses.find((course: ICourse) => course.id == id as string | number)
 
-        // await connectToDatabase();
-        // const course = await Course.findById(id).lean();
+        await connectToDatabase();
+        const course = await Course.findById(id).lean();
 
         return NextResponse.json({ data: course }, { status: 200 })
     } catch (err) {
@@ -26,16 +25,14 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         const { id } = await params;
         const body = await req.json();
 
-        const course = sliceCourses.find((course: ICourse) => course.id == id as string | number)
-        course?.comments.push(body)
 
-        // await connectToDatabase();
-        // const course = await Course.findByIdAndUpdate(
-        //     id,
-        //     {
-        //         $push: { comments: body }
-        //     }
-        // );
+        await connectToDatabase();
+        const course = await Course.findByIdAndUpdate(
+            id,
+            {
+                $push: { comments: body }
+            }
+        );
 
         return NextResponse.json({ data: course?.comments }, { status: 200 })
     } catch (err) {
