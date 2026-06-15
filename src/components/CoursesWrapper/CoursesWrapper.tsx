@@ -1,46 +1,55 @@
-import React from 'react'
 import CourseBox from '../CourseBox/CourseBox';
 import Link from 'next/link';
 import { BiRightArrowAlt } from 'react-icons/bi';
+import { ICourse } from '@/app/api/courses/route';
 
 interface IProps {
     title?: "new" | "popular"
 }
 
+
+
 async function CoursesWrapper({ title }: IProps) {
-    let sliceCourses = [
-        { id: 1,off:60,title: "Nextjs course", users: [{ name: "dal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 239 },
-        { id: 2,off:20,title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 882 },
-        { id: 3,off:40,title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 12 },
-        { id: 4,off:6,title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 485 },
-        { id: 5,off:10,title: "CSS course", users: [{ name: "sara" },], score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 637 },
-        { id: 6,off:90,title: "Bootstrap course", users: [{ name: "soheil" },], score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 50 },
-        { id: 7,off:80,title: "Github", users: [{ name: "farhad" }, { name: "reza" }, { name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 29 },
-    ];
+
+    let courses: ICourse[] | [] = [];
+
+    // let loading = false;
+
+    // let sliceCourses = [
+    //     { id: 1, off: 60, title: "Nextjs course", users: [{ name: "dal" }, { name: "reza" }], score: 4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 239 },
+    //     { id: 2, off: 20, title: "Reactjs course", users: [{ name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 882 },
+    //     { id: 3, off: 40, title: "Javascript course", users: [{ name: "amin" }, { name: "reza" }, { name: "reza" }], score: 4.5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 12 },
+    //     { id: 4, off: 6, title: "Talwind CSS course", users: [{ name: "saman" },], score: 4.3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 485 },
+    //     { id: 5, off: 10, title: "CSS course", users: [{ name: "sara" },], score: 3, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 637 },
+    //     { id: 6, off: 90, title: "Bootstrap course", users: [{ name: "soheil" },], score: 4.4, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 50 },
+    //     { id: 7, off: 80, title: "Github", users: [{ name: "farhad" }, { name: "reza" }, { name: "reza" }, { name: "reza" }], score: 5, price: 230, description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.", courseImage: "../..images/course-no-image.png", usersCount: 29 },
+    // ];
+
     try {
 
-        // const res = await fetch("http://localhost:3000/api/courses");
-        // if (res.status === 200) {
-        //     const courses = await res.json();
+        const res = await fetch("http://localhost:3000/api/courses");
 
-        switch (title?.toUpperCase()) {
-            case "NEW":
-                // sliceCourses = courses.slice(courses.length - 4);
-                sliceCourses = sliceCourses.reverse().slice(0,4);
-                break;
-            case "POPULAR":
-                // sliceCourses = courses.sort();
-                sliceCourses = sliceCourses.sort((a, b) => b.users.length - a.users.length).slice(0, 4)
-                break;
-            default:    
-                break;
+
+        if (res.status === 200) {
+            const data = await res.json();
+
+            switch (title?.toUpperCase()) {
+                case "NEW":
+                    courses = data.data.slice(0, 4);
+                    break;
+                case "POPULAR":
+                    courses = data.data.sort((a: ICourse, b: ICourse) => b.score - a.score).slice(0, 4)
+                    break;
+                default:
+                    break;
+            }
+
+        } else {
+            // data = sliceCourses
+            console.error("internal error")
         }
 
 
-        //     }    
-        // }else {
-        //     console.error("internal error")
-        // }
 
     } catch (err) {
         console.error("faild to fetch courses: ", err);
@@ -75,12 +84,23 @@ async function CoursesWrapper({ title }: IProps) {
 
                 )
 
+
             )}
             <div className='grid sm:grid-cols-12 grid-cols-6 sm:gap-6 gap-3 box-wrapper'>
                 {
-                    sliceCourses.map(course => (
-                        <CourseBox key={course.id} {...course} />
-                    ))
+
+                    courses.length > 0 ? (
+                        courses.map((course) => (
+                            <div key={course._id} className='col-span-6 sm:col-span-4 md:col-span-3'>
+                                <CourseBox  {...course} />
+                            </div>
+                        ))
+                    ) : (
+                        <div className='col-span-full h-20 fcc text-lg font-semibold text-gray-500'>
+                            No courses found
+                        </div>
+                    )
+
                 }
             </div>
         </div>

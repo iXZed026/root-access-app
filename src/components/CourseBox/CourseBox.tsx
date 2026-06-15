@@ -5,7 +5,7 @@ import CoursesImage from './CoursesImage';
 import { IInteructor } from '@/app/api/instructores/[id]/route';
 
 interface ICourseBoxProps {
-    id: string | number,
+    _id: string | number,
     title: string,
     description: string,
     courseImage: string,
@@ -19,7 +19,7 @@ interface ICourseBoxProps {
 
 async function CourseBox(props: ICourseBoxProps) {
 
-    const { id, title, description, courseImage, off, score, usersCount, price, instructorId } = props;
+    const { _id, title, description, courseImage, off, score, usersCount, price, instructorId } = props;
 
     let instructore: IInteructor | null = null
 
@@ -38,11 +38,11 @@ async function CourseBox(props: ICourseBoxProps) {
 
 
     } catch (err) {
-        console.error("Failed to fetch api\instructores\[id]: ", err)
+        console.error("Failed to fetch api\instructores\[_id]: ", err)
     }
 
     return (
-        <Link href={`/courses/${id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
+        <Link href={`/courses/${_id}`} className='xl:col-span-3 md:col-span-4 col-span-6'>
             <div className='course-box-body flex sm:flex-col gap-1'>
                 <div className='sm:w-full w-5/6 fcc'>
                     <CoursesImage courseImage={courseImage} />

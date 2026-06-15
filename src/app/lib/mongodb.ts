@@ -11,7 +11,7 @@ export async function connectToDatabase() {
         console.log("Database already connected!");
     } else {
         try {
-            await mongoose.connect(uri, { dbName: "rootAccess" });
+             mongoose.connect(uri, { dbName: "rootAccess" });
             isConnect = true;
             console.log("Connected to databass successfuly!")
         }
