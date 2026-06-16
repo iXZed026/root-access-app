@@ -2,9 +2,15 @@ import mongoose, { Schema, Document } from "mongoose";
 
 
 export interface IInstructor extends Document {
-    fullName: string,
-    stack: string,
-    avatar: string,
+    fullName: string;
+    stack: string;
+    avatar: string;
+    about: string;
+    socials: {
+        instagram?: string;
+        telegram?: string;
+        github?: string;
+    };
 }
 
 

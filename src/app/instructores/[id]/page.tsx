@@ -1,5 +1,4 @@
 import CourseInstructor from "@/components/CoursesPage/CioursePage/CourseBody/CourseInstructor";
-import CoursesWrapper from "@/components/CoursesWrapper/CoursesWrapper";
 import CourseBox from "@/components/CourseBox/CourseBox";
 import { BiLogoGithub, BiLogoInstagram, BiLogoTelegram } from "react-icons/bi";
 import { IInteructor } from "@/app/api/instructores/[id]/route";
@@ -22,7 +21,6 @@ async function page({ params }: IInstructoresParams) {
 
         if (insRes.status === 200) {
             instructore = await data.data;
-            console.log(instructore)
             try {
                 const courseRes = await fetch(`http://localhost:3000/api/courses/instructoreCourses`, {
                     method: "POST",

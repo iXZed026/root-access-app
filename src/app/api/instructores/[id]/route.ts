@@ -9,28 +9,28 @@ export interface IInteructor {
     avatar: string,
 }
 
-export const instructores: IInteructor[] = [
-    { id: 1, fullName: "Danyal Lotfi", stack: "Fullstack Developer", avatar: "images/me.jpg" },
-    { id: 2, fullName: "Reza Saraei", stack: "Frontend Developer", avatar: "images/Reza.jpg" },
-    { id: 3, fullName: "Mohammad Ataei", stack: "Backend Developer", avatar: "images/Mohammad.jpg" },
-    { id: 4, fullName: "Meysam Aghaei", stack: "Network Enginear", avatar: "images/Meysalm.jpg" },
-    { id: 5, fullName: "Sara Niazi", stack: "Cyber Security Enginear", avatar: "images/Sara.jpg" },
-]
+// export const instructores: IInteructor[] = [
+//     { id: 1, fullName: "Danyal Lotfi", stack: "Fullstack Developer", avatar: "images/me.jpg" },
+//     { id: 2, fullName: "Reza Saraei", stack: "Frontend Developer", avatar: "images/Reza.jpg" },
+//     { id: 3, fullName: "Mohammad Ataei", stack: "Backend Developer", avatar: "images/Mohammad.jpg" },
+//     { id: 4, fullName: "Meysam Aghaei", stack: "Network Enginear", avatar: "images/Meysalm.jpg" },
+//     { id: 5, fullName: "Sara Niazi", stack: "Cyber Security Enginear", avatar: "images/Sara.jpg" },
+// ]
 
 export async function GET(req: NextRequest,
     { params }: { params: { id: number | string } }
 ) {
 
-    const { id } = await params;
+    const {id}  = await params;
 
     try {
 
         await connectToDatabase();
-        const instructure = await Instructor.findById({ id }).lean();
+        const instructures = await Instructor.findById(id ).lean();
 
         // const instructure = instructores.find((course: IInteructor) => course.id == id)
 
-        return NextResponse.json({ data: instructure }, { status: 200 });
+        return NextResponse.json({ data: instructures }, { status: 200 });
 
     } catch (err) {
         return NextResponse.json({ message: `Internal Server Error: ${err}` }, { status: 500 });

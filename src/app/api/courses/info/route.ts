@@ -3,7 +3,6 @@ import Course from "../../../../../model/Course";
 import User from "../../../../../model/User";
 import { NextResponse } from "next/server";
 import { sliceCourses } from "../route";
-import { instructores } from "../../instructores/[id]/route";
 
 export interface ICoursesInfo {
     coursesCount: number,
@@ -25,7 +24,7 @@ export async function GET() {
         const coursesInfo: ICoursesInfo = {
             coursesCount,
             usersCount,
-            instructorsCount: instructores.length
+            instructorsCount: 5
             
         }
 

@@ -28,10 +28,12 @@ async function CourseBox(props: ICourseBoxProps) {
         return realPrice
     }
 
+
     try {
         const res = await fetch(`http://localhost:3000/api/instructores/${instructorId}`);
         const data = await res.json();
 
+        console.log(data)
         if (res.status === 200) {
             instructore = data.data
         }
