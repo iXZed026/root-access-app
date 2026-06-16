@@ -25,12 +25,12 @@ export async function GET(req: NextRequest,
 
     try {
 
-        // await connectToDatabase();
-        // const instructure = await Instructor.findOne({ _id: id }).lean();
+        await connectToDatabase();
+        const instructure = await Instructor.findById({ id }).lean();
 
-        const newInstructure = instructores.find((course: IInteructor) => course.id == id)
+        // const instructure = instructores.find((course: IInteructor) => course.id == id)
 
-        return NextResponse.json({ data: newInstructure }, { status: 200 });
+        return NextResponse.json({ data: instructure }, { status: 200 });
 
     } catch (err) {
         return NextResponse.json({ message: `Internal Server Error: ${err}` }, { status: 500 });

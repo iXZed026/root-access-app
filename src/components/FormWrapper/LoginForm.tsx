@@ -32,66 +32,60 @@ function LoginForm() {
 
     const router = useRouter();
 
-    async function loginFormSubmit(e: IOnSubmitForm) {
-        e.preventDefault();
+   async function loginFormSubmit(e: IOnSubmitForm) {
+    e.preventDefault();
 
-        try {
-            const response = await fetch(`http://localhost:3000/api/login`, {
-                method: "POST",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email: email.trim(),
-                    password: password.trim(),
-                })
-            })
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                email: email.trim(),
+                password: password.trim(),
+            }),
+        });
 
-            const data = await response.json();
+        const data = await response.json();
 
-            if (response.status === 200) {
-                setMyProfile(data.data);
-                localStorage.setItem("userId", JSON.stringify(data.data._id));
-                clearEmail();
-                clearPassword();
-
-                setError("");
-                setModal((prev: IModal) => {
-                    return { ...prev, isShow: true, message: data.message, isSuccess: true, }
-                });
-
-                setTimeout(() => {
-                    setModal((prev: IModal) => {
-                        return { ...prev, isShow: false }
-                    });
-                    router.push("/");
-                }, 6000)
-
-            } else {
-                if (!data.message.includes("MongoServerSelectionError")) {
-                    setError(data.message)
-                } else {
-                    setModal((prev: IModal) => {
-                        return { ...prev, isShow: true, message: "Database Error,Please check ypur connection", isSuccess: false, }
-                    });
-                    setTimeout(() => {
-                        setModal((prev: IModal) => {
-                            return { ...prev, isShow: false, isSuccess: false, }
-                        });
-                    }, 6000)
-                }
-            }
-
-        }
-        catch (err) {
-
-            console.log("fail to post request: ", err)
+        if (!response.ok) {
+            setError(data.message);
+            return;
         }
 
+        setMyProfile(data.data);
 
+        localStorage.setItem(
+            "userId",
+            JSON.stringify(data.data._id)
+        );
 
+        clearEmail();
+        clearPassword();
+
+        setError("");
+
+        setModal({
+            isShow: true,
+            isSuccess: true,
+            message: data.message,
+        });
+
+        setTimeout(() => {
+            setModal((prev) => ({
+                ...prev,
+                isShow: false,
+            }));
+
+            router.push("/");
+        }, 3000);
+    } catch (err) {
+        console.log("fail to post request:", err);
+
+        setError("Server Error");
     }
-
+}
     return (
         <>
             {modal.isShow && <Modal {...modal} />}
