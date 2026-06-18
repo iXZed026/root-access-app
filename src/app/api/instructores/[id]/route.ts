@@ -9,13 +9,7 @@ export interface IInteructor {
     avatar: string,
 }
 
-// export const instructores: IInteructor[] = [
-//     { id: 1, fullName: "Danyal Lotfi", stack: "Fullstack Developer", avatar: "images/me.jpg" },
-//     { id: 2, fullName: "Reza Saraei", stack: "Frontend Developer", avatar: "images/Reza.jpg" },
-//     { id: 3, fullName: "Mohammad Ataei", stack: "Backend Developer", avatar: "images/Mohammad.jpg" },
-//     { id: 4, fullName: "Meysam Aghaei", stack: "Network Enginear", avatar: "images/Meysalm.jpg" },
-//     { id: 5, fullName: "Sara Niazi", stack: "Cyber Security Enginear", avatar: "images/Sara.jpg" },
-// ]
+
 
 export async function GET(req: NextRequest,
     { params }: { params: { id: number | string } }

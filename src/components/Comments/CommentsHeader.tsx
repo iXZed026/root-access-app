@@ -1,12 +1,13 @@
 "use client"
 import useInput from "@/hooks/useInput"
-import { Dispatch, SetStateAction, useState } from "react"
+import { useState } from "react"
 import { BiPlus, BiSend } from "react-icons/bi"
 import { BsSend } from "react-icons/bs"
 import { FaComments } from "react-icons/fa"
 import Modal from "../Modal/Modal"
 import { TComment, TSetComment } from "@/context/CommentsProvider"
 import { IComment } from "@/app/api/courses/route"
+import { TMyProfile, useMyProfileContext } from "@/context/MyProfileProvider"
 
 interface ICommentsHeader {
     comments: TComment[]
@@ -20,6 +21,8 @@ function CommentsHeader({ comments, setComments, id }: ICommentsHeader) {
     const [isAnimation, setIsAnimation] = useState<boolean>(false);
     const [showModal, setShowModal] = useState<boolean>(false)
 
+    const myProfile = useMyProfileContext() as TMyProfile
+
     const [message, messageBinding, clearMessage] = useInput("");
 
 
@@ -32,14 +35,17 @@ function CommentsHeader({ comments, setComments, id }: ICommentsHeader) {
 
         if (message.trim().length < 1) return;
 
+        const now = new Date();
+        
         const newComment: TComment = {
             userId: comments.length + 1,
             message: message.trim(),
-            fullName: "Reza",
-            email: "reza@gmail.com",
-            commentedAt: "2025/21/3",
-            profile: "/images/course-no-image.png"
+            fullName: myProfile?.name,
+            email: myProfile.email,
+            commentedAt: now.toISOString(),
+            profile: myProfile.profileImage,
         }
+
 
         try {
             const res = await fetch(`http://localhost:3000/api/courses/${id}`, {

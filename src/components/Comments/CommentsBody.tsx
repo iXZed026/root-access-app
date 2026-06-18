@@ -26,7 +26,7 @@ function CommentsBody({ comments, showMoreCount }: ICommentsBodyProps) {
               <div>
                 <img
                   className='rounded-full w-10 h-10'
-                  src={`../../..${comment.profile}`}
+                  src={comment.profile}
                   alt="User profile"
                 />
               </div>

@@ -1,6 +1,6 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
-import { ICourse, sliceCourses } from "../route";
+import { ICourse, } from "../route";
 import Course from "../../../../../model/Course";
 
 
@@ -25,12 +25,16 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
         const { id } = await params;
         const body = await req.json();
 
+        console.log("Body:", body)
 
         await connectToDatabase();
         const course = await Course.findByIdAndUpdate(
             id,
             {
                 $push: { comments: body }
+            },
+            {
+                new: true
             }
         );
 

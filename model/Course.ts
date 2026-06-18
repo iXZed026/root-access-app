@@ -21,11 +21,12 @@ interface ICourse extends Document {
     }>;
 
     comments: Array<{
-        userID: string;
+        userId: string;
         fullName: string;
         email: string;
         profile: string;
         message: string;
+        commentedAt: Date; // تغییر از date به commentedAt
     }>;
 
     encrollUsers: Array<{
@@ -101,7 +102,7 @@ const CourseSchema = new Schema(
 
         comments: [
             {
-                userID: String,
+                userId: String,
 
                 fullName: String,
 
@@ -110,6 +111,11 @@ const CourseSchema = new Schema(
                 profile: String,
 
                 message: String,
+
+                commentedAt: { // تغییر از date به commentedAt
+                    type: Date,
+                    default: Date.now,
+                }
             },
         ],
 

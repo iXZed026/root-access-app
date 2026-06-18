@@ -2,7 +2,7 @@ import { connectToDatabase } from "@/app/lib/mongodb";
 import Course from "../../../../../model/Course";
 import User from "../../../../../model/User";
 import { NextResponse } from "next/server";
-import { sliceCourses } from "../route";
+import Instructor from "../../../../../model/Instructor";
 
 export interface ICoursesInfo {
     coursesCount: number,
@@ -15,17 +15,16 @@ export interface ICoursesInfo {
 
 export async function GET() {
     try {
-        // await connectToDatabase()
+        await connectToDatabase()
 
-        const coursesCount = sliceCourses.length;
-        const usersCount = 42;
-        // const coursesCount = await Course.countDocuments();
-        // const usersCount = await User.countDocuments();
+        const coursesCount = await Course.countDocuments({});;
+        const usersCount = await User.countDocuments();
+        const instructorsCount = await Instructor.countDocuments();
         const coursesInfo: ICoursesInfo = {
             coursesCount,
             usersCount,
-            instructorsCount: 5
-            
+            instructorsCount
+
         }
 
         return NextResponse.json({ data: coursesInfo }, { status: 200 });
