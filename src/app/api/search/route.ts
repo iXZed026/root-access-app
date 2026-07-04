@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ICourse, sliceCourses } from "../courses/route";
+import { ICourse } from "../courses/route";
+import { connectToDatabase } from "@/app/lib/mongodb";
+import Course from "../../../../model/Course";
 
 
 export async function POST(req: NextRequest) {
@@ -8,17 +10,25 @@ export async function POST(req: NextRequest) {
         const text = await req.json();
         let newCourses: ICourse[] | [];
 
-        const checkWithStart = sliceCourses.filter((item: ICourse) => {
-            return item.title.toLowerCase().startsWith(text.toLowerCase());
+        await connectToDatabase()
+        newCourses = await Course.find({
+            title: {
+                $regex: text,
+                $options: "i",
+            }
         })
 
-        if (checkWithStart.length > 0) {
-            newCourses = checkWithStart;
-        } else {
-            newCourses = sliceCourses.filter((item: ICourse) => {
-                return item.title.toLowerCase().includes(text.toLowerCase());
-            })
-        }
+        // const checkWithStart = sliceCourses.filter((item: ICourse) => {
+        //     return item.title.toLowerCase().startsWith(text.toLowerCase());
+        // })
+
+        // if (checkWithStart.length > 0) {
+        //     newCourses = checkWithStart;
+        // } else {
+        //     newCourses = sliceCourses.filter((item: ICourse) => {
+        //         return item.title.toLowerCase().includes(text.toLowerCase());
+        //     })
+        // }
 
         return NextResponse.json({ data: newCourses }, { status: 200 })
 

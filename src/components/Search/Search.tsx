@@ -54,7 +54,7 @@ function Search({ items, route }: ISearchProps) {
     function submitedSearchForm(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         if (courses.length <= 0) return;
-        router.push(`/courses/${courses[0].id}`)
+        router.push(`/courses/${courses[0]._id}`)
     }
 
     return (
@@ -126,7 +126,7 @@ function Search({ items, route }: ISearchProps) {
                                     fsc
                                     font-semibold
                             "
-                                    key={item.id} href={`${route}/${item.id}`}>
+                                    key={item._id} href={`${route}/${item._id}`}>
                                     {item.title}
                                     <GoArrowRight className="text-lg" />
                                 </Link>

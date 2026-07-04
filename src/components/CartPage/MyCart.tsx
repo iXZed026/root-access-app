@@ -25,7 +25,7 @@ function MyCart({ carts }: { carts: TCart[] }) {
                 </div>
                 <div className={`h-83 ${carts.length > 3 ? "overflow-y-scroll" : ""}`}>
                     {carts.map((cart: TCart) => (
-                        <CartBox cart={cart} key={cart.id} />
+                        <CartBox cart={cart} key={cart._id} />
                     ))}
                 </div >
             </div >

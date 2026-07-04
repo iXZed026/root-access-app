@@ -13,6 +13,7 @@ function MyCourseBox() {
     const setMyCourses = UseSetMyCoursesContext() as TSetMyCourse;
     const myProfile = useMyProfileContext() as TMyProfile;
 
+    if (!myProfile) return
 
     useEffect(() => {
         async function fetchMyCourses() {
@@ -25,6 +26,7 @@ function MyCourseBox() {
                     const courses = transactions.map((trans: ITransactions) => {
                         return trans.items
                     })
+                    console.log("courses: ",courses)
 
                     let combineCourses: ICourse[] = [];
 
@@ -34,7 +36,7 @@ function MyCourseBox() {
                         }
                     }
 
-                    await setMyCourses(combineCourses);
+                    setMyCourses(combineCourses);
 
                 }
             } catch (err) {
@@ -63,7 +65,7 @@ function MyCourseBox() {
                                     <h5 className='text-xs text-color'>{course.category}</h5>
                                 </div>
                                 <Link
-                                    href={`/courses/${course.id}`}
+                                    href={`/courses/${course._id}`}
                                     className='
                                         fcc
                                         text-xs 

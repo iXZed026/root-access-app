@@ -14,6 +14,7 @@ interface ITransaction {
         courseId: string;
         title: string;
         price: number;
+        courseImage:string
     }>;
     transactionAmount: number;
     status: string;
@@ -117,6 +118,7 @@ const UserSchema: Schema<IUser> = new Schema({
                             courseId: { type: String, required: true },
                             title: { type: String, required: true },
                             price: { type: Number, required: true },
+                            courseImage: { type: String, required: true },
                         }
                     ],
                     required: true

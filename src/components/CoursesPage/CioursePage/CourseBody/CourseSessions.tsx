@@ -1,7 +1,6 @@
 "use client"
 import { TMyCourses, UseMyCoursesContext } from '@/context/MyCoursesProvider';
 import Link from 'next/link'
-import React from 'react'
 import { BiLock, BiPlay } from 'react-icons/bi'
 
 function CourseSessions({ video, count, _id }: any) {
@@ -10,7 +9,7 @@ function CourseSessions({ video, count, _id }: any) {
 
 
     function checkUserHaveCourse() {
-        const isHave: boolean = myCourses.some(item => item.id === _id)
+        const isHave: boolean = myCourses.some(item => item._id === _id)
         if (isHave) {
             return <Link
                 href={`/courses/${_id}/${video.courseId}`}

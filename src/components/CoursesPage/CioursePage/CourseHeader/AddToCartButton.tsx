@@ -32,7 +32,7 @@ function AddToCartButton({ course }: { course: ICourse }) {
     const setCarts = UseSetCartsContext() as TSetCart;
 
     function checkBtnHandler() {
-        const isThere = myCourses.some((item: TMyCourses) => item.id == course.id)
+        const isThere = myCourses.some((item: TMyCourses) => item._id == course._id)
         const AddToCartBTNStyle = "button text-xs md:font-semibold fcc md:w-40 md:h-10 w-25 h-8 opacity click"
 
         if (!isThere) {
@@ -44,7 +44,7 @@ function AddToCartButton({ course }: { course: ICourse }) {
             </button>
         } else {
             return <Link
-                href={`/courses/${course.id}/${course.videos[0].courseId}`}
+                href={`/courses/${course._id}/${course.videos[0].courseId}`}
                 className={`bg-gray-950 text-white ${AddToCartBTNStyle}`}
             >
                 <span>Watch videos</span>
@@ -56,7 +56,7 @@ function AddToCartButton({ course }: { course: ICourse }) {
 
     function addToCactHandler() {
         if (!myProfile) return router.push("/register")
-        const isThere = carts.some((cart: TCart) => cart.id === course.id)
+        const isThere = carts.some((cart: TCart) => cart._id === course._id)
         if (!isThere) {
             setCarts((prev: ICourse[]) => {
                 const newCourse = [...prev, course]
