@@ -12,7 +12,7 @@ export interface IInteructor {
 
 
 export async function GET(req: NextRequest,
-    { params }: { params: { id: number | string } }
+    { params }: { params: Promise<{ id: number | string }> }
 ) {
 
     const {id}  = await params;

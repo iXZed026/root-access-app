@@ -5,7 +5,7 @@ import Course from "../../../../../../model/Course";
 
 
 
-export async function GET(req: NextRequest, { params }: { params: { id: string, videoId: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string; videoId: string }> }) {
     try {
         const { id, videoId } = await params;
 
@@ -21,7 +21,6 @@ export async function GET(req: NextRequest, { params }: { params: { id: string, 
         ).lean();
 
         const sessions = courseVideo
-\
         
         return NextResponse.json({ data: courseVideo, sessions }, { status: 200 })
     } catch (err) {

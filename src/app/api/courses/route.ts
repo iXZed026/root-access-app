@@ -20,7 +20,7 @@ export interface IVideo {
 }
 
 export interface ICourse {
-    _id: number;
+    _id: number | string;
     title: string;
     videos: IVideo[];
     instructorId: number | string;

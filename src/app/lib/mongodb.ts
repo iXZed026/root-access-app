@@ -8,10 +8,10 @@ let isConnect = false;
 export async function connectToDatabase() {
 
     if (isConnect) {
-         console.log("Database already connected!");
+        console.log("Database already connected!");
     } else {
         try {
-             mongoose.connect(uri, { dbName: "rootAccess" });
+            mongoose.connect(uri, { dbName: "rootAccess" });
             isConnect = true;
             console.log("Connected to databass successfuly!")
         }

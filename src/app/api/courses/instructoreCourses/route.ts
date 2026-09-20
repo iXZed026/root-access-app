@@ -1,22 +1,21 @@
 import { connectToDatabase } from "@/app/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import Course from "../../../../../model/Course";
-import { ICourse, sliceCourses } from "../route";
-
 
 export async function POST(req: NextRequest) {
-
-    const id = await req.json()
-
     try {
+        const body = await req.json();
+        const id = typeof body === "string" ? body : body?.id;
 
-        let instructoreCourses = sliceCourses.filter((course: ICourse) => course.instructorId == id)
+        if (!id) {
+            return NextResponse.json({ message: "Instructor id is required" }, { status: 400 });
+        }
 
-        // await connectToDatabase();
-        // const instructoreCourses = await Course.find({ instructoreId: id }).lean()
+        await connectToDatabase();
+        const instructorCourses = await Course.find({ instructor: id }).lean();
 
-        return NextResponse.json({ data: instructoreCourses }, { status: 200 })
+        return NextResponse.json({ data: instructorCourses }, { status: 200 });
     } catch (err) {
-        return NextResponse.json({ message: `Internal server error: ${err}` }, { status: 599 })
+        return NextResponse.json({ message: `Internal server error: ${err}` }, { status: 500 });
     }
 }

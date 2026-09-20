@@ -3,10 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 import User from "../../../../../../model/User";
 
 export interface ITransactionItem {
+    _id?: string;
     courseId: string;
     title: string;
     price: number;
-    courseImage: string
+    courseImage: string;
+    category?: string;
 }
 
 export interface ITransactions {
@@ -30,7 +32,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 
         const transactions = user.transactions || [];
         
-        const formattedTransactions = transactions.map((trans: any) => ({
+        const formattedTransactions = transactions.map((trans: ITransactions) => ({
             ...trans,
             createdAt: trans.createdAt ? new Date(trans.createdAt).toISOString() : new Date().toISOString()
         }));

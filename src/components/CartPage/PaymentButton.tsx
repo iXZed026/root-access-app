@@ -53,10 +53,12 @@ function PaymentButton({ carts, calulatePayablePrice }: IPaymentButtonProps) {
 
         const newTransaction: ITransactions = {
             items: carts.map(item => ({
-                courseId: item._id?.toString() || item._id?.toString() || '',
+                _id: item._id?.toString() || '',
+                courseId: item._id?.toString() || '',
                 title: item.title,
                 price: item.price,
-                courseImage : item.courseImage
+                courseImage : item.courseImage,
+                category: item.category,
             })),
             transactionAmount: calulatePayablePrice(),
             createdAt: new Date().toISOString(),
@@ -78,6 +80,10 @@ function PaymentButton({ carts, calulatePayablePrice }: IPaymentButtonProps) {
             const data = await res.json();
 
             if (res.status === 200) {
+
+
+                // const myCourseRes = await ()
+
                 setModalInfo({
                     isSuccess: true,
                     message: `Payment successful! Amount: $${newTransaction.transactionAmount.toFixed(2)}`
